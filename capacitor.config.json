@@ -1,0 +1,9 @@
+{
+  "appId": "dz.kadiro.answer",
+  "appName": "answer",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "http",
+    "cleartext": true
+  }
+}

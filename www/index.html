@@ -1,0 +1,932 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<script>
+(function(){function show(m){try{var d=document.getElementById('dbg');if(!d){d=document.createElement('pre');d.id='dbg';d.style.cssText='position:fixed;z-index:99999;top:0;left:0;right:0;max-height:70vh;overflow:auto;margin:0;padding:12px;background:#300;color:#fff;font:12px/1.5 monospace;white-space:pre-wrap;direction:ltr';(document.body||document.documentElement).appendChild(d);}d.textContent+=m+'\n';}catch(e){}}
+window.addEventListener('error',function(e){show('ERROR: '+e.message+' @'+(e.lineno||'?')+':'+(e.colno||'?')+'\n'+navigator.userAgent)});
+window.addEventListener('unhandledrejection',function(e){show('PROMISE: '+(e.reason&&e.reason.message||e.reason))});})();
+</script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#ffffff" id="tc">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg">
+<title>answer</title>
+<style>
+:root{--bg:#f6f5f3;--card:#fff;--ink:#17171a;--mute:#6b6b72;--brand:#d1243d;--soft:#fdecef;--line:#e6e3df;--ok:#15803d;--warn:#b45309;--bad:#c81e1e;--onb:#fff;--gf:#e6e3df}
+:root[data-theme=dark]{--bg:#0f0f11;--card:#18181b;--ink:#f2f2f3;--mute:#9a9aa3;--brand:#ff5a6e;--soft:#2d1318;--line:#2a2a30;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--onb:#2a060d;--gf:#2e2e36}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]):not([data-theme=dark]){--bg:#0f0f11;--card:#18181b;--ink:#f2f2f3;--mute:#9a9aa3;--brand:#ff5a6e;--soft:#2d1318;--line:#2a2a30;--ok:#4ade80;--warn:#fbbf24;--bad:#f87171;--onb:#2a060d;--gf:#2e2e36}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;padding-bottom:76px}
+header{background:var(--card);border-bottom:1px solid var(--line);padding:10px 16px;position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between}
+.brand{display:flex;align-items:center;gap:10px}
+.brand b{font-size:20px;letter-spacing:.5px}
+#thb{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:10px;width:40px;height:40px;font-size:18px;cursor:pointer}
+main{max-width:640px;margin:0 auto;padding:14px}
+.logo{color:var(--brand);display:block}
+.lg-s{width:30px;height:30px}.lg-m{width:48px;height:48px}.lg-l{width:120px;height:120px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.h{margin:0 0 10px;font-size:16px}
+.l{display:block;font-size:13px;color:var(--mute);margin:0 0 4px}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:0 0 12px}
+.g3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 12px}
+input,select{width:100%;text-overflow:ellipsis;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px}
+input{direction:ltr;text-align:left}
+.r{background:var(--bg);border-radius:10px;padding:12px;text-align:center;margin:0 0 12px}
+.r b{display:block;font-size:20px;font-weight:700;direction:ltr}
+.r span{font-size:13px;color:var(--mute)}
+.t{width:100%;font-size:13px;direction:ltr;text-align:center;border-collapse:collapse}
+.t td,.t th{padding:6px 4px;border-bottom:1px solid var(--line)}
+.t th{color:var(--mute);font-weight:400}
+.hint{font-size:13px;color:var(--mute);margin:0 0 10px;line-height:1.6}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;margin:0 0 4px}
+.chips button{flex:none;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:8px 14px;border-radius:99px;font-size:14px;cursor:pointer}
+.chips button.on{background:var(--soft);color:var(--brand);border-color:var(--brand);font-weight:700}
+.opt{border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:11px 8px;border-radius:10px;font-size:15px;cursor:pointer}
+.opt.on{background:var(--soft);color:var(--brand);border-color:var(--brand);font-weight:700}
+.pri{width:100%;border:0;background:var(--brand);color:var(--onb);padding:14px;border-radius:12px;font-size:17px;font-weight:700;cursor:pointer}
+.act{padding:12px;border-radius:10px;border:1px solid;background:var(--card);font-size:15px;cursor:pointer}
+nav{position:fixed;bottom:0;left:0;right:0;display:flex;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom);z-index:5}
+nav button{flex:1;border:0;background:none;color:var(--mute);padding:10px 2px;font-size:12px;cursor:pointer;min-width:0}
+nav button span{display:block;font-size:20px}
+nav button.on{color:var(--brand);font-weight:700}
+.soon{text-align:center;color:var(--mute);padding:26px 10px;line-height:1.9}
+.soon h2{color:var(--ink);font-size:16px;margin:0 0 8px}
+.tr{display:flex;gap:8px;align-items:baseline;margin:2px 0}
+.tag{flex:none;font-size:10px;color:var(--mute);border:1px solid var(--line);border-radius:5px;padding:1px 4px;min-width:26px;text-align:center}
+.about{display:flex;align-items:center;gap:14px}
+#splash,#welcome{position:fixed;inset:0;z-index:50;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;transition:opacity .4s}
+#splash.out{opacity:0;pointer-events:none}
+#splash h1{margin:14px 0 4px;font-size:40px;letter-spacing:1px;opacity:0;animation:fi .6s 1.7s ease forwards}
+#splash p{margin:0;color:var(--mute);opacity:0;animation:fi .6s 2.0s ease forwards}
+#welcome{justify-content:flex-start;overflow-y:auto;padding:28px 18px 30px}
+#welcome[hidden]{display:none}
+.wl{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center}
+.wl h1{margin:10px 0 4px;font-size:34px}
+.tg{color:var(--mute);margin:0 0 18px}
+.fe{list-style:none;padding:0;margin:0 0 22px;width:100%;text-align:start}
+.fe li{padding:10px 12px;margin:0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:15px}
+.wl .h{align-self:flex-start}
+.wl .g,.wl .g3{width:100%}
+.logo .nn{fill:var(--brand)}
+.logo .gr{fill:var(--gf);stroke:var(--ink);stroke-width:7;stroke-linejoin:round}
+.anim .gr{opacity:0;animation:fo .5s ease forwards}
+.anim .mk{stroke-dasharray:1 2;stroke-dashoffset:1;animation:dr 1.1s .3s ease forwards}
+.anim .m2{animation-delay:1.2s;animation-duration:.5s}
+@keyframes dr{to{stroke-dashoffset:0}}
+@keyframes fo{to{opacity:1}}
+@keyframes fi{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.anim .mk,.anim .gr,#splash h1,#splash p{animation:none;stroke-dashoffset:0;opacity:1}}
+.sjb{display:flex;align-items:center;gap:10px;text-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:10px;border-radius:12px;cursor:pointer;font-size:14px;min-height:58px;min-width:0}
+.mo{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:13px;background:hsl(var(--h) 70% 50% / .18)}
+.sn{min-width:0;line-height:1.3;overflow-wrap:anywhere}
+textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font-size:16px;font-family:inherit;resize:vertical}
+.msg{padding:10px 12px;border-radius:12px;margin:0 0 10px;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;font-size:15px;border:1px solid var(--line)}
+.msg.u{background:var(--soft)}
+.msg.a{background:var(--card)}
+.msg pre{white-space:pre-wrap;background:var(--bg);padding:8px;border-radius:8px;margin:6px 0;font-size:13px;overflow-x:auto}
+.msg code{background:var(--bg);padding:1px 5px;border-radius:4px;font-size:13px}
+.qo{display:block;width:100%;text-align:start;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:11px;border-radius:10px;font-size:15px;margin:0 0 8px;cursor:pointer}
+.qo.ok{border-color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,var(--card))}
+.qo.no{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 14%,var(--card))}
+</style>
+</head>
+<body>
+<header id="hd"></header>
+<main id="view"></main>
+<nav id="nav"></nav>
+<div id="welcome" hidden></div>
+<div id="splash"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+const S = { get(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }, set(k, v){ try { localStorage.setItem(k, v); } catch (e) {} } };
+const n = v => { const x = parseFloat(String(v).replace(',', '.')); return isNaN(x) ? null : x; };
+const f = (x, d = 3) => (x == null || !isFinite(x)) ? '—' : String(+x.toFixed(d));
+
+/* ---------- i18n: ar, fr, en, es, pt, tr, ru, zh, de, ja ---------- */
+const LANGS = [['ar','العربية'],['fr','Français'],['en','English'],['es','Español'],['pt','Português'],['tr','Türkçe'],['ru','Русский'],['zh','中文'],['de','Deutsch'],['ja','日本語']];
+const T = {
+start:["ابدأ","Commencer","Get started","Empezar","Começar","Başla","Начать","开始使用","Los geht's","はじめる"],
+chooseLang:["اختر لغتك","Choisissez votre langue","Choose your language","Elige tu idioma","Escolha o idioma","Dilinizi seçin","Выберите язык","选择语言","Sprache wählen","言語を選択"],
+nav_tools:["الأدوات","Outils","Tools","Herramientas","Ferramentas","Araçlar","Инструменты","工具","Werkzeuge","ツール"],
+nav_dict:["القاموس","Dictionnaire","Dictionary","Diccionario","Dicionário","Sözlük","Словарь","词典","Wörterbuch","辞書"],
+nav_mon:["المراقبة","Suivi","Monitor","Monitoreo","Monitor","İzleme","Мониторинг","监控","Überwachung","監視"],
+nav_set:["الإعدادات","Réglages","Settings","Ajustes","Ajustes","Ayarlar","Настройки","设置","Einstellungen","設定"],
+theme:["المظهر","Thème","Theme","Tema","Tema","Tema","Тема","主题","Design","テーマ"],
+th_auto:["تلقائي","Auto","Auto","Auto","Auto","Otomatik","Авто","自动","Auto","自動"],
+th_light:["فاتح","Clair","Light","Claro","Claro","Açık","Светлая","浅色","Hell","ライト"],
+th_dark:["داكن","Sombre","Dark","Oscuro","Escuro","Koyu","Тёмная","深色","Dunkel","ダーク"],
+lo:["أدنى قيمة 0%","Valeur min (0 %)","Min value (0%)","Valor mínimo (0 %)","Valor mínimo (0%)","Minimum değer (%0)","Мин. значение (0%)","最小值（0%）","Minimalwert (0 %)","最小値（0%）"],
+hi:["أعلى قيمة 100%","Valeur max (100 %)","Max value (100%)","Valor máximo (100 %)","Valor máximo (100%)","Maksimum değer (%100)","Макс. значение (100%)","最大值（100%）","Maximalwert (100 %)","最大値（100%）"],
+ma:["التيار mA","Courant mA","Current mA","Corriente mA","Corrente mA","Akım mA","Ток, мА","电流 mA","Strom mA","電流 mA"],
+val:["القيمة","Valeur","Value","Valor","Valor","Değer","Значение","数值","Wert","値"],
+st_f1:["عطب: أقل من 3.6 mA","Défaut : moins de 3,6 mA","Fault: below 3.6 mA","Falla: menos de 3,6 mA","Falha: abaixo de 3,6 mA","Arıza: 3,6 mA altı","Неисправность: ниже 3,6 мА","故障：低于 3.6 mA","Fehler: unter 3,6 mA","故障：3.6 mA 未満"],
+st_u:["تحت المجال","Sous l’étendue","Under range","Bajo el rango","Abaixo da faixa","Aralık altı","Ниже диапазона","低于量程","Unterbereich","レンジ下限以下"],
+st_ok:["مجال عادي","Plage normale","Normal range","Rango normal","Faixa normal","Normal aralık","Норма","正常范围","Normalbereich","正常範囲"],
+st_o:["فوق المجال","Au-dessus de l’étendue","Over range","Sobre el rango","Acima da faixa","Aralık üstü","Выше диапазона","超出量程","Überbereich","レンジ上限超過"],
+st_f2:["عطب: أكثر من 21 mA","Défaut : plus de 21 mA","Fault: above 21 mA","Falla: más de 21 mA","Falha: acima de 21 mA","Arıza: 21 mA üstü","Неисправность: выше 21 мА","故障：高于 21 mA","Fehler: über 21 mA","故障：21 mA 超過"],
+t_loop:["4-20 mA","4-20 mA","4-20 mA","4-20 mA","4-20 mA","4-20 mA","4-20 mA","4-20 mA","4-20 mA","4-20 mA"],
+t_units:["الوحدات","Unités","Units","Unidades","Unidades","Birimler","Единицы","单位换算","Einheiten","単位"],
+t_pt:["Pt100","Pt100","Pt100","Pt100","Pt100","Pt100","Pt100","Pt100","Pt100","Pt100"],
+t_ohm:["أوم والقدرة","Ohm et puissance","Ohm & power","Ohm y potencia","Ohm e potência","Ohm ve güç","Закон Ома","欧姆定律","Ohm & Leistung","オームと電力"],
+t_lvl:["مستوى الخزان","Niveau cuve","Tank level","Nivel de tanque","Nível do tanque","Tank seviyesi","Уровень в баке","液位","Tankfüllstand","タンク液面"],
+t_adc:["ADC","ADC","ADC","ADC","ADC","ADC","ADC","ADC","ADC","ADC"],
+u_type:["النوع","Type","Type","Tipo","Tipo","Tür","Тип","类型","Typ","種類"],
+u_from:["من","De","From","De","De","Kaynak","Из","从","Von","変換元"],
+u_to:["إلى","Vers","To","A","Para","Hedef","В","到","Nach","変換先"],
+c_press:["الضغط","Pression","Pressure","Presión","Pressão","Basınç","Давление","压力","Druck","圧力"],
+c_flow:["التدفق","Débit","Flow","Caudal","Vazão","Debi","Расход","流量","Durchfluss","流量"],
+c_len:["الطول","Longueur","Length","Longitud","Comprimento","Uzunluk","Длина","长度","Länge","長さ"],
+c_temp:["الحرارة","Température","Temperature","Temperatura","Temperatura","Sıcaklık","Температура","温度","Temperatur","温度"],
+pt_type:["نوع الحساس","Type de sonde","Sensor type","Tipo de sensor","Tipo de sensor","Sensör tipi","Тип датчика","传感器类型","Sensortyp","センサータイプ"],
+pt_T:["الحرارة °C","Température °C","Temperature °C","Temperatura °C","Temperatura °C","Sıcaklık °C","Температура °C","温度 °C","Temperatur °C","温度 °C"],
+resist:["المقاومة Ω","Résistance Ω","Resistance Ω","Resistencia Ω","Resistência Ω","Direnç Ω","Сопротивление Ω","电阻 Ω","Widerstand Ω","抵抗 Ω"],
+pt_valid:["الصلاحية: من -200 إلى 850 °C","Plage valide : -200 à 850 °C","Valid range: -200 to 850 °C","Rango válido: de -200 a 850 °C","Faixa válida: -200 a 850 °C","Geçerli aralık: -200 ile 850 °C","Диапазон: от -200 до 850 °C","有效范围：-200 至 850 °C","Gültiger Bereich: -200 bis 850 °C","有効範囲：-200〜850 °C"],
+ohm_hint:["اكتب أي قيمتين وتتحسب الباقي.","Saisissez deux valeurs, les autres sont calculées.","Enter any two values and the rest are calculated.","Introduce dos valores cualesquiera y se calculan los demás.","Digite dois valores quaisquer e os outros são calculados.","Herhangi iki değeri girin, diğerleri hesaplanır.","Введите любые два значения, остальные посчитаются.","输入任意两个值，其余自动计算。","Zwei beliebige Werte eingeben, der Rest wird berechnet.","任意の2つの値を入力すると、残りが計算されます。"],
+volt:["الجهد V","Tension V","Voltage V","Voltaje V","Tensão V","Gerilim V","Напряжение V","电压 V","Spannung V","電圧 V"],
+curr:["التيار A","Courant A","Current A","Corriente A","Corrente A","Akım A","Ток A","电流 A","Strom A","電流 A"],
+power:["القدرة W","Puissance W","Power W","Potencia W","Potência W","Güç W","Мощность W","功率 W","Leistung W","電力 W"],
+lv_h:["الارتفاع m","Hauteur m","Height m","Altura m","Altura m","Yükseklik m","Высота m","高度 m","Höhe m","高さ m"],
+lv_rho:["الكثافة kg/m³","Masse volumique kg/m³","Density kg/m³","Densidad kg/m³","Densidade kg/m³","Yoğunluk kg/m³","Плотность kg/m³","密度 kg/m³","Dichte kg/m³","密度 kg/m³"],
+lv_p:["الضغط mbar","Pression mbar","Pressure mbar","Presión mbar","Pressão mbar","Basınç mbar","Давление mbar","压力 mbar","Druck mbar","圧力 mbar"],
+lv_hm:["أعلى مدى m","Étendue max m","Max range m","Rango máx. m","Faixa máx. m","Maks. aralık m","Макс. диапазон m","最大量程 m","Max. Bereich m","最大レンジ m"],
+lv_tx:["مخرج المرسل {ma} mA ({p}%)","Sortie du transmetteur {ma} mA ({p} %)","Transmitter output {ma} mA ({p}%)","Salida del transmisor {ma} mA ({p} %)","Saída do transmissor {ma} mA ({p}%)","Verici çıkışı {ma} mA (%{p})","Выход датчика {ma} мА ({p}%)","变送器输出 {ma} mA（{p}%）","Messumformer-Ausgang {ma} mA ({p} %)","伝送器出力 {ma} mA（{p}%）"],
+adc_bits:["الدقة (bit)","Résolution (bits)","Resolution (bits)","Resolución (bits)","Resolução (bits)","Çözünürlük (bit)","Разрядность (бит)","分辨率（位）","Auflösung (Bit)","分解能（ビット）"],
+adc_c:["القراءة counts","Valeur lue (counts)","Reading (counts)","Lectura (cuentas)","Leitura (contagens)","Okunan değer (sayım)","Показание (отсчёты)","读数（计数）","Messwert (Counts)","読み値（カウント）"],
+adc_lv:["{n} مستوى، المجال من 0 إلى {v} V","{n} niveaux, plage de 0 à {v} V","{n} levels, range 0 to {v} V","{n} niveles, rango de 0 a {v} V","{n} níveis, faixa de 0 a {v} V","{n} seviye, aralık 0 ile {v} V","{n} уровней, диапазон от 0 до {v} V","{n} 级，范围 0 至 {v} V","{n} Stufen, Bereich 0 bis {v} V","{n} 段階、範囲 0〜{v} V"],
+d_list:["القائمة","Liste","List","Lista","Lista","Liste","Список","列表","Liste","一覧"],
+d_cards:["بطاقات الحفظ","Cartes mémoire","Flashcards","Tarjetas","Cartões","Bilgi kartları","Карточки","记忆卡片","Lernkarten","暗記カード"],
+d_cat:["القسم","Catégorie","Category","Categoría","Categoria","Kategori","Категория","分类","Kategorie","カテゴリ"],
+d_all:["الكل","Tout","All","Todo","Tudo","Tümü","Все","全部","Alle","すべて"],
+d_search:["بحث","Recherche","Search","Buscar","Buscar","Ara","Поиск","搜索","Suche","検索"],
+d_ph:["ابحث بأي لغة","Cherchez dans n’importe quelle langue","Search in any language","Busca en cualquier idioma","Busque em qualquer idioma","Herhangi bir dilde arayın","Ищите на любом языке","可用任意语言搜索","In jeder Sprache suchen","どの言語でも検索できます"],
+d_count:["{n} مصطلح","{n} termes","{n} terms","{n} términos","{n} termos","{n} terim","Терминов: {n}","{n} 个术语","{n} Begriffe","{n} 語"],
+d_front:["الوجه الأمامي","Face avant","Front side","Cara frontal","Frente do cartão","Ön yüz","Лицевая сторона","正面语言","Vorderseite","表面の言語"],
+d_flip:["اضغط لقلب البطاقة","Touchez pour retourner","Tap to flip","Toca para girar","Toque para virar","Çevirmek için dokunun","Нажмите, чтобы перевернуть","点击翻转","Zum Umdrehen tippen","タップして裏返す"],
+d_know:["عرفتها","Je la connais","I know it","La sé","Eu sei","Biliyorum","Знаю","我会了","Kann ich","覚えた"],
+d_dont:["ما عرفتهاش","Pas encore","Not yet","Aún no","Ainda não","Henüz değil","Ещё нет","还不会","Noch nicht","まだ"],
+d_prog:["البطاقة {i} من {n} · عرفت {k} من {t}","Carte {i} sur {n} · connues {k} sur {t}","Card {i} of {n} · known {k} of {t}","Tarjeta {i} de {n} · sabidas {k} de {t}","Cartão {i} de {n} · sabidos {k} de {t}","Kart {i} / {n} · bilinen {k} / {t}","Карточка {i} из {n} · знаю {k} из {t}","第 {i} / {n} 张 · 已会 {k} / {t}","Karte {i} von {n} · gekonnt {k} von {t}","{i} / {n} 枚目 · 習得 {k} / {t}"],
+d_done:["انتهت الجولة","Tour terminé","Round finished","Ronda terminada","Rodada concluída","Tur bitti","Раунд завершён","本轮结束","Runde beendet","ラウンド終了"],
+d_full:["حفظت كل المصطلحات","Vous connaissez tous les termes","You know all the terms","Te sabes todos los términos","Você sabe todos os termos","Tüm terimleri biliyorsunuz","Вы знаете все термины","你已掌握所有术语","Du kennst alle Begriffe","すべての用語を覚えました"],
+d_kof:["عرفت {k} من {t}.","Vous en connaissez {k} sur {t}.","You know {k} of {t}.","Sabes {k} de {t}.","Você sabe {k} de {t}.","{t} terimden {k} tanesini biliyorsunuz.","Вы знаете {k} из {t}.","已掌握 {k} / {t}。","Du kennst {k} von {t}.","{t} 語中 {k} 語を習得。"],
+d_new:["جولة جديدة","Nouveau tour","New round","Nueva ronda","Nova rodada","Yeni tur","Новый раунд","新一轮","Neue Runde","新しいラウンド"],
+d_restart:["ابدأ من جديد","Recommencer","Start over","Empezar de nuevo","Recomeçar","Baştan başla","Начать заново","重新开始","Neu starten","最初からやり直す"],
+cat_m:["القياس","Mesure","Measurement","Medición","Medição","Ölçüm","Измерения","测量","Messtechnik","計測"],
+cat_c:["التحكم","Contrôle","Control","Control","Controle","Kontrol","Управление","控制","Steuerung","制御"],
+cat_d:["الحفر","Forage","Drilling","Perforación","Perfuração","Sondaj","Бурение","钻井","Bohrtechnik","掘削"],
+cat_s:["السلامة","Sécurité","Safety","Seguridad","Segurança","Güvenlik","Безопасность","安全","Sicherheit","安全"],
+cat_e:["الإلكترونيات","Électronique","Electronics","Electrónica","Eletrônica","Elektronik","Электроника","电子","Elektronik","電子工学"],
+cat_g:["الجيوفيزياء","Géophysique","Geophysics","Geofísica","Geofísica","Jeofizik","Геофизика","地球物理","Geophysik","地球物理"],
+m_title:["لوحة المراقبة","Tableau de suivi","Monitoring dashboard","Panel de monitoreo","Painel de monitoramento","İzleme paneli","Панель мониторинга","监控面板","Überwachungs-Dashboard","監視ダッシュボード"],
+m_soon:["قريبا: قراءات حساسات ESP32 (فلاحة ذكية / صيانة تنبؤية) وإنذارات.","Bientôt : mesures des capteurs ESP32 (agriculture intelligente / maintenance prédictive) et alertes.","Coming soon: ESP32 sensor readings (smart farming / predictive maintenance) and alerts.","Próximamente: lecturas de sensores ESP32 (agricultura inteligente / mantenimiento predictivo) y alertas.","Em breve: leituras de sensores ESP32 (agricultura inteligente / manutenção preditiva) e alertas.","Yakında: ESP32 sensör okumaları (akıllı tarım / kestirimci bakım) ve uyarılar.","Скоро: показания датчиков ESP32 (умное земледелие / предиктивное обслуживание) и оповещения.","即将推出：ESP32 传感器读数（智慧农业 / 预测性维护）和警报。","Demnächst: ESP32-Sensordaten (Smart Farming / vorausschauende Wartung) und Alarme.","近日公開：ESP32 センサーの読み取り（スマート農業／予知保全）とアラート。"],
+mon_profile:["التطبيق","Application","Application","Aplicación","Aplicação","Uygulama","Применение","应用场景","Anwendung","用途"],
+mon_farm:["فلاحة ذكية","Agriculture intelligente","Smart farming","Agricultura inteligente","Agricultura inteligente","Akıllı tarım","Умное земледелие","智慧农业","Smart Farming","スマート農業"],
+mon_maint:["صيانة تنبؤية","Maintenance prédictive","Predictive maintenance","Mantenimiento predictivo","Manutenção preditiva","Kestirimci bakım","Предиктивное обслуживание","预测性维护","Vorausschauende Wartung","予知保全"],
+mon_source:["مصدر البيانات","Source des données","Data source","Fuente de datos","Fonte de dados","Veri kaynağı","Источник данных","数据来源","Datenquelle","データソース"],
+mon_demo:["تجريبي (محاكاة)","Démo (simulation)","Demo (simulated)","Demo (simulado)","Demo (simulado)","Demo (simülasyon)","Демо (симуляция)","演示（模拟）","Demo (simuliert)","デモ（模擬）"],
+mon_live:["مباشر (ESP32)","Direct (ESP32)","Live (ESP32)","En vivo (ESP32)","Ao vivo (ESP32)","Canlı (ESP32)","Онлайн (ESP32)","实时（ESP32）","Live (ESP32)","ライブ（ESP32）"],
+mon_url:["عنوان ESP32","Adresse de l’ESP32","ESP32 address","Dirección del ESP32","Endereço do ESP32","ESP32 adresi","Адрес ESP32","ESP32 地址","ESP32-Adresse","ESP32 のアドレス"],
+mon_demo_note:["بيانات محاكاة لتجربة اللوحة.","Données simulées pour essayer le tableau de bord.","Simulated data to try the dashboard.","Datos simulados para probar el panel.","Dados simulados para testar o painel.","Panoyu denemek için simüle edilmiş veriler.","Симулированные данные для проверки панели.","用于试用面板的模拟数据。","Simulierte Daten zum Ausprobieren des Dashboards.","ダッシュボードを試すための模擬データです。"],
+mon_live_note:["الـ ESP32 لازم يرسل JSON على المسار /data في نفس شبكة الواي فاي.","L’ESP32 doit servir du JSON sur /data, sur le même réseau Wi-Fi.","The ESP32 must serve JSON at /data on the same Wi-Fi network.","El ESP32 debe servir JSON en /data, en la misma red Wi-Fi.","O ESP32 deve servir JSON em /data, na mesma rede Wi-Fi.","ESP32 aynı Wi-Fi ağında /data adresinde JSON sunmalıdır.","ESP32 должен отдавать JSON по адресу /data в той же сети Wi-Fi.","ESP32 需在同一 Wi-Fi 网络的 /data 路径提供 JSON。","Der ESP32 muss im selben WLAN JSON unter /data bereitstellen.","ESP32 は同じ Wi-Fi ネットワーク上で /data に JSON を返す必要があります。"],
+mon_start:["ابدأ","Démarrer","Start","Iniciar","Iniciar","Başlat","Старт","开始","Start","開始"],
+mon_stop:["أوقف","Arrêter","Stop","Detener","Parar","Durdur","Стоп","停止","Stopp","停止"],
+mon_idle:["متوقف","Arrêté","Stopped","Detenido","Parado","Durdu","Остановлено","已停止","Gestoppt","停止中"],
+mon_run:["يعمل","En cours","Running","En marcha","Em execução","Çalışıyor","Работает","运行中","Läuft","実行中"],
+mon_err:["تعذّر الوصول للجهاز","Appareil injoignable","Can't reach the device","No se puede conectar al dispositivo","Não foi possível conectar ao dispositivo","Cihaza ulaşılamıyor","Нет связи с устройством","无法连接设备","Gerät nicht erreichbar","デバイスに接続できません"],
+mon_alarms:["الإنذارات","Alarmes","Alarms","Alarmas","Alarmes","Alarmlar","Тревоги","警报","Alarme","アラーム"],
+mon_none:["لا توجد إنذارات","Aucune alarme","No alarms","Sin alarmas","Sem alarmes","Alarm yok","Тревог нет","暂无警报","Keine Alarme","アラームはありません"],
+mon_limits:["الحدود (أدنى / أعلى)","Seuils (bas / haut)","Limits (low / high)","Límites (bajo / alto)","Limites (baixo / alto)","Sınırlar (alt / üst)","Пределы (мин. / макс.)","限值（下限 / 上限）","Grenzwerte (unten / oben)","しきい値（下限／上限）"],
+mon_ok:["عادي","Normal","Normal","Normal","Normal","Normal","Норма","正常","Normal","正常"],
+mon_hi:["مرتفع","Élevé","High","Alto","Alto","Yüksek","Высокий","偏高","Hoch","高い"],
+mon_lo:["منخفض","Bas","Low","Bajo","Baixo","Düşük","Низкий","偏低","Niedrig","低い"],
+mon_clear:["مسح","Effacer","Clear","Borrar","Limpar","Temizle","Очистить","清除","Löschen","クリア"],
+m_soil:["رطوبة التربة","Humidité du sol","Soil moisture","Humedad del suelo","Umidade do solo","Toprak nemi","Влажность почвы","土壤湿度","Bodenfeuchte","土壌水分"],
+m_vib:["الاهتزاز","Vibration","Vibration","Vibración","Vibração","Titreşim","Вибрация","振动","Vibration","振動"],
+tag:["رفيقك الذكي في كل تخصصات الجامعة","Votre compagnon d’étude IA pour tous les domaines","Your AI study companion for every field","Tu compañero de estudio con IA para cualquier área","Seu companheiro de estudo com IA para qualquer área","Her alan için yapay zekâ destekli çalışma arkadaşın","Ваш ИИ-помощник в учёбе по любому направлению","适用于所有专业的 AI 学习伙伴","Dein KI-Lernbegleiter für jedes Fach","あらゆる分野に対応するAI学習パートナー"],
+f1:["معلّم ذكي لكل تخصصات الجامعة","Un tuteur IA pour tous les domaines universitaires","An AI tutor for every university field","Un tutor de IA para cada área universitaria","Um tutor de IA para cada área universitária","Her üniversite alanı için yapay zekâ eğitmen","ИИ-репетитор для любого направления вуза","覆盖所有大学专业的 AI 导师","Ein KI-Tutor für jedes Studienfach","大学のあらゆる分野に対応するAIチューター"],
+f2:["اختبارات وبطاقات من ملاحظاتك الخاصة","Quiz et cartes à partir de vos propres notes","Quizzes and flashcards from your own notes","Cuestionarios y tarjetas a partir de tus apuntes","Quizzes e cartões a partir das suas anotações","Kendi notlarından testler ve kartlar","Тесты и карточки из ваших конспектов","根据你自己的笔记生成测验和卡片","Quizze und Karten aus deinen eigenen Notizen","自分のノートからクイズとカードを作成"],
+f3:["أدوات تقنية: حاسبات وقاموس وحساسات","Outils techniques : calculateurs, dictionnaire, capteurs","Technical tools: calculators, dictionary, sensors","Herramientas técnicas: calculadoras, diccionario, sensores","Ferramentas técnicas: calculadoras, dicionário, sensores","Teknik araçlar: hesaplayıcılar, sözlük, sensörler","Технические инструменты: калькуляторы, словарь, датчики","技术工具：计算器、词典、传感器","Technische Werkzeuge: Rechner, Wörterbuch, Sensoren","技術ツール：計算機・辞書・センサー"],
+nav_home:["الرئيسية","Accueil","Home","Inicio","Início","Ana sayfa","Главная","首页","Start","ホーム"],
+nav_tutor:["المعلّم","Tuteur","Tutor","Tutor","Tutor","Eğitmen","Репетитор","导师","Tutor","チューター"],
+nav_study:["مراجعة","Réviser","Study","Estudiar","Estudar","Çalış","Учёба","复习","Lernen","学習"],
+home_title:["ماذا تريد أن تدرس اليوم؟","Que voulez-vous étudier aujourd’hui ?","What do you want to study today?","¿Qué quieres estudiar hoy?","O que você quer estudar hoje?","Bugün ne çalışmak istiyorsun?","Что хотите изучать сегодня?","今天想学什么？","Was möchtest du heute lernen?","今日は何を学びますか？"],
+home_sub:["اختر تخصصك ليتكيّف المعلّم الذكي معه.","Choisissez votre domaine, le tuteur s’y adapte.","Pick your field and the AI tutor adapts to it.","Elige tu área y el tutor de IA se adapta.","Escolha sua área e o tutor de IA se adapta.","Alanını seç, yapay zekâ eğitmen ona uyum sağlar.","Выберите область, и ИИ-репетитор подстроится.","选择你的领域，AI 导师会随之调整。","Wähle dein Fach, der KI-Tutor passt sich an.","分野を選ぶと、AIチューターが合わせてくれます。"],
+subj_cs:["إعلام آلي","Informatique","Computer science","Informática","Ciência da computação","Bilgisayar bilimi","Информатика","计算机科学","Informatik","情報科学"],
+subj_math:["رياضيات","Mathématiques","Mathematics","Matemáticas","Matemática","Matematik","Математика","数学","Mathematik","数学"],
+subj_phys:["فيزياء","Physique","Physics","Física","Física","Fizik","Физика","物理","Physik","物理学"],
+subj_chem:["كيمياء","Chimie","Chemistry","Química","Química","Kimya","Химия","化学","Chemie","化学"],
+subj_bio:["علوم الطبيعة والحياة","Sciences de la nature et de la vie","Biology & life sciences","Biología y ciencias de la vida","Biologia e ciências da vida","Biyoloji ve yaşam bilimleri","Биология и науки о жизни","生物与生命科学","Biologie & Lebenswissenschaften","生物学・生命科学"],
+subj_med:["الطب والصحة","Médecine et santé","Medicine & health","Medicina y salud","Medicina e saúde","Tıp ve sağlık","Медицина и здоровье","医学与健康","Medizin & Gesundheit","医学・健康"],
+subj_eng:["هندسة وتكنولوجيا","Génie et technologie","Engineering & technology","Ingeniería y tecnología","Engenharia e tecnologia","Mühendislik ve teknoloji","Инженерия и технологии","工程与技术","Ingenieurwesen & Technik","工学・技術"],
+subj_oil:["المحروقات والمناجم","Hydrocarbures et mines","Hydrocarbons & mining","Hidrocarburos y minería","Hidrocarbonetos e mineração","Hidrokarbonlar ve madencilik","Углеводороды и горное дело","油气与矿业","Kohlenwasserstoffe & Bergbau","石油・鉱業"],
+subj_econ:["اقتصاد وتجارة وتسيير","Économie, commerce et gestion","Economics, business & management","Economía, comercio y gestión","Economia, comércio e gestão","Ekonomi, ticaret ve yönetim","Экономика, торговля и менеджмент","经济、商务与管理","Wirtschaft, Handel & Management","経済・商学・経営"],
+subj_law:["حقوق وعلوم سياسية","Droit et sciences politiques","Law & political science","Derecho y ciencias políticas","Direito e ciência política","Hukuk ve siyaset bilimi","Право и политология","法律与政治学","Recht & Politikwissenschaft","法学・政治学"],
+subj_lang:["لغات وآداب","Langues et lettres","Languages & literature","Lenguas y literatura","Línguas e literatura","Diller ve edebiyat","Языки и литература","语言与文学","Sprachen & Literatur","言語・文学"],
+subj_hum:["علوم إنسانية واجتماعية","Sciences humaines et sociales","Humanities & social sciences","Humanidades y ciencias sociales","Humanidades e ciências sociais","Beşeri ve sosyal bilimler","Гуманитарные и социальные науки","人文与社会科学","Geistes- & Sozialwissenschaften","人文・社会科学"],
+subj_psy:["علم النفس وعلوم التربية","Psychologie et sciences de l’éducation","Psychology & education","Psicología y educación","Psicologia e educação","Psikoloji ve eğitim","Психология и педагогика","心理学与教育学","Psychologie & Pädagogik","心理学・教育学"],
+subj_agri:["فلاحة وبيئة","Agronomie et environnement","Agriculture & environment","Agronomía y medio ambiente","Agronomia e meio ambiente","Tarım ve çevre","Агрономия и экология","农业与环境","Landwirtschaft & Umwelt","農学・環境"],
+subj_sport:["علوم الرياضة","Sciences du sport (STAPS)","Sport science","Ciencias del deporte","Ciências do esporte","Spor bilimleri","Спортивные науки","体育科学","Sportwissenschaft","スポーツ科学"],
+subj_islam:["علوم إسلامية","Sciences islamiques","Islamic studies","Estudios islámicos","Estudos islâmicos","İslami ilimler","Исламоведение","伊斯兰研究","Islamwissenschaft","イスラム学"],
+subj_arch:["عمارة وعمران","Architecture et urbanisme","Architecture & urban planning","Arquitectura y urbanismo","Arquitetura e urbanismo","Mimarlık ve şehir planlama","Архитектура и градостроительство","建筑与城市规划","Architektur & Stadtplanung","建築・都市計画"],
+subj_gen:["أي مادة","N’importe quelle matière","Any subject","Cualquier materia","Qualquer matéria","Herhangi bir ders","Любой предмет","任意学科","Beliebiges Fach","どの科目でも"],
+tut_field:["التخصص","Domaine","Field","Área","Área","Alan","Область","领域","Fachgebiet","分野"],
+tut_explain:["شرح","Expliquer","Explain","Explicar","Explicar","Açıkla","Объяснить","讲解","Erklären","解説"],
+tut_solve:["حل خطوة بخطوة","Résoudre","Solve","Resolver","Resolver","Çöz","Решить","解题","Lösen","解く"],
+tut_summ:["تلخيص","Résumer","Summarize","Resumir","Resumir","Özetle","Кратко","总结","Zusammenfassen","要約"],
+tut_write:["كتابة","Rédiger","Write","Redactar","Redigir","Yaz","Писать","写作","Schreiben","執筆"],
+tut_ph:["اسأل عن أي شيء في درسك…","Posez une question sur votre cours…","Ask anything about your course…","Pregunta lo que quieras sobre tu curso…","Pergunte qualquer coisa sobre o curso…","Dersinle ilgili her şeyi sor…","Спросите что угодно о вашем курсе…","询问任何与课程相关的问题…","Frag alles zu deinem Kurs…","授業について何でも聞いてください…"],
+tut_send:["إرسال","Envoyer","Send","Enviar","Enviar","Gönder","Отправить","发送","Senden","送信"],
+tut_new:["محادثة جديدة","Nouvelle discussion","New chat","Nuevo chat","Nova conversa","Yeni sohbet","Новый чат","新对话","Neuer Chat","新しいチャット"],
+tut_think:["جارٍ التفكير…","Réflexion…","Thinking…","Pensando…","Pensando…","Düşünüyor…","Думаю…","思考中…","Denke nach…","考え中…"],
+tut_empty:["اكتب سؤالك أو الصق نص درسك، وسأشرحه لك خطوة بخطوة.","Écrivez votre question ou collez votre cours, je vous guide pas à pas.","Type a question or paste your course text and I'll guide you step by step.","Escribe una pregunta o pega el texto de tu curso y te guío paso a paso.","Digite uma pergunta ou cole o texto do curso e eu guio você passo a passo.","Bir soru yaz ya da ders metnini yapıştır, adım adım anlatayım.","Напишите вопрос или вставьте текст курса, и я объясню шаг за шагом.","输入问题或粘贴课程文本，我会一步步带你理解。","Stell eine Frage oder füge deinen Kurstext ein, ich führe dich Schritt für Schritt.","質問を入力するか授業の文章を貼り付けてください。順を追って説明します。"],
+tut_note:["قد يخطئ الذكاء الاصطناعي. راجع المعلومات المهمة في مراجع مقررك.","L’IA peut se tromper. Vérifiez les points importants dans vos cours.","AI can make mistakes. Check important points against your course material.","La IA puede equivocarse. Verifica lo importante con tus materiales.","A IA pode errar. Confira o que for importante no material do curso.","Yapay zekâ hata yapabilir. Önemli bilgileri ders kaynaklarınla doğrula.","ИИ может ошибаться. Проверяйте важное по материалам курса.","AI 可能出错，重要内容请对照课程资料核实。","KI kann sich irren. Prüfe Wichtiges anhand deiner Kursunterlagen.","AIは間違えることがあります。重要な点は教材で確認してください。"],
+tut_med:["للتعلّم فقط، وليس نصيحة طبية.","À but pédagogique uniquement, pas un avis médical.","For learning only. Not medical advice.","Solo para aprender. No es consejo médico.","Apenas para estudo. Não é aconselhamento médico.","Yalnızca öğrenme amaçlıdır, tıbbi tavsiye değildir.","Только для обучения, не медицинская консультация.","仅供学习，不构成医疗建议。","Nur zum Lernen, keine medizinische Beratung.","学習用です。医療上のアドバイスではありません。"],
+tut_na:["المعلّم الذكي يعمل عند فتح الصفحة داخل Claude. نسخة التطبيق المستقل تحتاج خادما خاصا.","Le tuteur IA fonctionne quand la page est ouverte dans Claude. La version autonome nécessite un serveur dédié.","The AI tutor works when this page is opened inside Claude. The standalone app needs its own server.","El tutor de IA funciona al abrir la página dentro de Claude. La app independiente necesita su propio servidor.","O tutor de IA funciona quando a página é aberta dentro do Claude. O app independente precisa de servidor próprio.","Yapay zekâ eğitmen, sayfa Claude içinde açıldığında çalışır. Bağımsız uygulama kendi sunucusunu gerektirir.","ИИ-репетитор работает, когда страница открыта внутри Claude. Автономному приложению нужен свой сервер.","AI 导师需在 Claude 内打开此页面才能使用，独立应用需要自己的服务器。","Der KI-Tutor funktioniert, wenn die Seite in Claude geöffnet wird. Die eigenständige App braucht einen eigenen Server.","AIチューターはこのページをClaude内で開いたときに使えます。単体アプリには専用サーバーが必要です。"],
+tut_denied:["لم تتم الموافقة على استخدام الذكاء الاصطناعي في هذه الصفحة.","L’utilisation de l’IA n’a pas été autorisée pour cette page.","AI access wasn't allowed for this page.","No se permitió el acceso a la IA en esta página.","O acesso à IA não foi permitido nesta página.","Bu sayfa için yapay zekâ erişimine izin verilmedi.","Доступ к ИИ для этой страницы не разрешён.","未允许此页面使用 AI。","Der KI-Zugriff wurde für diese Seite nicht erlaubt.","このページでのAIの利用が許可されませんでした。"],
+tut_rate:["طلبات كثيرة. انتظر قليلا ثم حاول مجددا.","Trop de demandes. Patientez un moment puis réessayez.","Too many requests. Wait a moment and try again.","Demasiadas solicitudes. Espera un momento e inténtalo de nuevo.","Muitas solicitações. Aguarde um momento e tente novamente.","Çok fazla istek. Biraz bekleyip tekrar dene.","Слишком много запросов. Подождите и повторите.","请求过多，请稍候再试。","Zu viele Anfragen. Warte kurz und versuche es erneut.","リクエストが多すぎます。少し待ってからもう一度お試しください。"],
+tut_fail:["تعذّر الحصول على إجابة. حاول مجددا.","Impossible d’obtenir une réponse. Réessayez.","Couldn't get an answer. Try again.","No se pudo obtener respuesta. Inténtalo de nuevo.","Não foi possível obter resposta. Tente novamente.","Yanıt alınamadı. Tekrar dene.","Не удалось получить ответ. Повторите попытку.","未能获得回答，请重试。","Keine Antwort erhalten. Versuche es erneut.","回答を取得できませんでした。もう一度お試しください。"],
+study_title:["مراجعة ذكية","Révision intelligente","Smart revision","Repaso inteligente","Revisão inteligente","Akıllı tekrar","Умное повторение","智能复习","Intelligentes Lernen","スマート復習"],
+study_ph:["اكتب موضوعا أو الصق ملاحظاتك","Saisissez un sujet ou collez vos notes","Enter a topic or paste your notes","Escribe un tema o pega tus apuntes","Digite um tema ou cole suas anotações","Bir konu yaz ya da notlarını yapıştır","Введите тему или вставьте конспект","输入主题或粘贴笔记","Thema eingeben oder Notizen einfügen","トピックを入力するかノートを貼り付け"],
+study_quiz:["أنشئ اختبارا","Créer un quiz","Make a quiz","Crear un cuestionario","Criar um quiz","Test oluştur","Создать тест","生成测验","Quiz erstellen","クイズを作る"],
+study_cards:["أنشئ بطاقات","Créer des cartes","Make flashcards","Crear tarjetas","Criar cartões","Kartlar oluştur","Создать карточки","生成卡片","Karten erstellen","カードを作る"],
+study_loading:["جارٍ التحضير…","Préparation…","Preparing…","Preparando…","Preparando…","Hazırlanıyor…","Готовим…","正在准备…","Wird vorbereitet…","準備中…"],
+study_need:["اكتب موضوعا أولا.","Saisissez d’abord un sujet.","Enter a topic first.","Escribe un tema primero.","Digite um tema primeiro.","Önce bir konu yaz.","Сначала введите тему.","请先输入主题。","Gib zuerst ein Thema ein.","先にトピックを入力してください。"],
+study_next:["التالي","Suivant","Next","Siguiente","Próximo","Sonraki","Далее","下一题","Weiter","次へ"],
+study_prev:["السابق","Précédent","Previous","Anterior","Anterior","Önceki","Назад","上一张","Zurück","前へ"],
+study_score:["النتيجة: {s} من {n}","Score : {s} sur {n}","Score: {s} of {n}","Puntuación: {s} de {n}","Pontuação: {s} de {n}","Puan: {s} / {n}","Результат: {s} из {n}","得分：{s} / {n}","Ergebnis: {s} von {n}","スコア：{s} / {n}"],
+study_ok:["صحيح","Correct","Correct","Correcto","Correto","Doğru","Верно","正确","Richtig","正解"],
+study_no:["ليس تماما","Pas tout à fait","Not quite","No exactamente","Não exatamente","Tam değil","Не совсем","不太对","Nicht ganz","惜しい"],
+study_q:["السؤال {i} من {n}","Question {i} sur {n}","Question {i} of {n}","Pregunta {i} de {n}","Pergunta {i} de {n}","Soru {i} / {n}","Вопрос {i} из {n}","第 {i} / {n} 题","Frage {i} von {n}","問題 {i} / {n}"],
+study_c:["البطاقة {i} من {n}","Carte {i} sur {n}","Card {i} of {n}","Tarjeta {i} de {n}","Cartão {i} de {n}","Kart {i} / {n}","Карточка {i} из {n}","第 {i} / {n} 张","Karte {i} von {n}","{i} / {n} 枚目"],
+s_lang:["اللغة","Langue","Language","Idioma","Idioma","Dil","Язык","语言","Sprache","言語"],
+s_dictnote:["القاموس يبقى بثلاث لغات (العربية، الفرنسية، الإنجليزية) لأنها لغات الميدان.","Le dictionnaire reste en trois langues (arabe, français, anglais), celles du terrain.","The dictionary stays in three languages (Arabic, French, English), the languages of the field.","El diccionario se mantiene en tres idiomas (árabe, francés, inglés), los del campo.","O dicionário continua em três idiomas (árabe, francês, inglês), os do campo.","Sözlük sahanın dilleri olan üç dilde (Arapça, Fransızca, İngilizce) kalır.","Словарь остаётся на трёх языках (арабский, французский, английский) — языках отрасли.","词典保持三种语言（阿拉伯语、法语、英语），这些是现场常用语言。","Das Wörterbuch bleibt dreisprachig (Arabisch, Französisch, Englisch), den Sprachen der Praxis.","辞書は現場で使われる3言語（アラビア語・フランス語・英語）のままです。"]
+};
+let li = 2;
+const t = (k, v) => {
+  const a = T[k]; let s = a ? (a[li] || a[2]) : k;
+  if (v) for (const x in v) s = s.split('{' + x + '}').join(v[x]);
+  return s;
+};
+function applyLang() {
+  const r = document.documentElement;
+  r.lang = LANGS[li][0]; r.dir = LANGS[li][0] === 'ar' ? 'rtl' : 'ltr';
+}
+function initLang() {
+  let c = S.get('lang');
+  if (!c) { const nav = (navigator.language || 'en').slice(0, 2).toLowerCase(); c = LANGS.some(l => l[0] === nav) ? nav : 'en'; }
+  li = Math.max(0, LANGS.findIndex(l => l[0] === c)); applyLang();
+}
+
+/* ---------- theme ---------- */
+const THEMES = [['auto', 'th_auto', '◐'], ['light', 'th_light', '☀'], ['dark', 'th_dark', '☾']];
+function applyTheme() {
+  const th = S.get('theme') || 'auto', r = document.documentElement;
+  if (th === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', th);
+  $('tc').content = getComputedStyle(r).getPropertyValue('--card').trim() || '#ffffff';
+}
+if (window.matchMedia) { try { matchMedia('(prefers-color-scheme: dark)').addEventListener('change', applyTheme); } catch (e) {} }
+function setTheme(th) { S.set('theme', th); applyTheme(); drawHeader(); if (!$('welcome').hidden) renderWelcome(); else go(cur); }
+
+/* ---------- logo ---------- */
+const LN = "M167.0 440.3L167.0 437.3L167.1 434.3L167.2 431.2L167.2 428.2L167.3 425.0L167.4 421.9L167.4 418.7L167.5 415.5L167.6 412.3L167.7 409.0L167.7 405.7L167.8 402.4L167.9 399.0L168.0 395.7L168.1 392.3L168.2 388.8L168.4 385.4L168.5 382.0L168.6 378.5L168.7 375.0L168.9 371.5L169.1 368.0L169.2 364.4L169.4 360.9L169.6 357.3L169.8 353.8L170.0 350.2L170.2 346.6L170.4 343.0L170.7 339.4L170.9 335.8L171.2 332.2L171.5 328.6L171.8 324.9L172.1 321.3L172.5 317.7L172.8 314.1L173.2 310.5L173.5 306.9L173.9 303.3L174.3 299.7L174.6 296.1L175.0 292.5L175.4 288.9L175.8 285.3L176.2 281.8L176.6 278.2L176.9 274.7L177.3 271.1L177.8 267.6L178.2 264.1L178.6 260.6L179.0 257.2L179.4 253.7L179.9 250.3L180.3 246.9L180.8 243.5L181.2 240.1L181.7 236.8L182.2 233.4L182.7 230.1L183.2 226.9L183.7 223.6L184.2 220.4L184.7 217.3L185.3 214.1L185.8 211.0L186.4 207.9L187.0 204.9L187.5 201.9L188.1 198.9L188.8 195.9L189.4 193.1L190.0 190.2L190.7 187.4L191.3 184.6L192.0 181.9L192.7 179.2L193.4 176.6L194.1 174.0L194.8 171.5L195.6 169.0L196.3 166.6L197.1 164.2L197.9 161.9L198.7 159.6L199.4 157.4L200.3 155.3L201.1 153.2L201.9 151.2L202.7 149.2L203.6 147.3L204.4 145.5L205.3 143.7L206.2 142.1L207.0 140.4L207.9 138.9L208.8 137.4L209.6 136.0L210.5 134.7L211.4 133.5L212.2 132.3L213.1 131.3L213.9 130.3L214.8 129.4L215.6 128.5L216.3 127.8L217.1 127.1L217.8 126.5L218.5 126.0L219.2 125.6L219.8 125.2L220.4 124.9L221.0 124.7L221.6 124.5L222.1 124.3L222.6 124.2L223.0 124.2L223.5 124.1L223.9 124.1L224.1 124.1L224.1 124.1L224.2 124.2L224.4 124.2L224.6 124.4L225.0 124.6L225.4 124.9L225.9 125.3L226.5 125.9L227.1 126.5L227.8 127.4L228.6 128.3L229.3 129.4L230.1 130.6L230.9 132.0L231.8 133.4L232.6 135.0L233.4 136.7L234.3 138.5L235.1 140.5L236.0 142.5L236.8 144.6L237.6 146.9L238.5 149.2L239.3 151.6L240.1 154.1L240.9 156.7L241.7 159.4L242.4 162.1L243.2 164.9L244.0 167.8L244.7 170.8L245.5 173.8L246.2 176.9L247.0 180.1L247.7 183.3L248.4 186.6L249.1 189.9L249.8 193.3L250.5 196.8L251.2 200.2L251.9 203.8L252.5 207.3L253.2 210.9L253.9 214.6L254.5 218.3L255.2 222.0L255.9 225.7L256.5 229.5L257.2 233.3L257.8 237.1L258.5 241.0L259.1 244.9L259.8 248.7L260.4 252.6L261.1 256.5L261.7 260.5L262.4 264.4L263.0 268.3L263.6 272.3L264.2 276.2L264.8 280.2L265.4 284.1L265.9 288.1L266.5 292.0L267.0 296.0L267.5 299.9L268.0 303.8L268.4 307.7L268.9 311.6L269.4 315.5L269.8 319.4L270.3 323.2L270.8 327.0L271.2 330.8L271.7 334.5L272.1 338.3L272.6 341.9L273.1 345.6L273.6 349.2L274.0 352.8L274.5 356.3L275.1 359.8L275.6 363.3L276.1 366.7L276.7 370.0L277.3 373.3L277.9 376.6L278.5 379.8L279.1 382.9L279.7 386.0L280.4 389.0L281.1 391.9L281.8 394.8L282.5 397.7L283.3 400.4L284.1 403.2L284.9 405.8L285.7 408.4L286.5 410.9L287.4 413.4L288.3 415.7L289.3 418.1L290.3 420.3L291.3 422.5L292.4 424.7L293.5 426.8L294.7 428.9L296.0 430.9L297.4 432.8L298.9 434.8L300.5 436.7L302.3 438.5L304.4 440.3L306.7 441.9L309.2 443.5L312.1 444.8L315.2 445.8L318.6 446.4L321.8 446.6L324.5 446.5L327.0 446.2L329.4 445.6L331.8 444.9L334.0 444.1L336.1 443.1L338.1 442.0L340.0 440.8L341.7 439.5L343.4 438.1L345.0 436.7L346.5 435.3L347.9 433.7L349.2 432.2L350.5 430.6L351.7 428.9L352.9 427.2L354.0 425.5L355.1 423.7L356.2 421.8L357.2 419.9L358.2 418.0L359.2 416.0L360.1 414.0L361.0 412.0L362.0 409.8L362.8 407.7L363.7 405.5L364.5 403.2L365.4 400.9L366.2 398.6L367.0 396.2L367.8 393.7L368.5 391.2L369.3 388.7L370.1 386.1L370.8 383.5L371.5 380.8L372.2 378.1L372.9 375.3L373.6 372.5L374.3 369.6L375.0 366.7L375.7 363.8L376.3 360.8L377.0 357.8L377.7 354.7L378.3 351.6L379.0 348.5L379.6 345.3L380.3 342.1L380.9 338.8L381.5 335.6L382.2 332.2L382.8 328.9L383.5 325.5L384.1 322.1L384.8 318.6L385.5 315.1L386.1 311.6L386.8 308.1L387.5 304.5L388.1 300.9L388.8 297.3L389.5 293.6L390.2 289.9L390.9 286.2L391.7 282.5L392.4 278.7L393.1 275.0L393.8 271.2L394.5 267.3L395.1 263.5L395.8 259.6L396.4 255.7L397.0 251.7L397.7 247.8L398.2 243.8L398.8 239.8L399.4 235.8L399.9 231.8L400.5 227.8L401.0 223.7L401.5 219.6L402.0 215.6L402.5 211.5L403.0 207.3L403.5 203.2L404.0 199.1L404.4 194.9L404.9 190.8L405.3 186.6L405.8 182.5L406.2 178.3L406.7 174.1L407.1 169.9L407.5 165.7L408.0 161.6L408.4 157.4L408.9 153.2L409.3 149.0L409.7 144.8L410.2 140.6L410.6 136.4L411.1 132.3L411.5 128.1L412.0 123.9L412.5 119.8L413.0 115.6L413.5 111.5L414.0 107.4L414.5 103.2L415.0 99.1L415.5 95.0L416.1 90.9L416.6 86.9L417.2 82.8L417.8 78.8L418.4 74.7L418.9 70.7L419.0 69.6L418.8 68.5L418.3 67.5L417.7 66.6L416.8 65.9L415.8 65.3L414.7 65.1L413.6 65.0L412.5 65.2L411.5 65.7L410.6 66.3L409.9 67.2L409.3 68.2L409.1 69.3L408.4 73.3L407.8 77.3L407.2 81.3L406.5 85.4L405.9 89.4L405.2 93.5L404.5 97.6L403.8 101.6L403.1 105.7L402.4 109.8L401.6 113.9L400.8 118.0L400.1 122.1L399.3 126.3L398.5 130.4L397.7 134.5L396.9 138.6L396.1 142.7L395.2 146.8L394.4 151.0L393.6 155.1L392.7 159.2L391.9 163.3L391.0 167.4L390.1 171.5L389.3 175.6L388.4 179.7L387.5 183.8L386.7 187.9L385.8 191.9L384.9 196.0L384.1 200.0L383.2 204.1L382.4 208.1L381.5 212.1L380.7 216.1L379.8 220.1L379.0 224.1L378.2 228.1L377.3 232.0L376.5 235.9L375.7 239.9L374.9 243.8L374.1 247.6L373.4 251.5L372.6 255.3L371.8 259.2L371.1 263.0L370.3 266.7L369.6 270.5L368.8 274.2L368.1 277.9L367.4 281.6L366.6 285.2L365.9 288.8L365.1 292.4L364.3 296.0L363.5 299.5L362.7 302.9L361.9 306.4L361.0 309.8L360.2 313.2L359.3 316.5L358.5 319.8L357.6 323.0L356.7 326.2L355.8 329.4L354.9 332.5L354.0 335.6L353.0 338.6L352.1 341.6L351.2 344.5L350.3 347.4L349.3 350.2L348.4 353.0L347.4 355.8L346.5 358.4L345.5 361.1L344.6 363.7L343.7 366.2L342.7 368.7L341.8 371.1L340.8 373.4L339.9 375.7L339.0 378.0L338.0 380.1L337.1 382.3L336.2 384.3L335.3 386.3L334.4 388.2L333.5 390.1L332.6 391.8L331.7 393.6L330.8 395.2L330.0 396.8L329.1 398.2L328.3 399.6L327.5 401.0L326.7 402.2L325.9 403.4L325.1 404.4L324.4 405.4L323.7 406.3L323.0 407.1L322.4 407.8L321.8 408.4L321.3 408.9L320.8 409.3L320.4 409.6L320.1 409.9L319.9 410.0L319.7 410.1L319.7 410.1L319.7 410.0L319.9 409.9L320.2 409.8L320.5 409.6L321.0 409.5L321.5 409.4L322.2 409.4L323.5 409.4L324.8 409.7L326.0 410.1L327.0 410.5L327.7 410.9L328.1 411.2L328.3 411.3L328.3 411.3L328.2 411.1L328.0 410.7L327.6 410.2L327.2 409.4L326.7 408.6L326.2 407.5L325.6 406.3L325.0 405.0L324.4 403.5L323.7 401.9L323.1 400.1L322.4 398.3L321.7 396.3L321.0 394.3L320.3 392.1L319.6 389.8L318.9 387.5L318.1 385.0L317.4 382.5L316.7 379.8L315.9 377.1L315.2 374.4L314.4 371.5L313.6 368.6L312.8 365.6L312.0 362.5L311.3 359.4L310.4 356.2L309.6 353.0L308.8 349.7L308.0 346.3L307.2 342.9L306.4 339.5L305.5 336.0L304.7 332.4L303.9 328.9L303.0 325.2L302.2 321.6L301.4 317.9L300.6 314.2L299.7 310.4L298.9 306.6L298.1 302.8L297.3 299.0L296.5 295.1L295.8 291.3L295.0 287.4L294.2 283.5L293.5 279.5L292.8 275.6L292.1 271.7L291.4 267.7L290.7 263.8L290.0 259.8L289.3 255.9L288.7 251.9L288.0 248.0L287.3 244.0L286.6 240.1L285.9 236.2L285.2 232.3L284.5 228.4L283.8 224.6L283.0 220.7L282.3 216.9L281.5 213.1L280.7 209.4L280.0 205.7L279.2 202.0L278.4 198.3L277.6 194.7L276.8 191.1L275.9 187.6L275.1 184.1L274.3 180.6L273.4 177.2L272.5 173.8L271.7 170.5L270.8 167.3L269.9 164.1L269.0 160.9L268.0 157.8L267.1 154.8L266.1 151.8L265.2 148.9L264.2 146.0L263.2 143.3L262.2 140.5L261.2 137.9L260.1 135.3L259.0 132.8L257.9 130.4L256.8 128.0L255.7 125.7L254.5 123.4L253.3 121.3L252.1 119.2L250.8 117.2L249.4 115.2L248.0 113.4L246.6 111.6L245.0 109.9L243.4 108.3L241.7 106.7L239.9 105.3L238.0 104.0L235.9 102.8L233.7 101.8L231.4 101.0L229.0 100.4L226.5 100.0L224.1 99.9L221.9 100.0L219.8 100.2L217.8 100.5L215.7 101.0L213.8 101.6L211.9 102.4L210.0 103.2L208.2 104.1L206.5 105.2L204.8 106.3L203.2 107.5L201.6 108.8L200.1 110.1L198.6 111.5L197.2 113.0L195.8 114.5L194.5 116.1L193.2 117.7L191.9 119.4L190.7 121.2L189.5 123.0L188.3 124.9L187.2 126.8L186.0 128.7L184.9 130.8L183.8 132.8L182.8 134.9L181.7 137.1L180.7 139.3L179.7 141.6L178.7 143.9L177.7 146.2L176.7 148.6L175.7 151.1L174.8 153.6L173.8 156.1L172.9 158.7L172.0 161.3L171.1 164.0L170.2 166.7L169.3 169.5L168.4 172.3L167.6 175.1L166.7 178.0L165.9 180.9L165.0 183.8L164.2 186.8L163.4 189.8L162.6 192.9L161.8 196.0L161.0 199.1L160.2 202.3L159.4 205.4L158.7 208.7L157.9 211.9L157.2 215.2L156.4 218.5L155.7 221.8L155.0 225.2L154.3 228.6L153.6 232.0L153.0 235.4L152.3 238.8L151.6 242.3L151.0 245.8L150.4 249.3L149.8 252.8L149.2 256.4L148.6 260.0L148.0 263.5L147.5 267.1L146.9 270.7L146.4 274.4L145.9 278.0L145.4 281.6L144.9 285.3L144.4 289.0L144.0 292.6L143.6 296.3L143.1 300.0L142.7 303.7L142.3 307.4L142.0 311.1L141.6 314.7L141.2 318.4L140.9 322.1L140.5 325.8L140.2 329.5L139.8 333.2L139.5 336.9L139.2 340.5L138.8 344.2L138.5 347.8L138.2 351.5L137.9 355.1L137.6 358.7L137.2 362.3L137.0 365.9L136.7 369.5L136.4 373.1L136.1 376.6L135.8 380.2L135.6 383.7L135.3 387.2L135.1 390.6L134.9 394.1L134.7 397.5L134.5 400.9L134.3 404.3L134.1 407.7L133.9 411.0L133.8 414.3L133.7 417.6L133.5 420.9L133.4 424.1L133.3 427.3L133.2 430.4L133.1 433.6L133.1 436.7L133.0 439.7L133.4 443.5L134.6 447.1L136.5 450.4L139.2 453.1L142.4 455.2L145.9 456.5L149.7 457.0L153.5 456.6L157.1 455.4L160.4 453.5L163.1 450.8L165.2 447.6L166.5 444.1Z", LL = "M58.3 312.8L65.0 311.4L71.7 309.9L78.4 308.5L85.1 307.0L91.9 305.5L98.6 303.9L105.3 302.4L112.1 300.8L118.8 299.2L125.6 297.6L132.4 296.0L139.1 294.4L145.9 292.7L152.7 291.1L159.5 289.4L166.3 287.8L173.1 286.1L179.9 284.4L186.7 282.8L193.6 281.1L200.4 279.5L207.3 277.8L214.1 276.2L221.0 274.6L227.9 272.9L234.7 271.3L241.6 269.7L248.5 268.2L255.4 266.6L262.4 265.1L269.3 263.5L276.2 262.0L283.1 260.4L290.1 258.8L297.0 257.2L303.9 255.6L310.9 254.0L317.8 252.3L324.7 250.6L331.7 249.0L338.6 247.3L345.5 245.6L352.5 243.9L359.4 242.1L366.3 240.4L373.3 238.7L380.2 237.0L387.2 235.3L394.1 233.6L401.1 231.9L408.0 230.2L415.0 228.6L422.0 226.9L428.9 225.3L435.9 223.7L442.9 222.1L449.9 220.5L456.9 219.0L463.8 217.4L470.8 215.9L471.7 215.6L472.5 215.2L473.1 214.5L473.6 213.8L473.9 212.9L474.0 212.1L473.9 211.2L473.6 210.3L473.2 209.5L472.5 208.9L471.8 208.4L470.9 208.1L470.1 208.0L469.2 208.1L462.2 209.6L455.2 211.1L448.1 212.5L441.1 214.0L434.1 215.4L427.1 216.8L420.1 218.2L413.0 219.6L406.0 221.0L399.0 222.4L392.0 223.7L384.9 225.1L377.9 226.4L370.9 227.8L363.9 229.1L356.8 230.5L349.8 231.8L342.8 233.2L335.8 234.6L328.8 235.9L321.8 237.3L314.8 238.7L307.8 240.1L300.8 241.5L293.9 243.0L286.9 244.4L279.9 245.9L273.0 247.4L266.1 248.9L259.1 250.4L252.2 251.9L245.3 253.4L238.4 254.9L231.4 256.3L224.5 257.8L217.6 259.2L210.7 260.6L203.8 261.9L196.9 263.3L190.0 264.7L183.1 266.0L176.2 267.3L169.3 268.6L162.4 269.9L155.6 271.3L148.7 272.6L141.8 273.9L135.0 275.2L128.2 276.5L121.3 277.8L114.5 279.1L107.7 280.4L100.9 281.7L94.2 283.0L87.4 284.4L80.6 285.7L73.9 287.1L67.2 288.5L60.5 289.8L53.7 291.2L51.4 292.0L49.3 293.3L47.5 295.0L46.2 297.0L45.3 299.4L45.0 301.8L45.2 304.3L46.0 306.6L47.3 308.7L49.0 310.5L51.0 311.8L53.4 312.7L55.8 313.0Z", LNC = "M150 440C152 320 172 112 224 112C276 112 282 428 322 428C362 428 390 230 414 70", LLC = "M56 302C190 274 330 242 470 212";
+const GEAR = (() => {
+  const cx = 263, cy = 255, ro = 226, ri = 194, n = 10, tt = .12, tb = .16, st = 2 * Math.PI / n, pts = [];
+  const pt = (r, a) => [cx + r * Math.cos(a), cy + r * Math.sin(a)];
+  for (let i = 0; i < n; i++) {
+    const a = i * st - Math.PI / 2;
+    pts.push(pt(ri, a - tb), pt(ro, a - tt), pt(ro, a + tt), pt(ri, a + tb));
+    const a1 = a + tb, a2 = a + st - tb;
+    for (let k = 1; k < 4; k++) pts.push(pt(ri, a1 + (a2 - a1) * k / 4));
+  }
+  return 'M' + pts.map(q => q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join('L') + `ZM${cx + 120} ${cy}A120 120 0 1 0 ${cx - 120} ${cy}A120 120 0 1 0 ${cx + 120} ${cy}Z`;
+})();
+let lgid = 0;
+const logo = (cls, anim) => {
+  const id = 'lm' + (++lgid);
+  const defs = anim ? `<defs><mask id="${id}a" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><path class="mk" pathLength="1" d="${LNC}" fill="none" stroke="#fff" stroke-width="90" stroke-linecap="round"/></mask><mask id="${id}b" maskUnits="userSpaceOnUse" x="0" y="0" width="512" height="512"><path class="mk m2" pathLength="1" d="${LLC}" fill="none" stroke="#fff" stroke-width="90" stroke-linecap="round"/></mask></defs>` : '';
+  return `<svg class="logo ${cls} ${anim ? 'anim' : ''}" viewBox="0 0 512 512" aria-hidden="true">${defs}<g transform="translate(-7 1)"><path class="gr" fill-rule="evenodd" d="${GEAR}"/><g class="nn" transform="translate(263 255) scale(.95) translate(-263 -255)"><path d="${LN}"${anim ? ` mask="url(#${id}a)"` : ''}/><path d="${LL}"${anim ? ` mask="url(#${id}b)"` : ''}/></g></g></svg>`;
+};
+
+/* ---------- helpers ---------- */
+const fld = (id, l, v) => `<div><label class="l" for="${id}">${l}</label><input id="${id}" inputmode="decimal" value="${v}"></div>`;
+const M = {};
+
+/* ---------- tools ---------- */
+M.loop = el => {
+  el.innerHTML = `<div class="g">${fld('lo', t('lo'), 0)}${fld('hi', t('hi'), 10)}</div><div class="g">${fld('ma', t('ma'), 12)}${fld('val', t('val'), '')}</div><div class="r"><b id="o"></b><span id="s"></span></div><table class="t" id="tb"></table>`;
+  const lo = $('lo'), hi = $('hi'), ma = $('ma'), val = $('val');
+  const rg = () => { const a = n(lo.value), b = n(hi.value); return a == null || b == null || a == b ? null : [a, b]; };
+  const tv = (m, r) => r[0] + (m - 4) / 16 * (r[1] - r[0]);
+  const tm = (v, r) => 4 + (v - r[0]) / (r[1] - r[0]) * 16;
+  const st = m => m < 3.6 ? ['st_f1', 'var(--bad)'] : m < 3.8 ? ['st_u', 'var(--warn)'] : m <= 20.5 ? ['st_ok', 'var(--ok)'] : m <= 21 ? ['st_o', 'var(--warn)'] : ['st_f2', 'var(--bad)'];
+  const show = (m, r) => { $('o').textContent = `${f(m)} mA = ${f(tv(m, r))}`; const [k, c] = st(m); $('s').textContent = `${t(k)} (${f((m - 4) / 16 * 100, 1)}%)`; $('s').style.color = c; };
+  const tab = () => { const r = rg(); $('tb').innerHTML = r ? `<tr><th>%</th><th>mA</th><th>${t('val')}</th></tr>` + [0, 25, 50, 75, 100].map(p => { const m = 4 + p * .16; return `<tr><td>${p}</td><td>${f(m, 2)}</td><td>${f(tv(m, r))}</td></tr>`; }).join('') : ''; };
+  const fromMa = () => { const r = rg(), m = n(ma.value); if (!r || m == null) { $('o').textContent = '—'; return; } val.value = f(tv(m, r), 4); show(m, r); };
+  const fromVal = () => { const r = rg(), v = n(val.value); if (!r || v == null) { $('o').textContent = '—'; return; } const m = tm(v, r); ma.value = f(m, 4); show(m, r); };
+  ma.oninput = fromMa; val.oninput = fromVal;
+  lo.oninput = hi.oninput = () => { fromMa(); tab(); };
+  fromMa(); tab();
+};
+
+const UN = {
+  press: { bar: 1, psi: 0.0689476, kPa: 0.01, MPa: 10, 'kg/cm²': 0.980665, atm: 1.01325, mmHg: 0.00133322, 'mH₂O': 0.0980665 },
+  flow: { 'm³/h': 1, 'L/min': 0.06, 'L/s': 3.6, gpm: 0.2271247, 'bbl/h': 0.158987 },
+  len: { m: 1, cm: 0.01, mm: 0.001, km: 1000, ft: 0.3048, in: 0.0254 },
+  temp: { '°C': 1, '°F': 1, K: 1 }
+};
+const tc = (v, a, b) => { const c = a == '°C' ? v : a == '°F' ? (v - 32) * 5 / 9 : v - 273.15; return b == '°C' ? c : b == '°F' ? c * 9 / 5 + 32 : c + 273.15; };
+M.units = el => {
+  el.innerHTML = `<label class="l" for="c">${t('u_type')}</label><select id="c"></select><div style="margin:10px 0">${fld('v', t('val'), 1)}</div><div class="g"><div><label class="l" for="a">${t('u_from')}</label><select id="a"></select></div><div><label class="l" for="b">${t('u_to')}</label><select id="b"></select></div></div><div class="r"><b id="o"></b></div><table class="t" id="tb"></table>`;
+  $('c').innerHTML = Object.keys(UN).map(k => `<option value="${k}">${t('c_' + k)}</option>`).join('');
+  const cv = (x, a, b) => $('c').value == 'temp' ? tc(x, a, b) : x * UN[$('c').value][a] / UN[$('c').value][b];
+  const fill = () => { const o = Object.keys(UN[$('c').value]).map(k => `<option>${k}</option>`).join(''); $('a').innerHTML = o; $('b').innerHTML = o; $('b').selectedIndex = 1; };
+  const calc = () => {
+    const x = n($('v').value); if (x == null) { $('o').textContent = '—'; $('tb').innerHTML = ''; return; }
+    $('o').textContent = `${f(cv(x, $('a').value, $('b').value), 5)} ${$('b').value}`;
+    $('tb').innerHTML = Object.keys(UN[$('c').value]).map(k => `<tr><td>${k}</td><td>${f(cv(x, $('a').value, k), 5)}</td></tr>`).join('');
+  };
+  $('c').onchange = () => { fill(); calc(); };
+  $('a').onchange = $('b').onchange = $('v').oninput = calc;
+  fill(); calc();
+};
+
+M.pt = el => {
+  el.innerHTML = `<label class="l" for="r0">${t('pt_type')}</label><select id="r0"><option value="100">Pt100</option><option value="1000">Pt1000</option></select><div class="g" style="margin-top:10px">${fld('T', t('pt_T'), 100)}${fld('R', t('resist'), '')}</div><div class="r"><b id="o"></b><span>${t('pt_valid')}</span></div><table class="t" id="tb"></table>`;
+  const A = 3.9083e-3, B = -5.775e-7, C = -4.183e-12;
+  const RT = (T, R0) => T >= 0 ? R0 * (1 + A * T + B * T * T) : R0 * (1 + A * T + B * T * T + C * (T - 100) * T * T * T);
+  const inv = (R, R0) => { let T = (R / R0 - 1) / A; for (let i = 0; i < 30; i++) { const d = (RT(T + .01, R0) - RT(T - .01, R0)) / .02; T -= (RT(T, R0) - R) / d; } return T; };
+  const tab = () => { const R0 = +$('r0').value; $('tb').innerHTML = '<tr><th>°C</th><th>Ω</th></tr>' + [-50, 0, 50, 100, 150, 200].map(x => `<tr><td>${x}</td><td>${f(RT(x, R0), 2)}</td></tr>`).join(''); };
+  const fromT = () => { const x = n($('T').value), R0 = +$('r0').value; if (x == null) { $('o').textContent = '—'; return; } const r = RT(x, R0); $('R').value = f(r, 3); $('o').textContent = `${f(x, 2)} °C = ${f(r, 3)} Ω`; };
+  const fromR = () => { const r = n($('R').value), R0 = +$('r0').value; if (r == null || r <= 0) { $('o').textContent = '—'; return; } const x = inv(r, R0); $('T').value = f(x, 3); $('o').textContent = `${f(r, 3)} Ω = ${f(x, 2)} °C`; };
+  $('T').oninput = fromT; $('R').oninput = fromR;
+  $('r0').onchange = () => { fromT(); tab(); };
+  fromT(); tab();
+};
+
+M.ohm = el => {
+  el.innerHTML = `<p class="hint">${t('ohm_hint')}</p><div class="g">${fld('V', t('volt'), '')}${fld('I', t('curr'), '')}${fld('R', t('resist'), '')}${fld('P', t('power'), '')}</div>`;
+  let ord = [];
+  const solve = (a, x, b, y) => {
+    const k = { [a]: x, [b]: y }; let V = k.V, I = k.I, R = k.R, P = k.P;
+    if (V != null && I != null) { R = V / I; P = V * I; }
+    else if (V != null && R != null) { I = V / R; P = V * V / R; }
+    else if (V != null && P != null) { I = P / V; R = V * V / P; }
+    else if (I != null && R != null) { V = I * R; P = I * I * R; }
+    else if (I != null && P != null) { V = P / I; R = P / (I * I); }
+    else { V = Math.sqrt(P * R); I = Math.sqrt(P / R); }
+    return { V, I, R, P };
+  };
+  ['V', 'I', 'R', 'P'].forEach(id => {
+    $(id).oninput = () => {
+      ord = ord.filter(x => x != id); if ($(id).value.trim() !== '') ord.push(id); ord = ord.slice(-2);
+      if (ord.length < 2) return;
+      const a = ord[0], b = ord[1], x = n($(a).value), y = n($(b).value); if (x == null || y == null) return;
+      const r = solve(a, x, b, y);
+      ['V', 'I', 'R', 'P'].forEach(k => { if (k != a && k != b) { $(k).value = f(r[k], 4); $(k).style.background = 'var(--card)'; } else $(k).style.background = ''; });
+    };
+  });
+};
+
+M.lvl = el => {
+  el.innerHTML = `<div class="g">${fld('h', t('lv_h'), 2)}${fld('rho', t('lv_rho'), 1000)}</div><div class="g">${fld('p', t('lv_p'), '')}${fld('hm', t('lv_hm'), 5)}</div><div class="r"><b id="o"></b><span id="s"></span></div>`;
+  const G = 9.80665;
+  const upd = h => {
+    const rho = n($('rho').value), hm = n($('hm').value);
+    if (h == null || rho == null) { $('o').textContent = '—'; $('s').textContent = ''; return; }
+    const P = rho * G * h; $('o').textContent = `${f(P / 1000, 3)} kPa = ${f(P / 1e5, 4)} bar`;
+    $('s').textContent = hm > 0 ? t('lv_tx', { ma: f(4 + 16 * h / hm, 2), p: f(h / hm * 100, 1) }) : '';
+  };
+  const fromH = () => { const h = n($('h').value), rho = n($('rho').value); if (h != null && rho != null) $('p').value = f(rho * G * h / 100, 2); upd(h); };
+  const fromP = () => { const p = n($('p').value), rho = n($('rho').value); if (p != null && rho > 0) { const h = p * 100 / (rho * G); $('h').value = f(h, 3); upd(h); } };
+  $('h').oninput = fromH; $('p').oninput = fromP; $('rho').oninput = $('hm').oninput = fromH;
+  fromH();
+};
+
+M.adc = el => {
+  el.innerHTML = `<div class="g"><div><label class="l" for="N">${t('adc_bits')}</label><select id="N"><option>8</option><option>10</option><option selected>12</option><option>16</option></select></div>${fld('vr', 'Vref (V)', 3.3)}</div><div class="g">${fld('v', t('volt'), 1.65)}${fld('c', t('adc_c'), '')}</div><div class="r"><b id="o"></b><span id="s"></span></div>`;
+  const calc = src => {
+    const N = +$('N').value, max = 2 ** N, vr = n($('vr').value); if (vr == null || vr <= 0) { $('o').textContent = '—'; return; }
+    const lsb = vr / max;
+    if (src == 'c') { const c = n($('c').value); if (c != null) $('v').value = f(c * lsb, 4); }
+    else { const v = n($('v').value); if (v != null) $('c').value = Math.max(0, Math.min(max - 1, Math.round(v / lsb))); }
+    $('o').textContent = `LSB = ${f(lsb * 1000, 4)} mV`;
+    $('s').textContent = t('adc_lv', { n: max, v: f(vr) });
+  };
+  $('N').onchange = $('vr').oninput = $('v').oninput = () => calc('v');
+  $('c').oninput = () => calc('c');
+  calc('v');
+};
+
+const TOOLS = [['loop', 't_loop'], ['units', 't_units'], ['pt', 't_pt'], ['ohm', 't_ohm'], ['lvl', 't_lvl'], ['adc', 't_adc'], ['dict', 'nav_dict'], ['mon', 'nav_mon']];
+function renderTools(el) {
+  el.innerHTML = `<div class="chips" id="chips">${TOOLS.map(x => `<button data-t="${x[0]}">${t(x[1])}</button>`).join('')}</div><div class="card" id="p"></div>`;
+  const open = id => {
+    if (!M[id]) id = 'loop';
+    $('chips').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.t === id));
+    stopMon();
+    $('p').className = (id === 'dict' || id === 'mon') ? '' : 'card';
+    $('p').innerHTML = ''; M[id]($('p'));
+    S.set('tool', id);
+  };
+  $('chips').onclick = e => { const b = e.target.closest('button'); if (b) open(b.dataset.t); };
+  open(S.get('tool') || 'loop');
+}
+
+/* ---------- dictionary (ar / fr / en) ---------- */
+const D = [
+['m','حساس','capteur','sensor'],
+['m','مرسل','transmetteur','transmitter'],
+['m','مشغّل تنفيذي','actionneur','actuator'],
+['m','صمام تحكم','vanne de régulation','control valve'],
+['m','مقياس الضغط','manomètre','pressure gauge'],
+['m','مقياس التدفق','débitmètre','flowmeter'],
+['m','حساس المستوى','capteur de niveau','level sensor'],
+['m','مزدوجة حرارية','thermocouple','thermocouple'],
+['m','مسبار مقاومة حرارية','sonde à résistance (RTD)','RTD probe'],
+['m','معايرة','étalonnage','calibration'],
+['m','مدى القياس','étendue de mesure','range'],
+['m','دقة','précision','accuracy'],
+['m','حساسية','sensibilité','sensitivity'],
+['m','انحراف الصفر','dérive du zéro','zero drift'],
+['m','حلقة التحكم','boucle de régulation','control loop'],
+['m','نقطة الضبط','consigne','setpoint'],
+['m','متحكم PID','régulateur PID','PID controller'],
+['m','إشارة','signal','signal'],
+['m','مرحّل','relais','relay'],
+['m','محوّل','convertisseur','converter'],
+['m','مقياس فرق الضغط','capteur de pression différentielle','differential pressure transmitter'],
+['m','قراءة','mesure','reading'],
+['c','وحدة تحكم منطقية PLC','automate programmable (API)','PLC'],
+['c','نظام تحكم موزع','système de contrôle distribué (DCS)','distributed control system (DCS)'],
+['c','نظام الإشراف والتحصيل SCADA','supervision et acquisition (SCADA)','SCADA'],
+['c','واجهة إنسان-آلة','interface homme-machine (IHM)','HMI'],
+['c','إنذار','alarme','alarm'],
+['c','مدخل','entrée','input'],
+['c','مخرج','sortie','output'],
+['c','منطق السلّم','langage à contacts (Ladder)','ladder logic'],
+['c','ناقل حقلي','bus de terrain','fieldbus'],
+['c','عمل مباشر / عكسي','action directe / inverse','direct / reverse acting'],
+['d','برج الحفر','appareil de forage','drilling rig'],
+['d','عمود الحفر','train de tiges','drill string'],
+['d','لقمة الحفر','trépan','drill bit'],
+['d','طين الحفر','boue de forage','drilling mud'],
+['d','مانع الانفجار','bloc d’obturation (BOP)','blowout preventer (BOP)'],
+['d','دفقة البئر','venue','kick'],
+['d','انفجار البئر','éruption','blowout'],
+['d','ضغط التكوين','pression de formation','formation pressure'],
+['d','أنبوب التغليف','tubage','casing'],
+['d','مضخة الطين','pompe à boue','mud pump'],
+['d','رأس البئر','tête de puits','wellhead'],
+['d','التحكم في البئر','contrôle de puits','well control'],
+['d','الطاولة الدوارة','table de rotation','rotary table'],
+['d','محرك علوي','top drive','top drive'],
+['s','السلامة','sécurité','safety'],
+['s','معدات الوقاية الشخصية','équipements de protection individuelle (EPI)','personal protective equipment (PPE)'],
+['s','تصريح عمل','permis de travail','work permit'],
+['s','تحليل المخاطر','analyse des risques','risk assessment'],
+['s','كبريتيد الهيدروجين','sulfure d’hydrogène (H₂S)','hydrogen sulfide (H₂S)'],
+['s','نقطة التجمع','point de rassemblement','muster point'],
+['s','إخلاء','évacuation','evacuation'],
+['s','طفاية حريق','extincteur','fire extinguisher'],
+['s','منطقة خطرة','zone dangereuse (ATEX)','hazardous area'],
+['s','عزل وقفل الطاقة','consignation (LOTO)','lockout-tagout (LOTO)'],
+['s','حادث وشيك','presqu’accident','near miss'],
+['s','مخطط الإخلاء','plan d’évacuation','evacuation plan'],
+['e','مقاومة','résistance','resistor'],
+['e','مكثف','condensateur','capacitor'],
+['e','ترانزستور','transistor','transistor'],
+['e','محوّل تماثلي رقمي','convertisseur analogique-numérique (CAN)','ADC'],
+['e','متحكم دقيق','microcontrôleur','microcontroller'],
+['e','ناقل تسلسلي','bus série','serial bus'],
+['e','جهد','tension','voltage'],
+['e','تيار','courant','current'],
+['e','مصدر تغذية','alimentation','power supply'],
+['e','مرشح','filtre','filter'],
+['e','مضخّم','amplificateur','amplifier'],
+['e','دارة مطبوعة','circuit imprimé','PCB'],
+['g','جيوفون','géophone','geophone'],
+['g','مسح زلزالي','sismique','seismic survey'],
+['g','موجة','onde','wave'],
+['g','مصدر زلزالي','source sismique','seismic source'],
+['g','مسجّل زلزالي','enregistreur sismique','seismic recorder'],
+['g','ضجيج','bruit','noise'],
+['g','تردد','fréquence','frequency'],
+['g','تكوين جيولوجي','formation géologique','geological formation']
+];
+
+function renderDict(el) {
+  const cats = ['all', ...new Set(D.map(x => x[0]))];
+  const catName = c => t(c === 'all' ? 'd_all' : 'cat_' + c);
+  let known = new Set();
+  try { known = new Set(JSON.parse(S.get('known') || '[]')); } catch (e) {}
+  const save = () => S.set('known', JSON.stringify([...known]));
+  let mode = 'list', cat = 'all', deck = [], pos = 0, flipped = false, front = 2;
+  const TAGS = ['AR', 'FR', 'EN'];
+  const line = (c, x, big) => `<div class="tr"><span class="tag">${TAGS[c - 1]}</span><span style="${big ? 'font-size:20px;font-weight:700' : ''}"><bdi dir="${c === 1 ? 'rtl' : 'ltr'}">${x[c]}</bdi></span></div>`;
+
+  el.innerHTML = `
+    <div class="chips" id="dm"><button data-m="list" class="on">${t('d_list')}</button><button data-m="cards">${t('d_cards')}</button></div>
+    <div class="g"><div><label class="l" for="dc">${t('d_cat')}</label><select id="dc">${cats.map(c => `<option value="${c}">${catName(c)}</option>`).join('')}</select></div>
+    <div id="dl"></div></div>
+    <div id="dv"></div>`;
+
+  const pool = () => D.map((x, i) => [i, x]).filter(([i, x]) => cat === 'all' || x[0] === cat);
+
+  function list() {
+    $('dl').innerHTML = `<label class="l" for="q">${t('d_search')}</label><input id="q" placeholder="${t('d_ph')}" style="direction:${LANGS[li][0] === 'ar' ? 'rtl' : 'ltr'};text-align:start">`;
+    const draw = () => {
+      const q = $('q').value.trim().toLowerCase();
+      const rows = pool().filter(([i, x]) => !q || x.slice(1).some(s => s.toLowerCase().includes(q)));
+      $('dv').innerHTML = `<div class="hint">${t('d_count', { n: rows.length })}</div>` + rows.map(([i, x]) =>
+        `<div class="card" style="padding:10px 12px;margin-bottom:8px">${line(1, x)}${line(2, x)}${line(3, x)}${known.has(i) ? '<div class="hint" style="margin:4px 0 0;color:var(--ok)">✓</div>' : ''}</div>`).join('');
+    };
+    $('q').oninput = draw; draw();
+  }
+
+  function newDeck() {
+    deck = pool().filter(([i]) => !known.has(i)).map(([i]) => i).sort(() => Math.random() - .5);
+    pos = 0; flipped = false;
+  }
+
+  function cards() {
+    $('dl').innerHTML = `<label class="l" for="fl">${t('d_front')}</label><select id="fl"><option value="1">العربية</option><option value="2">Français</option><option value="3">English</option></select>`;
+    $('fl').value = String(front);
+    $('fl').onchange = () => { front = +$('fl').value; flipped = false; draw(); };
+    const draw = () => {
+      const tt = pool().length, k = pool().filter(([i]) => known.has(i)).length;
+      if (!deck.length || pos >= deck.length) {
+        $('dv').innerHTML = `<div class="card soon"><h2>${tt && k === tt ? t('d_full') : t('d_done')}</h2>${t('d_kof', { k, t: tt })}<br><button class="pri" id="rs" style="margin-top:14px;width:auto;padding:10px 22px;font-size:15px">${k === tt ? t('d_restart') : t('d_new')}</button></div>`;
+        $('rs').onclick = () => { if (k === tt) { pool().forEach(([i]) => known.delete(i)); save(); } newDeck(); draw(); };
+        return;
+      }
+      const x = D[deck[pos]], others = [1, 2, 3].filter(c => c !== front);
+      $('dv').innerHTML = `<div class="hint">${t('d_prog', { i: pos + 1, n: deck.length, k, t: tt })}</div>
+        <div id="cd" class="card" style="min-height:170px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;cursor:pointer;gap:8px">
+          ${flipped ? others.map(c => `<div style="font-size:${c === 1 ? 22 : 18}px;font-weight:700"><bdi dir="${c === 1 ? 'rtl' : 'ltr'}">${x[c]}</bdi></div>`).join('') : `<div style="font-size:24px;font-weight:700"><bdi dir="${front === 1 ? 'rtl' : 'ltr'}">${x[front]}</bdi></div><div class="hint" style="margin:0">${t('d_flip')}</div>`}
+        </div>
+        <div class="g"><button class="act" id="no" style="border-color:var(--bad);color:var(--bad)">${t('d_dont')}</button><button class="act" id="yes" style="border-color:var(--ok);color:var(--ok)">${t('d_know')}</button></div>`;
+      $('cd').onclick = () => { flipped = !flipped; draw(); };
+      $('yes').onclick = () => { known.add(deck[pos]); save(); pos++; flipped = false; draw(); };
+      $('no').onclick = () => { pos++; flipped = false; draw(); };
+    };
+    newDeck(); draw();
+  }
+
+  const show = () => { mode === 'list' ? list() : cards(); };
+  $('dm').onclick = e => { const b = e.target.closest('button'); if (!b) return; mode = b.dataset.m; $('dm').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); show(); };
+  $('dc').onchange = () => { cat = $('dc').value; show(); };
+  show();
+}
+
+/* ---------- monitor / settings ---------- */
+/* ---------- monitoring: demo + live ESP32 ---------- */
+let monTimer = null;
+function stopMon() { if (monTimer) { clearInterval(monTimer); monTimer = null; } }
+const MONP = {
+  farm: { name: 'mon_farm', m: [
+    { k: 'soil', n: 'm_soil', u: '%', lo: 20, hi: 80, dec: 1 },
+    { k: 'temp', n: 'c_temp', u: '°C', lo: 5, hi: 42, dec: 1 }] },
+  maint: { name: 'mon_maint', m: [
+    { k: 'vib', n: 'm_vib', u: 'm/s²', lo: null, hi: 3, dec: 2 },
+    { k: 'temp', n: 'c_temp', u: '°C', lo: null, hi: 80, dec: 1 }] }
+};
+function demoValue(p, k, i) {
+  const noise = (Math.random() - .5);
+  if (p === 'farm' && k === 'soil') return 72 - ((i * .7) % 62) + noise * 2;
+  if (p === 'farm' && k === 'temp') return 29 + Math.sin(i / 14) * 5 + noise * .6;
+  if (k === 'vib') return 1.2 + noise * .25 + Math.max(0, i - 40) * .04 + (Math.random() < .04 ? .9 : 0);
+  return 58 + noise * 1.2 + Math.max(0, i - 40) * .18;
+}
+function renderMon(el) {
+  stopMon();
+  let cfg = { p: 'farm', src: 'demo', url: 'http://192.168.1.50', lim: {} };
+  try { cfg = Object.assign(cfg, JSON.parse(S.get('mon') || '{}')); } catch (e) {}
+  if (!MONP[cfg.p]) cfg.p = 'farm';
+  const saveCfg = () => S.set('mon', JSON.stringify(cfg));
+  let sel = 0, data = {}, alarms = [], state = {}, running = false, status = 'mon_idle', tick = 0;
+  const prof = () => MONP[cfg.p];
+  const limOf = m => cfg.lim[cfg.p + '.' + m.k] || [m.lo, m.hi];
+  const stOf = (m, v) => { const [lo, hi] = limOf(m); return v == null ? null : (lo != null && v < lo) ? 'lo' : (hi != null && v > hi) ? 'hi' : 'ok'; };
+  const col = { ok: 'var(--ok)', hi: 'var(--bad)', lo: 'var(--bad)' };
+
+  function build() {
+    const P = prof(), m = P.m[sel];
+    el.innerHTML = `
+    <div class="card">
+      <h2 class="h">${t('m_title')}</h2>
+      <div class="g"><div><label class="l" for="mp">${t('mon_profile')}</label><select id="mp">${Object.keys(MONP).map(k => `<option value="${k}" ${k === cfg.p ? 'selected' : ''}>${t(MONP[k].name)}</option>`).join('')}</select></div>
+      <div><label class="l" for="ms">${t('mon_source')}</label><select id="ms"><option value="demo" ${cfg.src === 'demo' ? 'selected' : ''}>${t('mon_demo')}</option><option value="live" ${cfg.src === 'live' ? 'selected' : ''}>${t('mon_live')}</option></select></div></div>
+      ${cfg.src === 'live' ? `<label class="l" for="mu">${t('mon_url')}</label><input id="mu" value="${cfg.url}" style="margin-bottom:6px"><p class="hint">${t('mon_live_note')}</p>` : `<p class="hint">${t('mon_demo_note')}</p>`}
+      <div style="display:flex;gap:12px;align-items:center"><button class="pri" id="mb" style="width:auto;padding:10px 26px;font-size:15px"></button><span id="mst" class="hint" style="margin:0"></span></div>
+    </div>
+    <div class="g" id="mc">${P.m.map((x, i) => `<div class="card" data-i="${i}" style="margin:0;cursor:pointer"><div class="l">${t(x.n)}</div><div style="font-size:26px;font-weight:700;direction:ltr"><span class="mv">—</span> <span style="font-size:13px;font-weight:400;color:var(--mute)">${x.u}</span></div><div class="hint mt" style="margin:4px 0 0">&nbsp;</div></div>`).join('')}</div>
+    <div class="card"><canvas id="cv" style="width:100%;height:170px;display:block"></canvas>
+      <label class="l" style="margin-top:10px">${t('mon_limits')} · ${t(m.n)}</label>
+      <div class="g" style="margin:0"><input id="llo" inputmode="decimal" value="${limOf(m)[0] ?? ''}"><input id="lhi" inputmode="decimal" value="${limOf(m)[1] ?? ''}"></div></div>
+    <div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 class="h" style="margin:0">${t('mon_alarms')}</h2><button class="opt" id="mcl" style="padding:6px 12px;font-size:13px">${t('mon_clear')}</button></div><div id="mal"></div></div>`;
+    $('mp').onchange = () => { cfg.p = $('mp').value; sel = 0; data = {}; alarms = []; state = {}; tick = 0; saveCfg(); stopRun(); build(); update(); };
+    $('ms').onchange = () => { cfg.src = $('ms').value; saveCfg(); stopRun(); build(); update(); };
+    if ($('mu')) $('mu').oninput = () => { cfg.url = $('mu').value.trim(); saveCfg(); };
+    $('mb').onclick = () => { running ? stopRun() : startRun(); update(); };
+    $('mcl').onclick = () => { alarms = []; update(); };
+    $('mc').onclick = e => { const c = e.target.closest('[data-i]'); if (c) { sel = +c.dataset.i; build(); update(); } };
+    const setLim = () => { const lo = n($('llo').value), hi = n($('lhi').value); cfg.lim[cfg.p + '.' + m.k] = [lo, hi]; saveCfg(); update(); };
+    $('llo').oninput = $('lhi').oninput = setLim;
+  }
+
+  function push(vals) {
+    const P = prof();
+    P.m.forEach(m => {
+      const v = vals[m.k]; const a = (data[m.k] = data[m.k] || []);
+      a.push(typeof v === 'number' && isFinite(v) ? v : null); if (a.length > 60) a.shift();
+      const st = stOf(m, typeof v === 'number' ? v : null);
+      if (st && st !== 'ok' && state[m.k] !== st) {
+        alarms.unshift({ ts: new Date().toLocaleTimeString(), name: t(m.n), v: f(v, m.dec), u: m.u, st });
+        alarms = alarms.slice(0, 20);
+        try { navigator.vibrate && navigator.vibrate(200); } catch (e) {}
+      }
+      state[m.k] = st;
+    });
+  }
+
+  function draw() {
+    const cv = $('cv'); if (!cv) return;
+    const m = prof().m[sel], a = data[m.k] || [], r = cv.getBoundingClientRect(), dpr = window.devicePixelRatio || 1;
+    cv.width = Math.max(10, r.width * dpr); cv.height = 170 * dpr;
+    const c = cv.getContext('2d'); c.scale(dpr, dpr);
+    const W = r.width, H = 170, css = getComputedStyle(document.documentElement);
+    const brand = css.getPropertyValue('--brand').trim(), line = css.getPropertyValue('--line').trim(), mute = css.getPropertyValue('--mute').trim(), bad = css.getPropertyValue('--bad').trim();
+    const [lo, hi] = limOf(m), vals = a.filter(v => v != null);
+    let mn = Math.min(...vals, lo ?? Infinity), mx = Math.max(...vals, hi ?? -Infinity);
+    if (!isFinite(mn) || !isFinite(mx)) { mn = 0; mx = 1; }
+    if (mx - mn < 1e-6) { mn -= 1; mx += 1; }
+    const pad = (mx - mn) * .12; mn -= pad; mx += pad;
+    const L = 38, Rr = 8, Tt = 8, B = 18, X = i => L + (W - L - Rr) * (i / 59), Y = v => Tt + (H - Tt - B) * (1 - (v - mn) / (mx - mn));
+    c.font = '11px system-ui'; c.fillStyle = mute; c.strokeStyle = line; c.lineWidth = 1;
+    for (let g = 0; g <= 3; g++) { const v = mn + (mx - mn) * g / 3, y = Y(v); c.beginPath(); c.moveTo(L, y); c.lineTo(W - Rr, y); c.stroke(); c.textAlign = 'right'; c.fillText(f(v, 1), L - 4, y + 4); }
+    c.setLineDash([5, 4]); c.strokeStyle = bad;
+    [lo, hi].forEach(v => { if (v != null) { const y = Y(v); c.beginPath(); c.moveTo(L, y); c.lineTo(W - Rr, y); c.stroke(); } });
+    c.setLineDash([]); c.strokeStyle = brand; c.lineWidth = 2.5; c.lineJoin = 'round'; c.beginPath();
+    let pen = false; const off = 60 - a.length;
+    a.forEach((v, i) => { if (v == null) { pen = false; return; } const x = X(i + off), y = Y(v); pen ? c.lineTo(x, y) : c.moveTo(x, y); pen = true; });
+    c.stroke();
+  }
+
+  function update() {
+    const P = prof();
+    $('mb').textContent = running ? t('mon_stop') : t('mon_start');
+    $('mst').textContent = t(status); $('mst').style.color = status === 'mon_err' ? 'var(--bad)' : '';
+    $('mc').querySelectorAll('[data-i]').forEach((card, i) => {
+      const m = P.m[i], a = data[m.k] || [], v = a.length ? a[a.length - 1] : null, st = stOf(m, v);
+      card.querySelector('.mv').textContent = v == null ? '—' : f(v, m.dec);
+      const lab = card.querySelector('.mt'); lab.innerHTML = st ? t('mon_' + st) : '&nbsp;'; lab.style.color = st ? col[st] : '';
+      card.style.borderColor = i === sel ? 'var(--brand)' : '';
+      card.style.boxShadow = st && st !== 'ok' ? 'inset 0 0 0 1px var(--bad)' : '';
+    });
+    $('mal').innerHTML = alarms.length ? alarms.map(x => `<div class="tr" style="justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0"><span><b style="color:var(--bad)">${t('mon_' + x.st)}</b> · ${x.name}</span><span dir="ltr">${x.v} ${x.u} · ${x.ts}</span></div>`).join('') : `<p class="hint" style="margin:0">${t('mon_none')}</p>`;
+    draw();
+  }
+
+  async function step() {
+    if (cfg.src === 'demo') { tick++; const o = {}; prof().m.forEach(m => { o[m.k] = demoValue(cfg.p, m.k, tick); }); push(o); status = 'mon_run'; update(); return; }
+    const ctl = new AbortController(), to = setTimeout(() => ctl.abort(), 2500);
+    try {
+      const r = await fetch(cfg.url.replace(/\/+$/, '') + '/data', { cache: 'no-store', signal: ctl.signal });
+      push(await r.json()); status = 'mon_run';
+    } catch (e) { status = 'mon_err'; }
+    clearTimeout(to); if (running && $('mst')) update();
+  }
+  function startRun() { running = true; status = 'mon_run'; step(); monTimer = setInterval(step, cfg.src === 'demo' ? 1000 : 2000); }
+  function stopRun() { running = false; status = 'mon_idle'; stopMon(); }
+
+  build(); update();
+}
+
+const themeBtns = cur => THEMES.map(x => `<button class="opt ${x[0] === cur ? 'on' : ''}" data-th="${x[0]}">${x[2]} ${t(x[1])}</button>`).join('');
+const langBtns = () => LANGS.map((l, i) => `<button class="opt ${i === li ? 'on' : ''}" data-i="${i}">${l[1]}</button>`).join('');
+
+function renderSettings(el) {
+  el.innerHTML = `<div class="card"><h2 class="h">${t('s_lang')}</h2><div class="g" id="sl">${langBtns()}</div></div>
+    <div class="card"><h2 class="h">${t('theme')}</h2><div class="g3" id="sth">${themeBtns(S.get('theme') || 'auto')}</div></div>
+    <div class="card about">${logo('lg-m')}<div><b style="font-size:20px">answer</b><div class="hint" style="margin:0">v0.2</div></div></div>
+    <p class="hint">${t('s_dictnote')}</p>`;
+  $('sl').onclick = e => { const b = e.target.closest('button'); if (b) setLang(+b.dataset.i); };
+  $('sth').onclick = e => { const b = e.target.closest('button'); if (b) setTheme(b.dataset.th); };
+}
+
+/* ---------- home / tutor / study ---------- */
+M.dict = el => renderDict(el);
+M.mon = el => renderMon(el);
+const SUBJ = [['cs','CS',210,'Computer science'],['math','∑',265,'Mathematics'],['phys','Φ',230,'Physics'],['chem','Ch',150,'Chemistry'],['bio','Bi',120,'Biology and life sciences'],['med','Md',350,'Medicine and health sciences'],['eng','En',25,'Engineering and technology (electronics, instrumentation, electrical, mechanical, civil)'],['oil','Hc',40,'Hydrocarbons, petroleum engineering, geology and mining'],['econ','Ec',175,'Economics, commerce and management'],['law','§',300,'Law and political science'],['lang','Aa',190,'Languages and literature'],['hum','Hu',330,'Humanities and social sciences (history, sociology, philosophy, communication)'],['psy','Ψ',280,'Psychology and education sciences'],['agri','Ag',95,'Agronomy and environmental sciences'],['sport','Sp',10,'Sport science'],['islam','Is',160,'Islamic studies'],['arch','Ar',55,'Architecture and urban planning'],['gen','∗',0,'any university subject']];
+const esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+function md(s) {
+  const blocks = [];
+  s = s.replace(/```[a-zA-Z0-9+#-]*\n?([\s\S]*?)(```|$)/g, (m, c) => { blocks.push(c); return '\u0000' + (blocks.length - 1) + '\u0000'; });
+  s = esc(s).replace(/`([^`\n]+)`/g, '<code>$1</code>').replace(/\*\*([^*\n]+)\*\*/g, '<b>$1</b>').replace(/^#{1,4}\s*(.+)$/gm, '<b>$1</b>').replace(/^\s*[-*]\s+/gm, '• ');
+  return s.replace(/\u0000(\d+)\u0000/g, (m, i) => `<pre dir="ltr">${esc(blocks[i])}</pre>`);
+}
+async function getSample() { try { return (window.claude && await window.claude.use('sample')) || null; } catch (e) { return null; } }
+function aiError(e) {
+  const c = e && e.code;
+  if (c === 'cancelled') return '';
+  if (c === 'not_granted' || c === 'sampling_disabled' || c === 'not_declared' || c === 'capability_disabled' || c === 'capability_removed') return t('tut_denied');
+  if (c === 'rate_limited') return t('tut_rate');
+  return t('tut_fail');
+}
+const subjOptions = cur => SUBJ.map(s => `<option value="${s[0]}" ${s[0] === cur ? 'selected' : ''}>${t('subj_' + s[0])}</option>`).join('');
+const curSubj = () => { const v = S.get('subj') || 'gen'; return SUBJ.some(s => s[0] === v) ? v : 'gen'; };
+
+function renderHome(el) {
+  el.innerHTML = `<div style="margin:6px 0 14px"><h1 style="font-size:22px;margin:0 0 6px">${t('home_title')}</h1><p class="hint" style="margin:0">${t('home_sub')}</p></div>
+    <div class="g" id="sj">${SUBJ.map(s => `<button class="sjb" data-s="${s[0]}"><span class="mo" style="--h:${s[2]}">${s[1]}</span><span class="sn">${t('subj_' + s[0])}</span></button>`).join('')}</div>`;
+  $('sj').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { S.set('subj', b.dataset.s); go('tutor'); window.scrollTo(0, 0); } };
+}
+
+const MODES = ['explain', 'solve', 'summ', 'write'];
+const MODE_INS = {
+  explain: 'Explain the concept clearly, starting from the basics. Use a concrete example, and end with two short questions that let the student check their understanding.',
+  solve: 'Solve the problem step by step. Show each step and the reasoning, state the final answer clearly, and mention one common mistake to avoid. If data is missing, ask for it.',
+  summ: 'Summarize the text or topic into the key points with short headings. Keep it compact and easy to revise from.',
+  write: 'Help the student write: propose a clear outline, give feedback on any draft they paste, and suggest improvements and what to look for in sources. Guide them to do the work themselves instead of handing over a finished assignment to submit.'
+};
+function sysText(subj, mode) {
+  const s = SUBJ.find(x => x[0] === subj) || SUBJ[SUBJ.length - 1];
+  return `You are "answer", a patient and accurate university tutor for students, mostly in Algeria. Field: ${s[3]}. ${MODE_INS[mode]}\nReply in ${LANGS[li][1]} unless the student writes in another language. Use plain text with light markdown (bold, short lists). Do not use LaTeX: write math with Unicode symbols (², √, ∑, ∫, ≤, ≠) and fractions like (a+b)/c. Keep answers focused. Say so when you are unsure, and never invent references.` +
+    (subj === 'med' ? ' This is for learning only: do not diagnose or give personal treatment advice; for a personal health problem, tell the student to see a doctor.' : '');
+}
+
+let chatCtl = null;
+function renderTutor(el) {
+  let subj = curSubj(), mode = MODES.includes(S.get('tmode')) ? S.get('tmode') : 'explain', busy = false, hist = [];
+  try { hist = JSON.parse(S.get('chat') || '[]'); } catch (e) {}
+  if (!Array.isArray(hist)) hist = [];
+  el.innerHTML = `
+    <div class="card" style="padding:10px 12px">
+      <div class="g" style="margin:0 0 8px"><div><label class="l" for="tf">${t('tut_field')}</label><select id="tf">${subjOptions(subj)}</select></div>
+      <div style="display:flex;align-items:flex-end"><button class="opt" id="tn" style="width:100%">${t('tut_new')}</button></div></div>
+      <div class="chips" id="tm" style="margin:0;padding:0">${MODES.map(m => `<button data-m="${m}">${t('tut_' + m)}</button>`).join('')}</div>
+    </div>
+    <div id="ch"></div>
+    <p class="hint" id="tw" style="margin:6px 2px"></p>
+    <div class="card" style="padding:10px"><textarea id="ti" rows="3" dir="auto" placeholder="${t('tut_ph')}"></textarea>
+      <div style="display:flex;justify-content:flex-end;margin-top:8px"><button class="pri" id="ts" style="width:auto;padding:10px 24px;font-size:15px">${t('tut_send')}</button></div></div>
+    <p class="hint">${t('tut_note')}</p>`;
+  const warn = (txt, bad) => { $('tw').textContent = txt || ''; $('tw').style.color = bad ? 'var(--bad)' : ''; };
+  const medNote = () => warn(subj === 'med' ? t('tut_med') : '');
+  const modeUi = () => $('tm').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+  const draw = () => {
+    $('ch').innerHTML = hist.length ? hist.map((m, i) => `<div class="msg ${m.role === 'user' ? 'u' : 'a'}" dir="auto">${m.content ? md(m.content) : (busy && i === hist.length - 1 ? t('tut_think') : '')}</div>`).join('') : `<div class="card soon" style="padding:22px 14px">${t('tut_empty')}</div>`;
+    $('ts').textContent = busy ? t('mon_stop') : t('tut_send');
+  };
+  const save = () => S.set('chat', JSON.stringify(hist.filter(m => m.content).slice(-30)));
+  $('tf').onchange = () => { subj = $('tf').value; S.set('subj', subj); medNote(); };
+  $('tm').onclick = e => { const b = e.target.closest('[data-m]'); if (b) { mode = b.dataset.m; S.set('tmode', mode); modeUi(); } };
+  $('tn').onclick = () => { if (busy && chatCtl) chatCtl.abort(); hist = []; save(); warn(''); medNote(); draw(); };
+  async function send() {
+    if (busy) { if (chatCtl) chatCtl.abort(); return; }
+    const q = $('ti').value.trim(); if (!q) return;
+    warn(''); const sample = await getSample();
+    if (!sample) { warn(t('tut_na'), true); return; }
+    hist.push({ role: 'user', content: q }, { role: 'assistant', content: '' });
+    $('ti').value = ''; busy = true; draw(); window.scrollTo(0, document.body.scrollHeight);
+    const turns = [{ role: 'user', content: sysText(subj, mode) }, ...hist.slice(0, -1).filter(m => m.content).slice(-10)];
+    chatCtl = new AbortController();
+    try {
+      const res = await sample(turns, { signal: chatCtl.signal, cache: false, modelTier: mode === 'solve' ? 'complex' : 'default', onText: ({ text }) => { hist[hist.length - 1].content = text; draw(); } });
+      hist[hist.length - 1].content = (res && res.text) || hist[hist.length - 1].content;
+    } catch (e) {
+      const last = hist[hist.length - 1];
+      if (e && e.text) last.content = e.text;
+      if (!last.content) { hist.splice(-2, 2); $('ti').value = q; }
+      const m = aiError(e); if (m) warn(m, true);
+    }
+    busy = false; chatCtl = null; save(); draw();
+  }
+  $('ts').onclick = send;
+  modeUi(); medNote(); draw();
+}
+
+function renderStudy(el) {
+  let subj = curSubj(), busy = false;
+  el.innerHTML = `<div class="card"><h2 class="h">${t('study_title')}</h2>
+    <label class="l" for="sf">${t('tut_field')}</label><select id="sf">${subjOptions(subj)}</select>
+    <label class="l" for="st" style="margin-top:10px">${t('study_ph')}</label><textarea id="st" rows="5" dir="auto"></textarea>
+    <div class="g" style="margin:10px 0 0"><button class="pri" id="sq" style="font-size:15px">${t('study_quiz')}</button><button class="opt" id="sc" style="font-weight:700">${t('study_cards')}</button></div>
+    <p class="hint" id="se" style="margin:8px 0 0"></p></div><div id="so"></div>`;
+  const out = $('so'), err = $('se');
+  const say = (txt, bad) => { err.textContent = txt || ''; err.style.color = bad ? 'var(--bad)' : ''; };
+  $('sf').onchange = () => S.set('subj', $('sf').value);
+
+  function runQuiz(qs) {
+    let i = 0, score = 0;
+    const show = () => {
+      if (i >= qs.length) {
+        out.innerHTML = `<div class="card soon"><h2>${t('study_score', { s: score, n: qs.length })}</h2><button class="pri" id="qa" style="width:auto;padding:10px 22px;font-size:15px">${t('d_restart')}</button></div>`;
+        $('qa').onclick = () => { i = 0; score = 0; show(); }; return;
+      }
+      const q = qs[i]; let done = false;
+      out.innerHTML = `<div class="card"><p class="hint">${t('study_q', { i: i + 1, n: qs.length })}</p><p dir="auto" style="font-weight:700;font-size:16px;margin:0 0 12px">${esc(q.q)}</p><div id="qs">${q.options.map((o, k) => `<button class="qo" data-k="${k}" dir="auto">${esc(o)}</button>`).join('')}</div><div id="qx"></div></div>`;
+      $('qs').onclick = e => {
+        const b = e.target.closest('[data-k]'); if (!b || done) return; done = true;
+        const k = +b.dataset.k, ok = k === q.answer; if (ok) score++;
+        [...$('qs').children].forEach((c, j) => { if (j === q.answer) c.classList.add('ok'); else if (j === k) c.classList.add('no'); });
+        $('qx').innerHTML = `<p dir="auto" style="margin:6px 0;font-weight:700;color:${ok ? 'var(--ok)' : 'var(--bad)'}">${t(ok ? 'study_ok' : 'study_no')}</p><p dir="auto" class="hint">${esc(q.explain || '')}</p><button class="pri" id="qn" style="width:auto;padding:10px 22px;font-size:15px">${t('study_next')}</button>`;
+        $('qn').onclick = () => { i++; show(); };
+      };
+    };
+    show();
+  }
+  function runCards(cs) {
+    let i = 0, back = false;
+    const show = () => {
+      const c = cs[i];
+      out.innerHTML = `<p class="hint">${t('study_c', { i: i + 1, n: cs.length })}</p><div id="cc" class="card" style="min-height:170px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-size:${back ? 17 : 21}px;font-weight:${back ? 400 : 700}"><span dir="auto">${esc(back ? c.back : c.front)}</span></div><div class="g"><button class="opt" id="cp">${t('study_prev')}</button><button class="opt" id="cn">${t('study_next')}</button></div>`;
+      $('cc').onclick = () => { back = !back; show(); };
+      $('cp').onclick = () => { i = (i + cs.length - 1) % cs.length; back = false; show(); };
+      $('cn').onclick = () => { i = (i + 1) % cs.length; back = false; show(); };
+    };
+    show();
+  }
+  async function gen(kind) {
+    if (busy) return;
+    const topic = $('st').value.trim();
+    if (!topic) { say(t('study_need'), true); return; }
+    say(''); const sample = await getSample();
+    if (!sample) { say(t('tut_na'), true); return; }
+    busy = true; out.innerHTML = `<p class="hint">${t('study_loading')}</p>`;
+    const field = (SUBJ.find(x => x[0] === $('sf').value) || SUBJ[SUBJ.length - 1])[3], lang = LANGS[li][1];
+    const tail = `\n\nTOPIC OR NOTES:\n${topic.slice(0, 6000)}`;
+    const ask = kind === 'quiz'
+      ? `You are a university tutor. Field: ${field}. Write 5 multiple-choice questions in ${lang} that test understanding of the topic or notes below, not trivia. Reply with only JSON: {"questions":[{"q":"...","options":["...","...","...","..."],"answer":0,"explain":"one or two sentences"}]}. "answer" is the index (0 to 3) of the single correct option. Plain text only, no LaTeX.` + tail
+      : `You are a university tutor. Field: ${field}. Write 8 revision flashcards in ${lang} for the topic or notes below: a short prompt on the front, a clear answer on the back. Reply with only JSON: {"cards":[{"front":"...","back":"..."}]}. Plain text only, no LaTeX.` + tail;
+    try {
+      const v = await sample.json(ask, { cache: false });
+      if (kind === 'quiz') {
+        const qs = ((v && v.questions) || []).filter(q => q && typeof q.q === 'string' && Array.isArray(q.options) && q.options.length >= 2 && Number.isInteger(q.answer) && q.answer >= 0 && q.answer < q.options.length);
+        if (!qs.length) throw { code: 'invalid_json' }; runQuiz(qs);
+      } else {
+        const cs = ((v && v.cards) || []).filter(c => c && typeof c.front === 'string' && typeof c.back === 'string');
+        if (!cs.length) throw { code: 'invalid_json' }; runCards(cs);
+      }
+    } catch (e) { out.innerHTML = ''; say(aiError(e), true); }
+    busy = false;
+  }
+  $('sq').onclick = () => gen('quiz'); $('sc').onclick = () => gen('cards');
+}
+
+/* ---------- shell ---------- */
+const SECTIONS = [['home', '🏠', 'nav_home', renderHome], ['tutor', '🎓', 'nav_tutor', renderTutor], ['study', '📝', 'nav_study', renderStudy], ['tools', '🧰', 'nav_tools', renderTools], ['set', '⚙️', 'nav_set', renderSettings]];
+let cur = SECTIONS.some(s => s[0] === S.get('section')) ? S.get('section') : 'home';
+const view = $('view'), nav = $('nav');
+
+function drawHeader() {
+  const th = S.get('theme') || 'auto', ic = THEMES.find(x => x[0] === th)[2];
+  $('hd').innerHTML = `<div class="brand">${logo('lg-s')}<b>answer</b></div><button id="thb" aria-label="${t('theme')}">${ic}</button>`;
+  $('thb').onclick = () => { const i = THEMES.findIndex(x => x[0] === (S.get('theme') || 'auto')); setTheme(THEMES[(i + 1) % 3][0]); };
+}
+function drawNav() {
+  nav.innerHTML = SECTIONS.map(s => `<button data-id="${s[0]}" class="${s[0] === cur ? 'on' : ''}"><span>${s[1]}</span>${t(s[2])}</button>`).join('');
+}
+function go(id) {
+  stopMon(); cur = id; S.set('section', id); drawNav();
+  view.innerHTML = ''; SECTIONS.find(s => s[0] === id)[3](view);
+}
+nav.addEventListener('click', e => { const b = e.target.closest('button'); if (b) { go(b.dataset.id); window.scrollTo(0, 0); } });
+
+function setLang(i) {
+  li = i; S.set('lang', LANGS[i][0]); applyLang(); drawHeader();
+  if (!$('welcome').hidden) renderWelcome(); else go(cur);
+}
+
+/* ---------- welcome + splash ---------- */
+function renderWelcome() {
+  const w = $('welcome'), top = w.scrollTop; w.hidden = false;
+  w.innerHTML = `<div class="wl">${logo('lg-l')}<h1>answer</h1><p class="tg">${t('tag')}</p>
+    <ul class="fe"><li>🎓 ${t('f1')}</li><li>📝 ${t('f2')}</li><li>🧰 ${t('f3')}</li></ul>
+    <h2 class="h">${t('chooseLang')}</h2><div class="g" id="wl">${langBtns()}</div>
+    <h2 class="h">${t('theme')}</h2><div class="g3" id="wt">${themeBtns(S.get('theme') || 'auto')}</div>
+    <button class="pri" id="go">${t('start')}</button></div>`;
+  w.scrollTop = top;
+  $('wl').onclick = e => { const b = e.target.closest('button'); if (b) setLang(+b.dataset.i); };
+  $('wt').onclick = e => { const b = e.target.closest('button'); if (b) setTheme(b.dataset.th); };
+  $('go').onclick = () => { S.set('seen', '1'); S.set('lang', LANGS[li][0]); w.hidden = true; go(cur); };
+}
+function boot() {
+  const sp = $('splash');
+  sp.innerHTML = `${logo('lg-l', true)}<h1>answer</h1><p>${t('tag')}</p>`;
+  let done = false;
+  const close = () => {
+    if (done) return; done = true; sp.classList.add('out');
+    setTimeout(() => { sp.remove(); }, 450);
+    if (!S.get('seen')) renderWelcome();
+  };
+  sp.onclick = close; setTimeout(close, 3200);
+}
+
+initLang(); applyTheme(); drawHeader(); go(cur); boot();
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+</script>
+</body>
+</html>
