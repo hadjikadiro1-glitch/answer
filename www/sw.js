@@ -1,4 +1,4 @@
-const CACHE = 'answer-v7';
+const CACHE = 'answer-v8';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon.svg', './icon-192.png', './icon-512.png', './icon-maskable-512.png'];
 
 self.addEventListener('install', e => {
