@@ -65,6 +65,8 @@ nav button.on{color:var(--brand);font-weight:700}
 .wl{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center}
 .wl h1{margin:10px 0 4px;font-size:34px}
 .tg{color:var(--mute);margin:0 0 18px}
+.jt{display:inline-block;padding:3px 9px;margin:2px;border:1px solid var(--line);border-radius:99px;font-size:13px;background:var(--bg)}
+input[type=checkbox]{width:20px;height:20px;padding:0}
 .fe{list-style:none;padding:0;margin:0 0 22px;width:100%;text-align:start}
 .fe li{padding:10px 12px;margin:0 0 8px;background:var(--card);border:1px solid var(--line);border-radius:12px;font-size:15px}
 .wl .h{align-self:flex-start}
@@ -231,6 +233,51 @@ subj_sport:["علوم الرياضة","Sciences du sport (STAPS)","Sport science
 subj_islam:["علوم إسلامية","Sciences islamiques","Islamic studies","Estudios islámicos","Estudos islâmicos","İslami ilimler","Исламоведение","伊斯兰研究","Islamwissenschaft","イスラム学"],
 subj_arch:["عمارة وعمران","Architecture et urbanisme","Architecture & urban planning","Arquitectura y urbanismo","Arquitetura e urbanismo","Mimarlık ve şehir planlama","Архитектура и градостроительство","建筑与城市规划","Architektur & Stadtplanung","建築・都市計画"],
 subj_gen:["أي مادة","N’importe quelle matière","Any subject","Cualquier materia","Qualquer matéria","Herhangi bir ders","Любой предмет","任意学科","Beliebiges Fach","どの科目でも"],
+subj_elc:["إلكترونيك واتصالات", "Électronique et télécommunications", "Electronics & telecom", "Electrónica y telecomunicaciones", "Eletrônica e telecomunicações", "Elektronik ve telekomünikasyon", "Электроника и связь", "电子与通信", "Elektronik und Telekommunikation", "電子・通信"],
+subj_elt:["كهرباء وأتمتة", "Électrotechnique et automatique", "Electrical & automation", "Electricidad y automatización", "Elétrica e automação", "Elektrik ve otomasyon", "Электротехника и автоматика", "电气与自动化", "Elektrotechnik und Automatisierung", "電気・自動化"],
+subj_mec:["هندسة ميكانيكية", "Génie mécanique", "Mechanical engineering", "Ingeniería mecánica", "Engenharia mecânica", "Makine mühendisliği", "Машиностроение", "机械工程", "Maschinenbau", "機械工学"],
+subj_civ:["هندسة مدنية وأشغال عمومية", "Génie civil et travaux publics", "Civil engineering", "Ingeniería civil", "Engenharia civil", "İnşaat mühendisliği", "Строительство", "土木工程", "Bauingenieurwesen", "土木工学"],
+subj_ai:["ذكاء اصطناعي وعلوم البيانات", "Intelligence artificielle et data science", "AI & data science", "IA y ciencia de datos", "IA e ciência de dados", "Yapay zekâ ve veri bilimi", "ИИ и наука о данных", "人工智能与数据科学", "KI und Data Science", "AI・データサイエンス"],
+subj_acc:["محاسبة ومالية وبنوك", "Comptabilité, finance et banque", "Accounting & finance", "Contabilidad y finanzas", "Contabilidade e finanças", "Muhasebe ve finans", "Бухучёт и финансы", "会计与金融", "Rechnungswesen und Finanzen", "会計・金融"],
+subj_pha:["صيدلة وطب أسنان", "Pharmacie et médecine dentaire", "Pharmacy & dentistry", "Farmacia y odontología", "Farmácia e odontologia", "Eczacılık ve diş hekimliği", "Фармация и стоматология", "药学与牙医", "Pharmazie und Zahnmedizin", "薬学・歯学"],
+subj_vet:["طب بيطري", "Médecine vétérinaire", "Veterinary science", "Veterinaria", "Veterinária", "Veterinerlik", "Ветеринария", "兽医学", "Tiermedizin", "獣医学"],
+subj_com:["إعلام واتصال", "Médias et communication", "Media & communication", "Medios y comunicación", "Mídia e comunicação", "Medya ve iletişim", "Медиа и коммуникации", "传媒与传播", "Medien und Kommunikation", "メディア・コミュニケーション"],
+subj_geo:["جيولوجيا وجيوفيزياء", "Géologie et géophysique", "Geology & geophysics", "Geología y geofísica", "Geologia e geofísica", "Jeoloji ve jeofizik", "Геология и геофизика", "地质与地球物理", "Geologie und Geophysik", "地質・地球物理"],
+sp_title:["الرياضة","Sport","Sport","Deporte","Esporte","Spor","Спорт","体育","Sport","スポーツ"],
+sp_ask:["اسأل المعلّم عن هذه الرياضة","Demander au tuteur","Ask the tutor about this sport","Preguntar al tutor","Perguntar ao tutor","Eğitmene sor","Спросить репетитора","询问导师","Tutor fragen","チューターに質問"],
+sp_back:["رجوع","Retour","Back","Atrás","Voltar","Geri","Назад","返回","Zurück","戻る"],
+sp_more:["رياضات أخرى؟ اسأل المعلّم عن أي رياضة.","Autre sport ? Demandez au tuteur.","Another sport? Ask the tutor about any sport.","¿Otro deporte? Pregunta al tutor.","Outro esporte? Pergunte ao tutor.","Başka spor? Eğitmene sor.","Другой вид спорта? Спросите репетитора.","其他运动？问问导师。","Andere Sportart? Frag den Tutor.","他のスポーツ？チューターに聞こう。"],
+sp_n:["رياضة","sports","sports","deportes","esportes","spor","видов","项运动","Sportarten","競技"],
+jd_title:["الجودو","Judo","Judo","Judo","Judô","Judo","Дзюдо","柔道","Judo","柔道"],
+jd_sum:["نظرة عامة","Aperçu","Overview","Resumen","Resumo","Genel","Обзор","概述","Überblick","概要"],
+jd_belts:["الأحزمة","Ceintures","Belts","Cinturones","Faixas","Kuşaklar","Пояса","腰带","Gürtel","帯"],
+jd_rules:["القواعد","Règles","Rules","Reglas","Regras","Kurallar","Правила","规则","Regeln","ルール"],
+jd_tech:["التقنيات","Techniques","Techniques","Técnicas","Técnicas","Teknikler","Приёмы","技术","Techniken","技"],
+jd_vocab:["مصطلحات","Vocabulaire","Vocabulary","Vocabulario","Vocabulário","Sözlük","Лексика","术语","Vokabeln","用語"],
+jd_quiz:["اختبار","Quiz","Quiz","Quiz","Quiz","Test","Тест","测验","Quiz","クイズ"],
+jd_club:["النادي","Club","Club","Club","Clube","Kulüp","Клуб","俱乐部","Verein","クラブ"],
+jd_score:["النتيجة","Score","Score","Puntos","Pontos","Skor","Счёт","得分","Punkte","得点"],
+jd_again:["إعادة","Rejouer","Again","Repetir","Repetir","Tekrar","Снова","重来","Nochmal","もう一度"],
+jd_clubnote:["دوّن هنا معلومات ناديك (الاسم، المدرّب، أوقات التدريب، الإنجازات). تبقى محفوظة في جهازك.","Notez ici les infos de votre club (nom, entraîneur, horaires, palmarès). Elles restent sur votre appareil.","Write your club info here (name, coach, training times, results). It stays on your device.","Anota aquí los datos de tu club. Se guardan en tu dispositivo.","Anote aqui os dados do seu clube. Ficam no seu aparelho.","Kulüp bilgilerini buraya yaz. Cihazında kalır.","Запишите данные клуба. Они хранятся на устройстве.","在此记录俱乐部信息，仅保存在本机。","Vereinsinfos hier notieren. Sie bleiben auf dem Gerät.","クラブ情報をここに記入。端末内に保存されます。"],
+about_title:["حول التطبيق","À propos","About","Acerca de","Sobre","Hakkında","О приложении","关于","Über die App","アプリについて"],
+about_dev:["المطوّر","Développeur","Developer","Desarrollador","Desenvolvedor","Geliştirici","Разработчик","开发者","Entwickler","開発者"],
+about_loc:["ورقلة، الجزائر","Ouargla, Algérie","Ouargla, Algeria","Ouargla, Argelia","Ouargla, Argélia","Ouargla, Cezayir","Уаргла, Алжир","阿尔及利亚 瓦尔格拉","Ouargla, Algerien","アルジェリア・ワルグラ"],
+about_what:["رفيق دراسة بالذكاء الاصطناعي لكل التخصصات الجامعية: شرح، حل، تلخيص، مراجعة، وأدوات تقنية.","Compagnon d’étude IA pour toutes les filières : explications, exercices, résumés, révision et outils techniques.","An AI study companion for every university field: explain, solve, summarize, revise, plus technical tools.","Compañero de estudio con IA para todas las carreras: explicar, resolver, resumir, repasar y herramientas técnicas.","Companheiro de estudo com IA para todos os cursos: explicar, resolver, resumir, revisar e ferramentas técnicas.","Tüm üniversite alanları için yapay zekâ çalışma arkadaşı.","ИИ-помощник в учёбе для всех направлений вуза.","面向所有大学专业的 AI 学习伙伴。","KI-Lernbegleiter für alle Studienfächer.","全学部対応のAI学習パートナー。"],
+about_ver:["الإصدار","Version","Version","Versión","Versão","Sürüm","Версия","版本","Version","バージョン"],
+about_tech:["التقنية","Technologie","Technology","Tecnología","Tecnologia","Teknoloji","Технологии","技术","Technik","技術"],
+about_techv:["تطبيق ويب (PWA) بلغة JavaScript، وAndroid عبر Capacitor، و10 لغات، ووضع فاتح/داكن، وخادم وسيط لحماية مفتاح الذكاء الاصطناعي.","Web app (PWA) en JavaScript, Android via Capacitor, 10 langues, thème clair/sombre, proxy serveur protégeant la clé IA.","JavaScript web app (PWA), Android via Capacitor, 10 languages, light/dark theme, server proxy protecting the AI key.","App web (PWA) en JavaScript, Android con Capacitor, 10 idiomas, tema claro/oscuro, proxy que protege la clave de IA.","App web (PWA) em JavaScript, Android via Capacitor, 10 idiomas, tema claro/escuro.","JavaScript PWA, Capacitor ile Android, 10 dil.","PWA на JavaScript, Android через Capacitor, 10 языков.","JavaScript PWA，Capacitor 安卓，10 种语言。","JavaScript-PWA, Android via Capacitor, 10 Sprachen.","JavaScript PWA、Capacitor で Android、10言語。"],
+about_priv:["الخصوصية: محادثاتك ومراجعاتك تُحفظ في جهازك فقط. نص السؤال يُرسل إلى خادم الذكاء الاصطناعي ليُجاب عنه ولا يُستعمل لغير ذلك.","Confidentialité : vos discussions restent sur votre appareil. Le texte de la question est envoyé au serveur IA pour obtenir la réponse.","Privacy: your chats and revision stay on your device. Question text is sent to the AI server only to get the answer.","Privacidad: tus chats quedan en tu dispositivo. El texto de la pregunta se envía al servidor de IA solo para responder.","Privacidade: suas conversas ficam no aparelho. O texto da pergunta é enviado ao servidor de IA só para responder.","Gizlilik: sohbetler cihazında kalır; soru metni yalnızca yanıt için AI sunucusuna gider.","Конфиденциальность: чаты хранятся на устройстве; текст вопроса отправляется на ИИ-сервер только для ответа.","隐私：聊天保存在本机；问题文本仅为获取回答而发送至 AI 服务器。","Datenschutz: Chats bleiben auf dem Gerät; der Fragetext geht nur zur Beantwortung an den KI-Server.","プライバシー：チャットは端末内に保存。質問文は回答のためだけにAIサーバーへ送信されます。"],
+about_share:["مشاركة التطبيق","Partager l’app","Share the app","Compartir","Compartilhar","Paylaş","Поделиться","分享","Teilen","共有"],
+about_fb:["أرسل ملاحظة أو اقتراحاً","Envoyer un avis","Send feedback","Enviar comentarios","Enviar feedback","Geri bildirim","Отзыв","发送反馈","Feedback senden","フィードバック"],
+about_mail:["راسل المطوّر","Écrire au développeur","Email the developer","Escribir al desarrollador","Escrever ao desenvolvedor","Geliştiriciye yaz","Написать","发邮件","E-Mail an Entwickler","メールする"],
+about_copied:["تم نسخ الرابط","Lien copié","Link copied","Enlace copiado","Link copiado","Bağlantı kopyalandı","Ссылка скопирована","链接已复制","Link kopiert","リンクをコピー"],
+rem_title:["التذكيرات والتحفيز","Rappels et motivation","Reminders & motivation","Recordatorios y motivación","Lembretes e motivação","Hatırlatma ve motivasyon","Напоминания и мотивация","提醒与激励","Erinnerungen & Motivation","リマインダーと応援"],
+rem_review:["تذكير يومي بالمراجعة","Rappel quotidien de révision","Daily revision reminder","Recordatorio diario de repaso","Lembrete diário de revisão","Günlük tekrar hatırlatması","Ежедневное напоминание","每日复习提醒","Tägliche Lernerinnerung","毎日の復習リマインダー"],
+rem_morn:["رسالة تحفيزية صباحية","Message de motivation du matin","Morning motivation message","Mensaje motivador matutino","Mensagem motivacional matinal","Sabah motivasyon mesajı","Утренняя мотивация","早安激励","Morgendliche Motivation","朝の応援メッセージ"],
+rem_perm:["اسمح بالإشعارات من إعدادات الجهاز لتصلك التذكيرات.","Autorisez les notifications dans les réglages de l’appareil.","Allow notifications in your device settings to receive reminders.","Permite las notificaciones en los ajustes.","Permita notificações nas configurações.","Cihaz ayarlarından bildirimlere izin ver.","Разрешите уведомления в настройках.","请在系统设置中允许通知。","Benachrichtigungen in den Einstellungen erlauben.","端末の設定で通知を許可してください。"],
+rem_web:["في المتصفح تصل التذكيرات والتطبيق مفتوح فقط. للتذكير في الخلفية ثبّت تطبيق Android.","Sur le web, les rappels n’arrivent que si l’app est ouverte. Installez l’app Android pour les rappels en arrière-plan.","On the web, reminders only fire while the app is open. Install the Android app for background reminders.","En la web solo suenan con la app abierta. Instala la app Android.","Na web só tocam com o app aberto. Instale o app Android.","Web’de yalnızca uygulama açıkken çalışır.","В браузере работают только при открытом приложении.","网页版仅在应用打开时提醒。","Im Web nur bei geöffneter App.","Webではアプリ起動中のみ通知されます。"],
+rem_saved:["تم الحفظ","Enregistré","Saved","Guardado","Salvo","Kaydedildi","Сохранено","已保存","Gespeichert","保存しました"],
+mot_today:["رسالة اليوم","Message du jour","Message of the day","Mensaje del día","Mensagem do dia","Günün mesajı","Мысль дня","今日寄语","Botschaft des Tages","今日のメッセージ"],
 tut_field:["التخصص","Domaine","Field","Área","Área","Alan","Область","领域","Fachgebiet","分野"],
 tut_explain:["شرح","Expliquer","Explain","Explicar","Explicar","Açıkla","Объяснить","讲解","Erklären","解説"],
 tut_solve:["حل خطوة بخطوة","Résoudre","Solve","Resolver","Resolver","Çöz","Решить","解题","Lösen","解く"],
@@ -715,8 +762,9 @@ function renderSettings(el) {
   el.innerHTML = `<div class="card"><h2 class="h">${t('s_lang')}</h2><div class="g" id="sl">${langBtns()}</div></div>
     <div class="card"><h2 class="h">${t('theme')}</h2><div class="g3" id="sth">${themeBtns(S.get('theme') || 'auto')}</div></div>
     ${PROXY_URL ? '' : `<div class="card"><h2 class="h">${t('ai_server')}</h2><input id="ps" type="url" inputmode="url" autocapitalize="off" spellcheck="false" placeholder="https://xxxx.workers.dev" value="${esc(S.get('proxy') || '')}"><button class="pri" id="psb" style="margin-top:10px;font-size:15px;padding:11px">${t('ai_save')}</button><p class="hint" id="psm" style="margin:8px 0 0">${t('ai_hint')}</p></div>`}
-    <div class="card about">${logo('lg-m')}<div><b style="font-size:20px">answer</b><div class="hint" style="margin:0">v0.2</div></div></div>
+    ${remCard()}${aboutCard()}
     <p class="hint">${t('s_dictnote')}</p>`;
+  remBind(); aboutBind();
   $('sl').onclick = e => { const b = e.target.closest('button'); if (b) setLang(+b.dataset.i); };
   $('sth').onclick = e => { const b = e.target.closest('button'); if (b) setTheme(b.dataset.th); };
   if ($('psb')) $('psb').onclick = () => { const v = $('ps').value.trim().replace(/\/+$/, ''); if (v && !/^https?:\/\//i.test(v)) { $('psm').textContent = 'https://…'; return; } S.set('proxy', v); $('psm').textContent = t('ai_saved'); };
@@ -725,7 +773,7 @@ function renderSettings(el) {
 /* ---------- home / tutor / study ---------- */
 M.dict = el => renderDict(el);
 M.mon = el => renderMon(el);
-const SUBJ = [['cs','CS',210,'Computer science'],['math','∑',265,'Mathematics'],['phys','Φ',230,'Physics'],['chem','Ch',150,'Chemistry'],['bio','Bi',120,'Biology and life sciences'],['med','Md',350,'Medicine and health sciences'],['eng','En',25,'Engineering and technology (electronics, instrumentation, electrical, mechanical, civil)'],['oil','Hc',40,'Hydrocarbons, petroleum engineering, geology and mining'],['econ','Ec',175,'Economics, commerce and management'],['law','§',300,'Law and political science'],['lang','Aa',190,'Languages and literature'],['hum','Hu',330,'Humanities and social sciences (history, sociology, philosophy, communication)'],['psy','Ψ',280,'Psychology and education sciences'],['agri','Ag',95,'Agronomy and environmental sciences'],['sport','Sp',10,'Sport science'],['islam','Is',160,'Islamic studies'],['arch','Ar',55,'Architecture and urban planning'],['gen','∗',0,'any university subject']];
+const SUBJ = [['cs','CS',210,'Computer science'],['math','∑',265,'Mathematics'],['phys','Φ',230,'Physics'],['chem','Ch',150,'Chemistry'],['bio','Bi',120,'Biology and life sciences'],['med','Md',350,'Medicine and health sciences'],['eng','En',25,'Engineering and technology (electronics, instrumentation, electrical, mechanical, civil)'],['oil','Hc',40,'Hydrocarbons, petroleum engineering, geology and mining'],['econ','Ec',175,'Economics, commerce and management'],['law','§',300,'Law and political science'],['lang','Aa',190,'Languages and literature'],['hum','Hu',330,'Humanities and social sciences (history, sociology, philosophy, communication)'],['psy','Ψ',280,'Psychology and education sciences'],['agri','Ag',95,'Agronomy and environmental sciences'],['sport','Sp',10,'Sport science'],['islam','Is',160,'Islamic studies'],['arch','Ar',55,'Architecture and urban planning'],['elc','Ec',200,"Electronics and telecommunications"],['elt','El',45,"Electrical engineering and automation"],['mec','Me',20,"Mechanical engineering"],['civ','Ci',70,"Civil engineering and public works"],['ai','AI',250,"Artificial intelligence and data science"],['acc','Ac',165,"Accounting, finance and banking"],['pha','Ph',135,"Pharmacy and dentistry"],['vet','Vt',100,"Veterinary science"],['com','Co',320,"Media, journalism and communication"],['geo','Ge',35,"Geology, geophysics and earth sciences"],['gen','∗',0,'any university subject']];
 const esc = x => String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
 function md(s) {
   const blocks = [];
@@ -780,9 +828,9 @@ const subjOptions = cur => SUBJ.map(s => `<option value="${s[0]}" ${s[0] === cur
 const curSubj = () => { const v = S.get('subj') || 'gen'; return SUBJ.some(s => s[0] === v) ? v : 'gen'; };
 
 function renderHome(el) {
-  el.innerHTML = `<div style="margin:6px 0 14px"><h1 style="font-size:22px;margin:0 0 6px">${t('home_title')}</h1><p class="hint" style="margin:0">${t('home_sub')}</p></div>
+  el.innerHTML = `<div style="margin:6px 0 14px"><h1 style="font-size:22px;margin:0 0 6px">${t('home_title')}</h1><p class="hint" style="margin:0">${t('home_sub')}</p></div>${motiCard()}
     <div class="g" id="sj">${SUBJ.map(s => `<button class="sjb" data-s="${s[0]}"><span class="mo" style="--h:${s[2]}">${s[1]}</span><span class="sn">${t('subj_' + s[0])}</span></button>`).join('')}</div>`;
-  $('sj').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { S.set('subj', b.dataset.s); go('tutor'); window.scrollTo(0, 0); } };
+  $('sj').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { S.set('subj', b.dataset.s); go(b.dataset.s === 'sport' ? 'sports' : 'tutor'); window.scrollTo(0, 0); } };
 }
 
 const MODES = ['explain', 'solve', 'summ', 'write'];
@@ -847,6 +895,7 @@ function renderTutor(el) {
   }
   $('ts').onclick = send;
   modeUi(); medNote(); draw();
+  const pend = S.get('pending'); if (pend) { S.set('pending', ''); $('ti').value = pend; }
 }
 
 function renderStudy(el) {
@@ -917,8 +966,231 @@ function renderStudy(el) {
   $('sq').onclick = () => gen('quiz'); $('sc').onclick = () => gen('cards');
 }
 
+/* ---------- localized helper for rich content (ar/fr/en/es, fallback English) ---------- */
+const LC = o => { const c = LANGS[li][0]; return o[c] || o.en; };
+
+/* ---------- sports ---------- */
+const SPORTS = [
+['football','⚽',{ar:['كرة القدم','فريقان من 11 لاعباً، شوطان من 45 دقيقة، يفوز من يسجّل أهدافاً أكثر. تتطلب لياقة هوائية وتمريراً دقيقاً وعملاً جماعياً. فازت الجزائر بكأس أفريقيا سنتي 1990 و2019.'],fr:['Football','Deux équipes de 11, deux mi-temps de 45 min ; gagne l’équipe qui marque le plus. Endurance, passes précises et jeu collectif. L’Algérie a remporté la CAN en 1990 et 2019.'],en:['Football (soccer)','Two teams of 11, two 45-minute halves; most goals wins. Demands endurance, accurate passing and teamwork. Algeria won the Africa Cup of Nations in 1990 and 2019.']}],
+['basketball','🏀',{ar:['كرة السلة','5 ضد 5، أربعة أشواط من 10 دقائق (قواعد الفيبا). اخترعها جيمس نايسميث سنة 1891. تعتمد على القفز والتمرير والتصويب السريع.'],fr:['Basketball','5 contre 5, quatre quart-temps de 10 min (FIBA). Inventé par James Naismith en 1891. Sauts, passes et tirs rapides.'],en:['Basketball','5 v 5, four 10-minute quarters (FIBA). Invented by James Naismith in 1891. Built on jumping, passing and quick shooting.']}],
+['handball','🤾',{ar:['كرة اليد','7 ضد 7 (6 لاعبين وحارس)، شوطان من 30 دقيقة، الكرة تُقذف باليد نحو المرمى. رياضة سريعة تجمع الجري والرمي والقوة.'],fr:['Handball','7 contre 7, deux mi-temps de 30 min, on lance le ballon à la main dans le but. Course, lancer et puissance.'],en:['Handball','7 v 7, two 30-minute halves; the ball is thrown by hand into the goal. Combines running, throwing and power.']}],
+['volleyball','🏐',{ar:['كرة الطائرة','6 ضد 6 فوق شبكة، الشوط حتى 25 نقطة والمباراة بأفضل 5 أشواط. اخترعها ويليام مورغان سنة 1895.'],fr:['Volley-ball','6 contre 6 de part et d’autre d’un filet, sets à 25 points, match en 5 sets. Inventé par William Morgan en 1895.'],en:['Volleyball','6 v 6 over a net, sets to 25 points, best of five sets. Invented by William Morgan in 1895.']}],
+['athletics','🏃',{ar:['ألعاب القوى','الجري والقفز والرمي: أساس الألعاب الأولمبية. من أبطال الجزائر: نور الدين مرسلي (ذهب 1500م في 1996) وحسيبة بولمرقة (1992) وتوفيق مخلوفي (2012).'],fr:['Athlétisme','Courses, sauts et lancers : le socle des Jeux olympiques. Champions algériens : Noureddine Morceli (1500 m, 1996), Hassiba Boulmerka (1992), Taoufik Makhloufi (2012).'],en:['Athletics','Running, jumping and throwing: the core of the Olympics. Algerian champions: Noureddine Morceli (1500 m, 1996), Hassiba Boulmerka (1992), Taoufik Makhloufi (2012).']}],
+['swimming','🏊',{ar:['السباحة','أربع طرق: الحرة والظهر والصدر والفراشة. رياضة كاملة تحسّن التحمّل وتقلّل الضغط على المفاصل.'],fr:['Natation','Quatre nages : crawl, dos, brasse, papillon. Sport complet qui développe l’endurance et ménage les articulations.'],en:['Swimming','Four strokes: freestyle, backstroke, breaststroke, butterfly. A full-body sport that builds endurance and is gentle on joints.']}],
+['judo','🥋',{ar:['الجودو','فن قتالي ياباني أسّسه جيغورو كانو سنة 1882؛ «الطريق اللطيف». يعتمد على الرمي والتثبيت والخنق والمفاصل. أولمبي منذ 1964. اضغط «قسم الجودو» للتفاصيل.'],fr:['Judo','Art martial japonais fondé par Jigoro Kano en 1882 : la « voie de la souplesse ». Projections, immobilisations, étranglements, clés. Olympique depuis 1964. Ouvrez la section Judo pour le détail.'],en:['Judo','Japanese martial art founded by Jigoro Kano in 1882: “the gentle way”. Throws, pins, chokes and joint locks. Olympic since 1964. Open the Judo section for details.']}],
+['karate','🥊',{ar:['الكاراتيه','أصله من أوكيناوا باليابان، نشره غيتشن فوناكوشي. يتكوّن من كاتا (أشكال) وكوميتيه (نزال). دخل الأولمبياد في طوكيو 2020.'],fr:['Karaté','Né à Okinawa (Japon), diffusé par Gichin Funakoshi. Kata (formes) et kumite (combat). Aux Jeux olympiques depuis Tokyo 2020.'],en:['Karate','Originated in Okinawa, Japan; spread by Gichin Funakoshi. Made of kata (forms) and kumite (sparring). Olympic debut at Tokyo 2020.']}],
+['taekwondo','🦵',{ar:['التايكواندو','فن قتالي كوري يتميّز بالركلات العالية والسريعة. أولمبي رسمياً منذ سيدني 2000. النقاط تُحتسب على الصدر والرأس.'],fr:['Taekwondo','Art martial coréen centré sur les coups de pied rapides et hauts. Olympique depuis Sydney 2000. Points au plastron et à la tête.'],en:['Taekwondo','Korean martial art known for fast, high kicks. Official Olympic sport since Sydney 2000. Points for hits to the trunk and head.']}],
+['boxing','🥊',{ar:['الملاكمة','نزال بالقبضات في جولات (3 دقائق في الأولمبياد). تتطلب سرعة وتحمّلاً ودفاعاً جيداً. الجزائرية إيمان خليف ذهبية باريس 2024 (66 كغ).'],fr:['Boxe','Combat aux poings en rounds (3 min aux JO). Vitesse, endurance et défense. Imane Khelif, or à Paris 2024 (66 kg).'],en:['Boxing','Fist combat in rounds (3 minutes at the Olympics). Needs speed, stamina and defense. Imane Khelif of Algeria won gold at Paris 2024 (66 kg).']}],
+['wrestling','🤼',{ar:['المصارعة','نمطان أولمبيان: الحرة والرومانية (دون مسك ما تحت الحزام). الهدف رمي الخصم وتثبيت كتفيه على البساط.'],fr:['Lutte','Deux styles olympiques : libre et gréco-romaine (sans saisie sous la ceinture). But : projeter et plaquer les épaules au sol.'],en:['Wrestling','Two Olympic styles: freestyle and Greco-Roman (no holds below the belt). Goal: take down and pin the opponent’s shoulders.']}],
+['tennis','🎾',{ar:['التنس','فردي أو زوجي فوق شبكة؛ الأشواط والمجموعات. البطولات الكبرى الأربع: أستراليا وفرنسا وومبلدون وأمريكا.'],fr:['Tennis','En simple ou double ; jeux et sets. Quatre Grands Chelems : Open d’Australie, Roland-Garros, Wimbledon, US Open.'],en:['Tennis','Singles or doubles over a net; games and sets. Four Grand Slams: Australian Open, Roland-Garros, Wimbledon, US Open.']}],
+['tabletennis','🏓',{ar:['تنس الطاولة','الشوط حتى 11 نقطة والمباراة بأفضل عدد من الأشواط. تعتمد على ردّ الفعل والدوران (الدرجات) وسرعة القدمين.'],fr:['Tennis de table','Sets à 11 points. Réflexes, effets (rotations) et jeu de jambes.'],en:['Table tennis','Games to 11 points. Relies on reflexes, spin and quick footwork.']}],
+['gymnastics','🤸',{ar:['الجمباز','فنّي بأجهزة (الأرضي، العارضتان، الحلق…). الجزائرية كيليا نمور ذهبية العارضتين المتفاوتتين في باريس 2024.'],fr:['Gymnastique','Artistique sur agrès (sol, barres, anneaux…). Kaylia Nemour, or aux barres asymétriques à Paris 2024.'],en:['Gymnastics','Artistic gymnastics on apparatus (floor, bars, rings…). Algeria’s Kaylia Nemour won uneven-bars gold at Paris 2024.']}],
+['cycling','🚴',{ar:['الدراجات','على الطريق أو المضمار أو الجبال. تبني التحمّل وقوة الساقين، وأشهر سباقاتها طواف فرنسا.'],fr:['Cyclisme','Route, piste, VTT. Développe l’endurance et les jambes ; la course la plus célèbre est le Tour de France.'],en:['Cycling','Road, track and mountain. Builds endurance and leg strength; most famous race is the Tour de France.']}],
+['weightlifting','🏋️',{ar:['رفع الأثقال','حركتان: الخطف (Snatch) والنتر (Clean & Jerk). قوة وتقنية ومرونة، والوزن حسب الفئات.'],fr:['Haltérophilie','Deux mouvements : arraché et épaulé-jeté. Force, technique et mobilité, par catégories de poids.'],en:['Weightlifting','Two lifts: snatch and clean & jerk. Strength, technique and mobility, by weight class.']}]
+];
+
+function renderSports(el) {
+  el.innerHTML = `<div style="margin:6px 0 12px"><h1 style="font-size:22px;margin:0 0 4px">${t('sp_title')}</h1><p class="hint" style="margin:0">${SPORTS.length} ${t('sp_n')}</p></div>
+  <div class="g" id="spl">${SPORTS.map(s => `<button class="sjb" data-sp="${s[0]}"><span class="mo" style="--h:${(SPORTS.indexOf(s) * 23) % 360};font-size:20px">${s[1]}</span><span class="sn">${esc(LC(s[2])[0])}</span></button>`).join('')}</div>
+  <p class="hint" style="margin-top:12px">${t('sp_more')}</p>`;
+  $('spl').onclick = e => {
+    const b = e.target.closest('[data-sp]'); if (!b) return;
+    if (b.dataset.sp === 'judo') { go('judo'); window.scrollTo(0, 0); return; }
+    sportDetail(b.dataset.sp);
+  };
+}
+function sportDetail(id) {
+  const s = SPORTS.find(x => x[0] === id), v = LC(s[2]);
+  view.innerHTML = `<button class="opt" id="bk" style="margin-bottom:10px">← ${t('sp_back')}</button>
+  <div class="card"><div style="font-size:40px">${s[1]}</div><h1 style="font-size:21px;margin:6px 0">${esc(v[0])}</h1><p dir="auto" style="line-height:1.8;margin:0">${esc(v[1])}</p></div>
+  <button class="pri" id="ak">${t('sp_ask')}</button>`;
+  $('bk').onclick = () => go('sports');
+  $('ak').onclick = () => { S.set('subj', 'sport'); S.set('pending', 'Tell me about ' + LC(s[2])[0] + ': history, rules, basic skills, training tips and the main competitions. Reply in my language.'); go('tutor'); window.scrollTo(0, 0); };
+  window.scrollTo(0, 0);
+}
+
+/* ---------- judo ---------- */
+const GOKYO = [
+['Dai-ikkyo',['De-ashi-harai','Hiza-guruma','Sasae-tsurikomi-ashi','Uki-goshi','Osoto-gari','O-goshi','Ouchi-gari','Seoi-nage']],
+['Dai-nikyo',['Kosoto-gari','Kouchi-gari','Koshi-guruma','Tsurikomi-goshi','Okuri-ashi-harai','Tai-otoshi','Harai-goshi','Uchi-mata']],
+['Dai-sankyo',['Kosoto-gake','Tsuri-goshi','Yoko-otoshi','Ashi-guruma','Hane-goshi','Harai-tsurikomi-ashi','Tomoe-nage','Kata-guruma']],
+['Dai-yonkyo',['Sumi-gaeshi','Tani-otoshi','Hane-makikomi','Sukui-nage','Utsuri-goshi','O-guruma','Soto-makikomi','Uki-otoshi']],
+['Dai-gokyo',['Osoto-guruma','Uki-waza','Yoko-wakare','Yoko-guruma','Ushiro-goshi','Ura-nage','Sumi-otoshi','Yoko-gake']]];
+const KATAME = [
+['Osaekomi-waza',['Kesa-gatame','Kata-gatame','Kami-shiho-gatame','Yoko-shiho-gatame','Kuzure-kesa-gatame','Tate-shiho-gatame']],
+['Shime-waza',['Nami-juji-jime','Gyaku-juji-jime','Kata-juji-jime','Hadaka-jime','Okuri-eri-jime','Kata-ha-jime','Sankaku-jime']],
+['Kansetsu-waza',['Ude-garami','Ude-hishigi-juji-gatame','Ude-hishigi-ude-gatame','Ude-hishigi-hiza-gatame','Ude-hishigi-waki-gatame','Ude-hishigi-hara-gatame']]];
+const JVOC = [['Rei','سلام / Salut / Bow'],['Hajime','ابدأ / Commencez / Begin'],['Matte','انتظر / Attendez / Wait'],['Ippon','نقطة كاملة / Point complet / Full point'],['Waza-ari','نصف نقطة / Presque ippon / Half point'],['Shido','عقوبة / Pénalité / Penalty'],['Hansoku-make','إقصاء / Disqualification / Disqualification'],['Osaekomi','تثبيت / Immobilisation / Hold-down'],['Toketa','انتهى التثبيت / Fin / Hold broken'],['Sore-made','انتهى / Fin / That is all'],['Tori','المنفّذ / Celui qui exécute / The one who throws'],['Uke','المتلقّي / Celui qui reçoit / The one who receives'],['Sensei','المعلّم / Maître / Teacher'],['Dojo','قاعة التدريب / Salle / Training hall'],['Judogi','بزّة الجودو / Tenue / Uniform'],['Ukemi','فن السقوط / Chute / Breakfall'],['Kumi-kata','المسك / Saisie / Grip'],['Randori','تدريب حر / Combat libre / Free practice'],['Kata','أشكال / Formes / Forms'],['Nage-waza','تقنيات الرمي / Projections / Throwing'],['Katame-waza','تقنيات الأرض / Travail au sol / Grappling']];
+const JTXT = {
+ sum: {
+  ar: 'الجودو («الطريق اللطيف») أسّسه جيغورو كانو في اليابان سنة 1882 في معهد الكودوكان. مبدآه: «أقصى كفاءة بأقل جهد» (Seiryoku Zen’yo) و«النفع والازدهار المتبادل» (Jita Kyoei). دخل الأولمبياد للرجال في طوكيو 1964 وللنساء رسمياً في برشلونة 1992. من الجزائر: سرايا حداد برونزية بكين 2008. الاحترام (Rei) والانضباط جزء أساسي من التدريب.',
+  fr: 'Le judo (« voie de la souplesse ») a été fondé par Jigoro Kano au Japon en 1882 (Kodokan). Ses principes : « efficacité maximale avec un effort minimal » (Seiryoku Zen’yo) et « entraide et prospérité mutuelles » (Jita Kyoei). Olympique pour les hommes en 1964 (Tokyo), pour les femmes en 1992 (Barcelone). Algérie : Soraya Haddad, bronze à Pékin 2008. Le respect (Rei) fait partie de la pratique.',
+  en: 'Judo (“the gentle way”) was founded by Jigoro Kano in Japan in 1882 at the Kodokan. Its two principles: “maximum efficiency with minimum effort” (Seiryoku Zen’yo) and “mutual welfare and benefit” (Jita Kyoei). Olympic for men in Tokyo 1964 and for women officially in Barcelona 1992. From Algeria: Soraya Haddad, bronze at Beijing 2008. Respect (Rei) is part of every session.'},
+ belts: {
+  ar: 'الترتيب العام: أبيض ← أصفر ← برتقالي ← أخضر ← أزرق ← بني (درجات كيو Kyu)، ثم الحزام الأسود بدرجات دان (Dan) من 1 إلى 10. تختلف ألوان الدرجات المبكرة قليلاً من اتحاد لآخر، والدرجات العليا (6–8 أحمر وأبيض، 9–10 أحمر) شرفية في الغالب.',
+  fr: 'Ordre courant : blanc → jaune → orange → vert → bleu → marron (grades kyu), puis ceinture noire en grades dan de 1 à 10. Les couleurs des premiers grades varient un peu selon les fédérations ; les hauts grades (6–8 rouge et blanc, 9–10 rouge) sont surtout honorifiques.',
+  en: 'Typical order: white → yellow → orange → green → blue → brown (kyu grades), then black belt in dan grades 1 to 10. Early-grade colors vary slightly between federations; the top grades (6–8 red-white, 9–10 red) are mostly honorary.'},
+ rules: {
+  ar: '• مدة النزال 4 دقائق (وقت فعلي).\n• إيبون (Ippon) = فوز مباشر: رمية نظيفة بقوة وسرعة على الظهر، أو تثبيت 20 ثانية، أو خنق/مفصل يُستسلم له.\n• واظا-آري (Waza-ari): رمية ناقصة أو تثبيت 10–19 ثانية.\n• الشيدو (Shido) عقوبة على مخالفة، وتراكم العقوبات قد يؤدي إلى الإقصاء.\n• هانسوكو-ماكي: إقصاء لمخالفة جسيمة.\n• المنع: ضرب، مسك الأصابع بشكل خطر، مفاصل غير الكوع (في المنافسات)، وغيرها.\n• الفئات الوزنية للكبار (IJF): رجال 60/66/73/81/90/100/+100 كغ، نساء 48/52/57/63/70/78/+78 كغ.',
+  fr: '• Durée du combat : 4 minutes (temps effectif).\n• Ippon = victoire immédiate : projection nette sur le dos avec force et vitesse, immobilisation de 20 s, ou étranglement/clé avec abandon.\n• Waza-ari : projection partielle ou immobilisation de 10 à 19 s.\n• Shido : pénalité ; l’accumulation peut mener à la disqualification.\n• Hansoku-make : disqualification pour faute grave.\n• Interdits : coups, certaines saisies dangereuses, clés autres que le coude en compétition…\n• Catégories seniors IJF : hommes 60/66/73/81/90/100/+100 kg ; femmes 48/52/57/63/70/78/+78 kg.',
+  en: '• Match length: 4 minutes (actual time).\n• Ippon = immediate win: a clean throw onto the back with force and speed, a 20-second hold-down, or a choke/armlock submission.\n• Waza-ari: a partial throw or a 10–19 second hold.\n• Shido: a penalty for infractions; accumulated penalties can lead to disqualification.\n• Hansoku-make: disqualification for serious infractions.\n• Banned: strikes, dangerous gripping, joint locks other than the elbow in competition, etc.\n• IJF senior weight classes: men 60/66/73/81/90/100/+100 kg; women 48/52/57/63/70/78/+78 kg.'},
+ tech: {ar:'الغوكيو (Gokyo) هو المنهج الكلاسيكي لتقنيات الرمي الأربعين في خمس مجموعات. ثم تقنيات الأرض (Katame-waza): التثبيت والخنق والمفاصل.', fr:'Le Gokyo est le programme classique des 40 projections en cinq groupes, suivi des techniques au sol (Katame-waza) : immobilisations, étranglements, clés.', en:'The Gokyo is the classic curriculum of 40 throws in five groups, followed by ground work (Katame-waza): hold-downs, chokes and joint locks.'},
+ ask: {ar:'اشرح لي تقنية', fr:'Expliquer une technique', en:'Explain a technique'}
+};
+const JQUIZ = [
+ {q:{ar:'من مؤسس الجودو؟',fr:'Qui a fondé le judo ?',en:'Who founded judo?'},o:{ar:['جيغورو كانو','غيتشن فوناكوشي','مورهي أويشيبا'],fr:['Jigoro Kano','Gichin Funakoshi','Morihei Ueshiba'],en:['Jigoro Kano','Gichin Funakoshi','Morihei Ueshiba']},a:0},
+ {q:{ar:'في أي سنة تأسس الكودوكان؟',fr:'En quelle année le Kodokan a-t-il été fondé ?',en:'In which year was the Kodokan founded?'},o:{ar:['1882','1920','1964'],fr:['1882','1920','1964'],en:['1882','1920','1964']},a:0},
+ {q:{ar:'ماذا يعني «إيبون»؟',fr:'Que signifie « ippon » ?',en:'What does “ippon” mean?'},o:{ar:['نقطة كاملة (فوز)','عقوبة','انتظر'],fr:['Point complet (victoire)','Pénalité','Attendez'],en:['Full point (win)','Penalty','Wait']},a:0},
+ {q:{ar:'كم ثانية تثبيت لإيبون؟',fr:'Combien de secondes d’immobilisation pour un ippon ?',en:'How many seconds of hold-down give ippon?'},o:{ar:['10','20','30'],fr:['10','20','30'],en:['10','20','30']},a:1},
+ {q:{ar:'كم تقنية في الغوكيو؟',fr:'Combien de techniques dans le Gokyo ?',en:'How many techniques are in the Gokyo?'},o:{ar:['20','40','60'],fr:['20','40','60'],en:['20','40','60']},a:1},
+ {q:{ar:'أي مما يلي تقنية رمي؟',fr:'Laquelle est une projection ?',en:'Which one is a throw?'},o:{ar:['Seoi-nage','Kesa-gatame','Hadaka-jime'],fr:['Seoi-nage','Kesa-gatame','Hadaka-jime'],en:['Seoi-nage','Kesa-gatame','Hadaka-jime']},a:0},
+ {q:{ar:'ماذا يعني «ماتّه»؟',fr:'Que signifie « matte » ?',en:'What does “matte” mean?'},o:{ar:['ابدأ','انتظر / توقف','انتهى'],fr:['Commencez','Attendez / stop','Fin'],en:['Begin','Wait / stop','That is all']},a:1},
+ {q:{ar:'ما اسم فن السقوط الآمن؟',fr:'Comment s’appelle l’art de chuter sans se blesser ?',en:'What is the art of safe falling called?'},o:{ar:['Ukemi','Randori','Kata'],fr:['Ukemi','Randori','Kata'],en:['Ukemi','Randori','Kata']},a:0}
+];
+function renderJudo(el) {
+  const tabs = ['sum', 'belts', 'rules', 'tech', 'vocab', 'quiz', 'club']; let tab = S.get('jtab'); if (!tabs.includes(tab)) tab = 'sum';
+  const chips = () => `<div class="chips" id="jt">${tabs.map(x => `<button data-j="${x}" class="${x === tab ? 'on' : ''}">${t('jd_' + (x === 'sum' ? 'sum' : x))}</button>`).join('')}</div>`;
+  const grp = a => a.map(g => `<div class="card"><b>${g[0]}</b><div dir="ltr" style="margin-top:6px;line-height:2">${g[1].map(n => `<span class="jt">${n}</span>`).join(' ')}</div></div>`).join('');
+  const body = () => {
+    if (tab === 'sum') return `<div class="card"><p dir="auto" style="line-height:1.9;margin:0">${esc(LC(JTXT.sum))}</p></div>`;
+    if (tab === 'belts') return `<div class="card"><div style="display:flex;gap:4px;margin-bottom:10px">${['#fff', '#f5d90a', '#f28c1c', '#2e9e45', '#2f6fd0', '#7a4a21', '#111'].map(c => `<span style="flex:1;height:16px;border-radius:4px;background:${c};border:1px solid var(--line)"></span>`).join('')}</div><p dir="auto" style="line-height:1.9;margin:0">${esc(LC(JTXT.belts))}</p></div>`;
+    if (tab === 'rules') return `<div class="card"><p dir="auto" style="line-height:1.9;margin:0;white-space:pre-line">${esc(LC(JTXT.rules))}</p></div>`;
+    if (tab === 'tech') return `<p class="hint">${esc(LC(JTXT.tech))}</p><h2 class="h">Nage-waza · Gokyo (40)</h2>${grp(GOKYO)}<h2 class="h">Katame-waza</h2>${grp(KATAME)}<button class="pri" id="jk">${esc(LC(JTXT.ask))}</button>`;
+    if (tab === 'vocab') return `<div class="card">${JVOC.map(v => `<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)"><b dir="ltr">${v[0]}</b><span dir="auto" style="color:var(--mute);text-align:end">${esc(v[1])}</span></div>`).join('')}</div>`;
+    if (tab === 'quiz') return `<div id="jq"></div>`;
+    return `<div class="card"><h2 class="h">C.S. 24 Février Judo · Ouargla</h2><p class="hint">${t('jd_clubnote')}</p><textarea id="jc" rows="8" dir="auto"></textarea></div>`;
+  };
+  const draw = () => {
+    el.innerHTML = `<button class="opt" id="bk" style="margin-bottom:10px">← ${t('sp_back')}</button><h1 style="font-size:22px;margin:0 0 8px">🥋 ${t('jd_title')}</h1>${chips()}<div id="jb">${body()}</div>`;
+    $('bk').onclick = () => go('sports');
+    $('jt').onclick = e => { const b = e.target.closest('[data-j]'); if (b) { tab = b.dataset.j; S.set('jtab', tab); draw(); } };
+    if ($('jk')) $('jk').onclick = () => { S.set('subj', 'sport'); S.set('pending', 'Explain a judo technique from the Gokyo of my choice: how to do it step by step (kuzushi, tsukuri, kake), common mistakes, and safe practice with a partner. Start by asking which technique I want.'); go('tutor'); };
+    if ($('jc')) { $('jc').value = S.get('judoclub') || ''; $('jc').oninput = () => S.set('judoclub', $('jc').value); }
+    if ($('jq')) judoQuiz($('jq'));
+  };
+  draw();
+}
+function judoQuiz(box) {
+  const c = LANGS[li][0], pick = o => o[c] || o.en; let i = 0, sc = 0, done = false;
+  const show = () => {
+    if (i >= JQUIZ.length) { box.innerHTML = `<div class="card" style="text-align:center"><div style="font-size:34px">🏆</div><h2>${t('jd_score')}: ${sc}/${JQUIZ.length}</h2><button class="pri" id="ja">${t('jd_again')}</button></div>`; $('ja').onclick = () => { i = 0; sc = 0; show(); }; return; }
+    const q = JQUIZ[i]; done = false;
+    box.innerHTML = `<div class="card"><p class="hint">${i + 1}/${JQUIZ.length}</p><b dir="auto" style="display:block;margin-bottom:10px">${esc(pick(q.q))}</b>${pick(q.o).map((o, k) => `<button class="qo opt" data-k="${k}" dir="auto" style="display:block;width:100%;text-align:start;margin-bottom:8px">${esc(o)}</button>`).join('')}</div>`;
+    box.onclick = e => {
+      const b = e.target.closest('[data-k]'); if (!b || done) return; done = true;
+      const k = +b.dataset.k; if (k === q.a) sc++;
+      box.querySelectorAll('[data-k]').forEach(x => { if (+x.dataset.k === q.a) x.style.borderColor = 'var(--ok)'; else if (x === b) x.classList.add('no'); });
+      setTimeout(() => { i++; show(); }, 900);
+    };
+  };
+  show();
+}
+
+/* ---------- reminders & motivation ---------- */
+const MOTI = [
+ {ar:'ابدأ يومك بخطوة صغيرة: صفحة واحدة اليوم أفضل من مئة غداً.',fr:'Commence par un petit pas : une page aujourd’hui vaut mieux que cent demain.',en:'Start with one small step: one page today beats a hundred tomorrow.',es:'Empieza con un paso pequeño: una página hoy vale más que cien mañana.'},
+ {ar:'النجاح هو مجموع جهود صغيرة تتكرر كل يوم.',fr:'Le succès, c’est la somme de petits efforts répétés chaque jour.',en:'Success is the sum of small efforts repeated every day.',es:'El éxito es la suma de pequeños esfuerzos repetidos cada día.'},
+ {ar:'لا تقارن بدايتك بنهاية غيرك. تقدّم قليلاً عن أمس.',fr:'Ne compare pas ton début à la fin des autres. Fais un peu mieux qu’hier.',en:'Don’t compare your start to someone else’s finish. Be a little better than yesterday.',es:'No compares tu comienzo con el final de otros. Mejora un poco respecto a ayer.'},
+ {ar:'الصعوبة التي تشعر بها اليوم هي قوة الغد.',fr:'La difficulté d’aujourd’hui est la force de demain.',en:'Today’s difficulty is tomorrow’s strength.',es:'La dificultad de hoy es la fuerza de mañana.'},
+ {ar:'ثلاثون دقيقة مركّزة تساوي ساعتين مشتّتة. أغلق الهاتف وابدأ.',fr:'Trente minutes concentrées valent deux heures dispersées. Coupe le téléphone et commence.',en:'Thirty focused minutes beat two scattered hours. Silence the phone and begin.',es:'Treinta minutos concentrados valen más que dos horas dispersas.'},
+ {ar:'الخطأ ليس فشلاً، بل درس يدلّك على ما تراجعه.',fr:'Une erreur n’est pas un échec, c’est une leçon sur ce qu’il faut revoir.',en:'A mistake isn’t failure; it shows you what to review.',es:'Un error no es un fracaso; te muestra qué repasar.'},
+ {ar:'كما في الجودو: تسقط سبع مرات وتنهض ثمانياً.',fr:'Comme au judo : on tombe sept fois, on se relève huit.',en:'Like in judo: fall seven times, stand up eight.',es:'Como en el judo: cae siete veces, levántate ocho.'},
+ {ar:'راجع درس الأمس خمس دقائق قبل أن تبدأ الجديد، فالتكرار أصل الحفظ.',fr:'Révise cinq minutes la leçon d’hier avant la nouvelle : la répétition ancre la mémoire.',en:'Review yesterday’s lesson for five minutes before the new one; repetition builds memory.',es:'Repasa la lección de ayer cinco minutos; la repetición fija la memoria.'},
+ {ar:'أنت لا تدرس للامتحان فقط، بل لتبني مستقبلك ومستقبل أهلك.',fr:'Tu n’étudies pas que pour l’examen, mais pour bâtir ton avenir.',en:'You’re not studying only for the exam; you’re building your future.',es:'No estudias solo para el examen; construyes tu futuro.'},
+ {ar:'اشرب ماءً، خذ نفساً عميقاً، وابدأ الآن. ستشكر نفسك لاحقاً.',fr:'Bois de l’eau, respire profondément et commence. Tu te remercieras plus tard.',en:'Drink water, take a deep breath, and begin. Future you will say thanks.',es:'Bebe agua, respira hondo y empieza. Tu yo del futuro te lo agradecerá.'}
+];
+const REMT = {ar:'حان وقت المراجعة 📚 عشر دقائق تكفي اليوم.',fr:'C’est l’heure de réviser 📚 Dix minutes suffisent aujourd’hui.',en:'Time to revise 📚 Ten minutes is enough today.',es:'Es hora de repasar 📚 Diez minutos bastan hoy.'};
+const dayNo = d => Math.floor((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())) / 86400000);
+const motiFor = d => LC(MOTI[((dayNo(d) % MOTI.length) + MOTI.length) % MOTI.length]);
+const REM_DEF = { rev: { on: false, time: '20:00' }, mor: { on: false, time: '08:00' } };
+function remCfg() {
+  let c; try { c = JSON.parse(S.get('rem') || 'null'); } catch (e) {}
+  c = c || {}; return { rev: Object.assign({}, REM_DEF.rev, c.rev), mor: Object.assign({}, REM_DEF.mor, c.mor) };
+}
+const LNP = () => { try { return window.Capacitor && window.Capacitor.Plugins && window.Capacitor.Plugins.LocalNotifications || null; } catch (e) { return null; } };
+const hm = s => { const m = /^(\d{1,2}):(\d{2})$/.exec(s || ''); return m ? [Math.min(23, +m[1]), Math.min(59, +m[2])] : [8, 0]; };
+async function remSchedule(askPerm) {
+  const ln = LNP(), c = remCfg(); if (!ln) return 'web';
+  try {
+    if (askPerm) { const p = await ln.requestPermissions(); if (p.display !== 'granted') return 'denied'; }
+    else { const p = await ln.checkPermissions(); if (p.display !== 'granted') return 'denied'; }
+    const pend = await ln.getPending(); if (pend.notifications && pend.notifications.length) await ln.cancel({ notifications: pend.notifications.map(n => ({ id: n.id })) });
+    const list = [], now = new Date();
+    for (let d = 0; d < 14; d++) {
+      const day = new Date(now.getFullYear(), now.getMonth(), now.getDate() + d);
+      if (c.mor.on) { const [h, m] = hm(c.mor.time), at = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m); if (at > now) list.push({ id: 1000 + d, title: 'answer', body: motiFor(day), schedule: { at } }); }
+      if (c.rev.on) { const [h, m] = hm(c.rev.time), at = new Date(day.getFullYear(), day.getMonth(), day.getDate(), h, m); if (at > now) list.push({ id: 2000 + d, title: 'answer', body: LC(REMT), schedule: { at } }); }
+    }
+    if (list.length) await ln.schedule({ notifications: list });
+    return 'ok';
+  } catch (e) { return 'error'; }
+}
+/* web fallback: only while the page is open */
+let remTick = null;
+function remWebStart() {
+  if (remTick) clearInterval(remTick);
+  remTick = setInterval(() => {
+    if (LNP()) return;
+    const c = remCfg(), n = new Date(), key = n.toDateString();
+    [['mor', () => motiFor(n)], ['rev', () => LC(REMT)]].forEach(([k, msg]) => {
+      if (!c[k].on) return; const [h, m] = hm(c[k].time);
+      if (n.getHours() === h && n.getMinutes() === m && S.get('fired_' + k) !== key) {
+        S.set('fired_' + k, key);
+        try { if (window.Notification && Notification.permission === 'granted') new Notification('answer', { body: msg() }); } catch (e) {}
+        toast(msg());
+      }
+    });
+  }, 20000);
+}
+function toast(msg) {
+  const d = document.createElement('div'); d.textContent = msg; d.setAttribute('role', 'status');
+  d.style.cssText = 'position:fixed;left:12px;right:12px;top:12px;z-index:99;background:var(--card);color:var(--ink);border:1px solid var(--brand);border-radius:12px;padding:12px;box-shadow:0 6px 24px #0004;line-height:1.6';
+  d.onclick = () => d.remove(); document.body.appendChild(d); setTimeout(() => d.remove(), 12000);
+}
+function remCard() {
+  const c = remCfg();
+  const row = (k, lab) => `<div style="display:flex;align-items:center;gap:10px;margin:8px 0;flex-wrap:wrap"><label style="display:flex;align-items:center;gap:8px;flex:1;min-width:150px"><input type="checkbox" id="r_${k}" ${c[k].on ? 'checked' : ''} style="width:20px;height:20px"> ${lab}</label><input type="time" id="rt_${k}" value="${c[k].time}" style="width:120px"></div>`;
+  return `<div class="card"><h2 class="h">${t('rem_title')}</h2>${row('mor', t('rem_morn'))}${row('rev', t('rem_review'))}<p class="hint" id="rm" style="margin:6px 0 0">${LNP() ? '' : t('rem_web')}</p></div>`;
+}
+function remBind() {
+  const save = async () => {
+    const c = remCfg();
+    ['mor', 'rev'].forEach(k => { c[k].on = $('r_' + k).checked; c[k].time = $('rt_' + k).value || c[k].time; });
+    S.set('rem', JSON.stringify(c));
+    if (c.mor.on || c.rev.on) {
+      if (!LNP() && window.Notification && Notification.permission === 'default') { try { await Notification.requestPermission(); } catch (e) {} }
+    }
+    const r = await remSchedule(true);
+    $('rm').textContent = r === 'denied' ? t('rem_perm') : r === 'web' ? t('rem_web') : t('rem_saved');
+  };
+  ['mor', 'rev'].forEach(k => { $('r_' + k).onchange = save; $('rt_' + k).onchange = save; });
+}
+
+/* ---------- about ---------- */
+const APP_VER = '0.3', APP_URL = 'https://hadjikadiro1-glitch.github.io/answer/', APP_MAIL = 'hadjikadiro1@gmail.com', APP_GH = 'https://github.com/hadjikadiro1-glitch/answer';
+function aboutCard() {
+  const rowx = (a, b) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)"><span style="color:var(--mute)">${a}</span><b dir="auto" style="text-align:end">${b}</b></div>`;
+  return `<div class="card"><h2 class="h">${t('about_title')}</h2>
+   <div class="about" style="margin-bottom:8px">${logo('lg-m')}<div><b style="font-size:20px">answer</b><div class="hint" style="margin:0">${t('tag')}</div></div></div>
+   <p dir="auto" style="line-height:1.8;margin:0 0 8px">${t('about_what')}</p>
+   ${rowx(t('about_dev'), 'حاجي عبد القادر · Hadji Abdelkader')}${rowx('📍', t('about_loc'))}${rowx(t('about_ver'), 'v' + APP_VER)}
+   ${rowx('GitHub', `<a href="${APP_GH}" target="_blank" rel="noopener" dir="ltr">hadjikadiro1-glitch/answer</a>`)}
+   <p class="hint" style="margin:10px 0 4px"><b>${t('about_tech')}:</b> ${t('about_techv')}</p>
+   <p class="hint" style="margin:0 0 10px">${t('about_priv')}</p>
+   <div class="g"><button class="opt" id="ab_sh">🔗 ${t('about_share')}</button><a class="opt" id="ab_ml" href="mailto:${APP_MAIL}?subject=answer%20feedback" style="text-align:center;text-decoration:none">✉️ ${t('about_fb')}</a></div><p class="hint" id="ab_m" style="margin:8px 0 0"></p></div>`;
+}
+function aboutBind() {
+  $('ab_sh').onclick = async () => {
+    try { if (navigator.share) { await navigator.share({ title: 'answer', text: t('tag'), url: APP_URL }); return; } } catch (e) { return; }
+    try { await navigator.clipboard.writeText(APP_URL); $('ab_m').textContent = t('about_copied'); } catch (e) { $('ab_m').textContent = APP_URL; }
+  };
+}
+function motiCard() {
+  return `<div class="card" style="border-color:var(--brand)"><div class="hint" style="margin:0 0 4px">☀️ ${t('mot_today')}</div><div dir="auto" style="line-height:1.8">${esc(motiFor(new Date()))}</div></div>`;
+}
+
 /* ---------- shell ---------- */
-const SECTIONS = [['home', '🏠', 'nav_home', renderHome], ['tutor', '🎓', 'nav_tutor', renderTutor], ['study', '📝', 'nav_study', renderStudy], ['tools', '🧰', 'nav_tools', renderTools], ['set', '⚙️', 'nav_set', renderSettings]];
+const SECTIONS = [['home', '🏠', 'nav_home', renderHome], ['tutor', '🎓', 'nav_tutor', renderTutor], ['study', '📝', 'nav_study', renderStudy], ['tools', '🧰', 'nav_tools', renderTools], ['set', '⚙️', 'nav_set', renderSettings], ['sports', '🏅', 'sp_title', renderSports, 1], ['judo', '🥋', 'jd_title', renderJudo, 1]];
 let cur = SECTIONS.some(s => s[0] === S.get('section')) ? S.get('section') : 'home';
 const view = $('view'), nav = $('nav');
 
@@ -928,7 +1200,7 @@ function drawHeader() {
   $('thb').onclick = () => { const i = THEMES.findIndex(x => x[0] === (S.get('theme') || 'auto')); setTheme(THEMES[(i + 1) % 3][0]); };
 }
 function drawNav() {
-  nav.innerHTML = SECTIONS.map(s => `<button data-id="${s[0]}" class="${s[0] === cur ? 'on' : ''}"><span>${s[1]}</span>${t(s[2])}</button>`).join('');
+  nav.innerHTML = SECTIONS.filter(s => !s[4]).map(s => `<button data-id="${s[0]}" class="${s[0] === cur ? 'on' : ''}"><span>${s[1]}</span>${t(s[2])}</button>`).join('');
 }
 function go(id) {
   stopMon(); cur = id; S.set('section', id); drawNav();
@@ -966,7 +1238,7 @@ function boot() {
   sp.onclick = close; setTimeout(close, 3200);
 }
 
-initLang(); applyTheme(); drawHeader(); go(cur); boot();
+initLang(); applyTheme(); drawHeader(); go(cur); boot(); remWebStart(); remSchedule(false);
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
 </script>
 </body>
