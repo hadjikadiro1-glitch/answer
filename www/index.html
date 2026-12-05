@@ -65,6 +65,11 @@ nav button.on{color:var(--brand);font-weight:700}
 .wl{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center}
 .wl h1{margin:10px 0 4px;font-size:34px}
 .tg{color:var(--mute);margin:0 0 18px}
+body.printing>*:not(#cvprint){display:none!important}
+#cvprint{display:none}
+body.printing #cvprint{display:block;background:#fff;color:#000;padding:24px;font:14px/1.5 Arial,sans-serif}
+#cvprint h1{font-size:22px;margin:0 0 4px}#cvprint h2{font-size:14px;border-bottom:1px solid #000;margin:14px 0 4px}
+@media print{@page{margin:14mm}}
 .jt{display:inline-block;padding:3px 9px;margin:2px;border:1px solid var(--line);border-radius:99px;font-size:13px;background:var(--bg)}
 input[type=checkbox]{width:20px;height:20px;padding:0}
 .fe{list-style:none;padding:0;margin:0 0 22px;width:100%;text-align:start}
@@ -115,6 +120,7 @@ chooseLang:["اختر لغتك","Choisissez votre langue","Choose your language"
 nav_tools:["الأدوات","Outils","Tools","Herramientas","Ferramentas","Araçlar","Инструменты","工具","Werkzeuge","ツール"],
 nav_dict:["القاموس","Dictionnaire","Dictionary","Diccionario","Dicionário","Sözlük","Словарь","词典","Wörterbuch","辞書"],
 nav_mon:["المراقبة","Suivi","Monitor","Monitoreo","Monitor","İzleme","Мониторинг","监控","Überwachung","監視"],
+nav_career:["مساري","Parcours","Career","Carrera","Carreira","Kariyer","Карьера","职业","Karriere","キャリア"],
 nav_set:["الإعدادات","Réglages","Settings","Ajustes","Ajustes","Ayarlar","Настройки","设置","Einstellungen","設定"],
 theme:["المظهر","Thème","Theme","Tema","Tema","Tema","Тема","主题","Design","テーマ"],
 th_auto:["تلقائي","Auto","Auto","Auto","Auto","Otomatik","Авто","自动","Auto","自動"],
@@ -799,7 +805,7 @@ function makeProxy(base) {
       r = await fetch(base + '/ask', { method: 'POST', headers: { 'content-type': 'application/json', 'x-client-id': clientId() }, body: JSON.stringify({ turns, tier: opts.modelTier === 'complex' ? 'smart' : 'fast' }), signal: opts.signal });
     } catch (e) { throw { code: e && e.name === 'AbortError' ? 'cancelled' : 'upstream_error' }; }
     if (r.status === 429) throw { code: 'rate_limited' };
-    if (!r.ok) throw { code: 'upstream_error' };
+    if (!r.ok) { let m = ''; try { const j = await r.json(); m = [j.error, j.detail].filter(Boolean).join(': '); } catch (e) {} throw { code: 'upstream_error', info: r.status + (m ? ' ' + m : '') }; }
     let d; try { d = await r.json(); } catch (e) { throw { code: 'upstream_error' }; }
     const text = d.text || '';
     if (opts.onText) opts.onText({ text, delta: text });
@@ -822,14 +828,15 @@ function aiError(e) {
   if (c === 'cancelled') return '';
   if (c === 'not_granted' || c === 'sampling_disabled' || c === 'not_declared' || c === 'capability_disabled' || c === 'capability_removed') return t('tut_denied');
   if (c === 'rate_limited') return t('tut_rate');
-  return t('tut_fail');
+  return t('tut_fail') + (e && e.info ? ' [' + String(e.info).slice(0, 220) + ']' : '');
 }
 const subjOptions = cur => SUBJ.map(s => `<option value="${s[0]}" ${s[0] === cur ? 'selected' : ''}>${t('subj_' + s[0])}</option>`).join('');
 const curSubj = () => { const v = S.get('subj') || 'gen'; return SUBJ.some(s => s[0] === v) ? v : 'gen'; };
 
 function renderHome(el) {
-  el.innerHTML = `<div style="margin:6px 0 14px"><h1 style="font-size:22px;margin:0 0 6px">${t('home_title')}</h1><p class="hint" style="margin:0">${t('home_sub')}</p></div>${motiCard()}
+  el.innerHTML = `<div style="margin:6px 0 14px"><h1 style="font-size:22px;margin:0 0 6px">${t('home_title')}</h1><p class="hint" style="margin:0">${t('home_sub')}</p></div>${motiCard()}<button class="card" id="hc" style="width:100%;text-align:start;cursor:pointer;color:inherit;display:flex;gap:10px;align-items:center"><span style="font-size:26px">💼</span><span><b>${cl('title')}</b><br><span class="hint" style="margin:0">${cl('sub')}</span></span></button>
     <div class="g" id="sj">${SUBJ.map(s => `<button class="sjb" data-s="${s[0]}"><span class="mo" style="--h:${s[2]}">${s[1]}</span><span class="sn">${t('subj_' + s[0])}</span></button>`).join('')}</div>`;
+  $('hc').onclick = () => go('career');
   $('sj').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { S.set('subj', b.dataset.s); go(b.dataset.s === 'sport' ? 'sports' : 'tutor'); window.scrollTo(0, 0); } };
 }
 
@@ -1167,7 +1174,7 @@ function remBind() {
 }
 
 /* ---------- about ---------- */
-const APP_VER = '0.3', APP_URL = 'https://hadjikadiro1-glitch.github.io/answer/', APP_MAIL = 'hadjikadiro1@gmail.com', APP_GH = 'https://github.com/hadjikadiro1-glitch/answer';
+const APP_VER = '0.4.1', APP_URL = 'https://hadjikadiro1-glitch.github.io/answer/', APP_MAIL = 'hadjikadiro1@gmail.com', APP_GH = 'https://github.com/hadjikadiro1-glitch/answer';
 function aboutCard() {
   const rowx = (a, b) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)"><span style="color:var(--mute)">${a}</span><b dir="auto" style="text-align:end">${b}</b></div>`;
   return `<div class="card"><h2 class="h">${t('about_title')}</h2>
@@ -1189,8 +1196,229 @@ function motiCard() {
   return `<div class="card" style="border-color:var(--brand)"><div class="hint" style="margin:0 0 4px">☀️ ${t('mot_today')}</div><div dir="auto" style="line-height:1.8">${esc(motiFor(new Date()))}</div></div>`;
 }
 
+/* ---------- graduate path (career) ---------- */
+const CAREER = {
+instr: { n: { ar: 'أجهزة وأتمتة', fr: 'Instrumentation et automatisme', en: 'Instrumentation & automation' }, icon: '🎛️',
+ roles: { ar: 'تقني/مهندس أجهزة، مهندس أنظمة تحكم (PLC/DCS)، صيانة أجهزة وتحكم، تشغيل تجريبي (Commissioning)، دعم ميداني.', fr: 'Technicien/ingénieur instrumentation, ingénieur systèmes de contrôle (PLC/DCS), maintenance I&C, mise en service, support terrain.', en: 'Instrumentation technician/engineer, control systems (PLC/DCS) engineer, I&C maintenance, commissioning, field service.' },
+ skills: [
+  ['قراءة مخططات P&ID ومخططات الحلقات','Lire les P&ID et schémas de boucle','Read P&IDs and loop diagrams'],
+  ['إشارة 4-20 mA وبروتوكول HART','Signal 4-20 mA et HART','4-20 mA signals and HART'],
+  ['حساسات الضغط والحرارة والمستوى والتدفق','Capteurs pression, température, niveau, débit','Pressure, temperature, level and flow sensors'],
+  ['المعايرة وحساب عدم اليقين','Étalonnage et incertitude','Calibration and uncertainty'],
+  ['صمامات التحكم والموضّعات','Vannes de régulation et positionneurs','Control valves and positioners'],
+  ['ضبط PID','Réglage PID','PID tuning'],
+  ['برمجة PLC (IEC 61131-3)','Programmation PLC (CEI 61131-3)','PLC programming (IEC 61131-3)'],
+  ['أساسيات DCS وSCADA','Bases DCS et SCADA','DCS and SCADA basics'],
+  ['الاتصالات الصناعية (Modbus, Profibus, Foundation Fieldbus)','Bus industriels (Modbus, Profibus, FF)','Industrial networks (Modbus, Profibus, FF)'],
+  ['السلامة الوظيفية (SIL, IEC 61511)','Sûreté fonctionnelle (SIL, CEI 61511)','Functional safety (SIL, IEC 61511)'],
+  ['المناطق الخطرة (ATEX/IECEx)','Zones dangereuses (ATEX/IECEx)','Hazardous areas (ATEX/IECEx)'],
+  ['السلامة وتصريح العمل (HSE, Permit to Work)','HSE et permis de travail','HSE and permit to work'],
+  ['كتابة التقارير والتوثيق التقني','Rédaction de rapports et documentation','Technical reports and documentation'],
+  ['الإنجليزية التقنية','Anglais technique','Technical English']],
+ certs: ['ISA CCST (Certified Control Systems Technician)', 'ISA CAP', 'TÜV FS Engineer (functional safety)', 'NEBOSH / IOSH (HSE)', 'Vendor training: Siemens, Honeywell, Emerson, Yokogawa'],
+ q: ['Explain how a 4-20 mA loop works and why 4 mA is the live zero.', 'A pressure transmitter reads 2% high. How do you troubleshoot and calibrate it?', 'What is the difference between a PLC and a DCS?', 'How do you tune a PID loop that oscillates?', 'What does SIL 2 mean for a safety instrumented function?', 'What must be checked before working in a hazardous area (Ex zone)?']},
+it: { n: { ar: 'برمجة وتقنية المعلومات', fr: 'Informatique et développement', en: 'Software & IT' }, icon: '💻',
+ roles: { ar: 'مطوّر مبتدئ، مختبر جودة (QA)، محلل بيانات، دعم فني/إدارة أنظمة، DevOps مبتدئ.', fr: 'Développeur junior, testeur QA, analyste de données, support/administration systèmes, DevOps junior.', en: 'Junior developer, QA tester, data analyst, IT support/sysadmin, junior DevOps.' },
+ skills: [
+  ['لغة برمجة واحدة بإتقان (Python/JavaScript/Java)','Un langage maîtrisé (Python/JS/Java)','One language mastered (Python/JavaScript/Java)'],
+  ['Git وGitHub','Git et GitHub','Git and GitHub'],
+  ['هياكل البيانات والخوارزميات','Structures de données et algorithmes','Data structures and algorithms'],
+  ['SQL وقواعد البيانات','SQL et bases de données','SQL and databases'],
+  ['HTTP وواجهات REST وأساسيات الويب','HTTP, API REST, bases du web','HTTP, REST APIs, web basics'],
+  ['لينكس وسطر الأوامر','Linux et ligne de commande','Linux and the command line'],
+  ['الاختبار الآلي','Tests automatisés','Automated testing'],
+  ['أساسيات السحابة (Cloud)','Bases du cloud','Cloud basics'],
+  ['أساسيات الأمن السيبراني','Bases de cybersécurité','Security basics'],
+  ['منهجية Agile/Scrum','Méthodes Agile/Scrum','Agile/Scrum'],
+  ['مشاريع في معرض أعمال (Portfolio)','Projets en portfolio','Portfolio projects'],
+  ['التواصل بالإنجليزية','Communication en anglais','Communication in English']],
+ certs: ['AWS Cloud Practitioner', 'Microsoft AZ-900', 'Google IT Support / Data Analytics', 'Cisco CCNA', 'Scrum (PSM I)'],
+ q: ['Explain the difference between a process and a thread.', 'What is a SQL JOIN? Give an example.', 'How does an HTTP request travel from browser to server?', 'What is Git branching and why do teams use pull requests?', 'How would you test a login form?', 'Tell me about a project you built and a bug you fixed in it.']},
+oil: { n: { ar: 'محروقات وبترول', fr: 'Hydrocarbures et pétrole', en: 'Oil & gas' }, icon: '🛢️',
+ roles: { ar: 'مساعد مهندس حفر، تقني إنتاج، مراقب آبار (Mud logging)، مهندس ميداني، مسؤول HSE.', fr: 'Assistant ingénieur forage, technicien production, mud logging, ingénieur terrain, HSE.', en: 'Junior drilling engineer, production technician, mud logger, field engineer, HSE officer.' },
+ skills: [
+  ['عملية الحفر ومكوّنات الحفّارة','Le forage et les équipements de la sonde','Drilling process and rig equipment'],
+  ['أساسيات المكامن والجيولوجيا','Bases de réservoir et géologie','Reservoir and geology basics'],
+  ['التحكم في الآبار (Well Control)','Contrôle des puits (Well Control)','Well control fundamentals'],
+  ['أنظمة منع الانفجار BOP','Blowout preventers (BOP)','Blowout preventers (BOP)'],
+  ['سوائل الحفر','Fluides de forage','Drilling fluids'],
+  ['الإنتاج والمعدات السطحية','Production et équipements de surface','Production and surface equipment'],
+  ['السلامة وH2S وتصريح العمل','HSE, H2S et permis de travail','HSE, H2S and permit to work'],
+  ['قراءة سجلات الآبار (Logs)','Lecture des diagraphies','Reading well logs'],
+  ['Excel وتحليل البيانات','Excel et analyse de données','Excel and data analysis'],
+  ['مصطلحات الحقل بالإنجليزية','Vocabulaire pétrolier en anglais','Oilfield English vocabulary'],
+  ['اللياقة البدنية والعمل بنظام المناوبات','Condition physique et travail posté','Fitness and shift-work readiness'],
+  ['العمل الجماعي في الموقع','Travail d’équipe sur site','Teamwork on site']],
+ certs: ['IWCF Well Control (Introductory / Level 2–4)', 'IADC WellSharp', 'NEBOSH / IOSH (HSE)', 'H2S awareness', 'BOSIET/HUET (offshore)'],
+ q: ['What is the difference between primary and secondary well control?', 'What are the warning signs of a kick?', 'What is the role of drilling mud?', 'What would you do if you smelled H2S on site?', 'Explain what a BOP does.', 'Why do you want to work in the field, and how do you handle shift work far from home?']}
+};
+const GENQ = [
+ { ar: 'عرّف بنفسك في دقيقة.', fr: 'Présentez-vous en une minute.', en: 'Introduce yourself in one minute.' },
+ { ar: 'ما أكبر إنجاز لك خلال الدراسة؟', fr: 'Quelle est votre plus grande réalisation pendant vos études ?', en: 'What is your biggest achievement during your studies?' },
+ { ar: 'حدّثني عن موقف فشلت فيه وماذا تعلمت.', fr: 'Parlez d’un échec et de ce que vous en avez appris.', en: 'Tell me about a failure and what you learned.' },
+ { ar: 'كيف تتصرف إذا اختلفت مع زميل في العمل؟', fr: 'Comment réagissez-vous en cas de désaccord avec un collègue ?', en: 'How do you handle disagreement with a colleague?' },
+ { ar: 'لماذا نوظّفك أنت؟', fr: 'Pourquoi devrions-nous vous recruter ?', en: 'Why should we hire you?' },
+ { ar: 'أين ترى نفسك بعد 5 سنوات؟', fr: 'Où vous voyez-vous dans 5 ans ?', en: 'Where do you see yourself in 5 years?' }
+];
+const CR_LINKS = [
+ ['Europass (CV)', 'https://europass.europa.eu', { ar: 'منصة أوروبية رسمية لإنشاء السيرة الذاتية بصيغة معيارية', fr: 'Plateforme européenne officielle pour créer un CV standard', en: 'Official EU platform to create a standard CV' }],
+ ['CEFR', 'https://www.coe.int/en/web/common-european-framework-reference-languages', { ar: 'الإطار الأوروبي المرجعي للغات (A1–C2)', fr: 'Cadre européen de référence pour les langues (A1–C2)', en: 'Common European Framework of Reference for Languages (A1–C2)' }],
+ ['ANEM', 'https://www.anem.dz', { ar: 'الوكالة الوطنية للتشغيل بالجزائر', fr: 'Agence nationale de l’emploi (Algérie)', en: 'Algeria’s National Employment Agency' }],
+ ['IWCF', 'https://www.iwcf.org', { ar: 'شهادات التحكم في الآبار', fr: 'Certifications de contrôle de puits', en: 'Well control certifications' }],
+ ['ISA', 'https://www.isa.org', { ar: 'جمعية الأتمتة، شهادات CCST وCAP', fr: 'Association d’automatisme, certifications CCST/CAP', en: 'Automation society: CCST and CAP certifications' }],
+ ['NEBOSH', 'https://www.nebosh.org.uk', { ar: 'شهادات السلامة والصحة المهنية', fr: 'Certifications santé-sécurité', en: 'Health and safety qualifications' }]
+];
+const CL = {
+ title: { ar: 'مسار الخريج', fr: 'Parcours diplômé', en: 'Graduate path' },
+ sub: { ar: 'جهّز نفسك لأول وظيفة: مهارات، سيرة ذاتية، مقابلة، ومتابعة الطلبات.', fr: 'Préparez votre premier emploi : compétences, CV, entretien et suivi des candidatures.', en: 'Get ready for your first job: skills, CV, interview and application tracking.' },
+ disc: { ar: 'محتوى مرجعي أولي يحتاج مراجعة متخصص في مجالك. تحقّق من الشروط والرواتب والإعلانات من المصدر الرسمي قبل أي قرار.', fr: 'Contenu de référence initial, à faire relire par un spécialiste de votre domaine. Vérifiez conditions, salaires et offres à la source officielle.', en: 'Initial reference content that should be reviewed by a specialist in your field. Verify requirements, salaries and job ads at the official source before any decision.' },
+ tabs: { ready: { ar: 'الجاهزية', fr: 'Préparation', en: 'Readiness' }, cv: { ar: 'السيرة', fr: 'CV', en: 'CV' }, int: { ar: 'المقابلة', fr: 'Entretien', en: 'Interview' }, trk: { ar: 'الطلبات', fr: 'Candidatures', en: 'Applications' }, res: { ar: 'مصادر', fr: 'Sources', en: 'Sources' } },
+ field: { ar: 'مجالك', fr: 'Votre domaine', en: 'Your field' },
+ roles: { ar: 'الوظائف الشائعة', fr: 'Postes courants', en: 'Common roles' },
+ score: { ar: 'جاهزيتك', fr: 'Votre niveau', en: 'Your readiness' },
+ tick: { ar: 'حدّد المهارات التي تتقنها فعلاً (كن صادقاً مع نفسك):', fr: 'Cochez les compétences que vous maîtrisez vraiment :', en: 'Tick the skills you truly have:' },
+ gap: { ar: 'اطلب خطة لسدّ النقص', fr: 'Demander un plan pour combler les lacunes', en: 'Get a plan to close the gaps' },
+ certs: { ar: 'شهادات تفيد في مجالك', fr: 'Certifications utiles', en: 'Useful certifications' },
+ cvf: { name: { ar: 'الاسم الكامل', fr: 'Nom complet', en: 'Full name' }, title: { ar: 'المسمى المستهدف', fr: 'Poste visé', en: 'Target title' }, email: { ar: 'البريد', fr: 'E-mail', en: 'Email' }, phone: { ar: 'الهاتف', fr: 'Téléphone', en: 'Phone' }, city: { ar: 'المدينة، البلد', fr: 'Ville, pays', en: 'City, country' }, sum: { ar: 'نبذة (2-3 أسطر)', fr: 'Résumé (2-3 lignes)', en: 'Summary (2-3 lines)' }, exp: { ar: 'الخبرة والتدريب (سطر لكل إنجاز، ابدأ بفعل، وأضف أرقاماً إن وُجدت)', fr: 'Expérience et stages (une ligne par réalisation, verbe d’action, chiffres si possible)', en: 'Experience & internships (one line per achievement, start with a verb, add numbers if you have them)' }, edu: { ar: 'التعليم', fr: 'Formation', en: 'Education' }, skills: { ar: 'المهارات (مفصولة بفواصل)', fr: 'Compétences (séparées par des virgules)', en: 'Skills (comma separated)' }, lang: { ar: 'اللغات (مثال: العربية C2، الفرنسية B2، الإنجليزية B2)', fr: 'Langues (ex. : Arabe C2, Français B2, Anglais B2)', en: 'Languages (e.g. Arabic C2, French B2, English B2)' }, cert: { ar: 'الشهادات', fr: 'Certifications', en: 'Certifications' } },
+ prev: { ar: 'معاينة وطباعة', fr: 'Aperçu et impression', en: 'Preview & print' },
+ copy: { ar: 'نسخ كنص', fr: 'Copier en texte', en: 'Copy as text' },
+ review: { ar: 'مراجعة بالذكاء الاصطناعي', fr: 'Relecture par l’IA', en: 'AI review' },
+ reviewing: { ar: 'جارٍ المراجعة…', fr: 'Relecture…', en: 'Reviewing…' },
+ copied: { ar: 'تم النسخ', fr: 'Copié', en: 'Copied' },
+ ats: { ar: 'نصيحة: قالب بعمود واحد وخط عادي ليقرأه أنظمة فرز السير (ATS). لا تضع صورة ولا جداول.', fr: 'Conseil : format une colonne, police simple, lisible par les logiciels de tri (ATS). Pas de photo ni de tableaux.', en: 'Tip: single column, plain font, readable by applicant-tracking systems (ATS). No photo or tables.' },
+ q: { ar: 'سؤال جديد', fr: 'Nouvelle question', en: 'New question' },
+ ans: { ar: 'اكتب إجابتك كما ستقولها في المقابلة…', fr: 'Écrivez votre réponse comme à l’oral…', en: 'Write your answer as you would say it…' },
+ eval: { ar: 'قيّم إجابتي', fr: 'Évaluer ma réponse', en: 'Evaluate my answer' },
+ star: { ar: 'تلميح: للأسئلة السلوكية استعمل STAR: الموقف، المهمة، الفعل، النتيجة.', fr: 'Astuce : pour les questions comportementales, utilisez STAR : Situation, Tâche, Action, Résultat.', en: 'Tip: for behavioral questions use STAR: Situation, Task, Action, Result.' },
+ add: { ar: 'إضافة طلب', fr: 'Ajouter', en: 'Add' },
+ co: { ar: 'الشركة', fr: 'Entreprise', en: 'Company' },
+ role: { ar: 'الوظيفة', fr: 'Poste', en: 'Role' },
+ note: { ar: 'ملاحظات', fr: 'Notes', en: 'Notes' },
+ st: { saved: { ar: 'محفوظ', fr: 'Enregistré', en: 'Saved' }, applied: { ar: 'تم التقديم', fr: 'Postulé', en: 'Applied' }, interview: { ar: 'مقابلة', fr: 'Entretien', en: 'Interview' }, offer: { ar: 'عرض', fr: 'Offre', en: 'Offer' }, rejected: { ar: 'رُفض', fr: 'Refusé', en: 'Rejected' } },
+ empty: { ar: 'لا طلبات بعد. أضف أول طلب.', fr: 'Aucune candidature pour l’instant.', en: 'No applications yet.' },
+ noai: { ar: 'الذكاء الاصطناعي غير متاح الآن. تحقق من إعدادات الخادم.', fr: 'L’IA n’est pas disponible. Vérifiez le serveur.', en: 'AI is not available right now. Check the server setting.' },
+ open: { ar: 'فتح', fr: 'Ouvrir', en: 'Open' },
+ del: { ar: 'حذف', fr: 'Supprimer', en: 'Delete' }
+};
+const cl = k => LC(CL[k]);
+const CR_RULES = 'Strict rules: never invent facts, employers, numbers, certificates or dates that the user did not give; if something is missing, say it is missing and ask for it; mark anything that depends on current job-market data as "verify at the official source"; follow international conventions (ATS-friendly CV, CEFR levels, STAR method); be concise.';
+const crField = () => { const f = S.get('cfield'); return CAREER[f] ? f : 'instr'; };
+
+function renderCareer(el) {
+  const tabs = ['ready', 'cv', 'int', 'trk', 'res']; let tab = S.get('ctab'); if (!tabs.includes(tab)) tab = 'ready';
+  const draw = () => {
+    el.innerHTML = `<div style="margin:6px 0 10px"><h1 style="font-size:22px;margin:0 0 4px">💼 ${cl('title')}</h1><p class="hint" style="margin:0">${cl('sub')}</p></div>
+    <div class="chips" id="ct">${tabs.map(x => `<button data-c="${x}" class="${x === tab ? 'on' : ''}">${LC(CL.tabs[x])}</button>`).join('')}</div><div id="cb"></div><p class="hint" style="margin-top:10px">${cl('disc')}</p>`;
+    $('ct').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { tab = b.dataset.c; S.set('ctab', tab); draw(); } };
+    ({ ready: crReady, cv: crCv, int: crInt, trk: crTrk, res: crRes })[tab]($('cb'));
+  };
+  draw();
+}
+function crFieldPick(onChange) {
+  const f = crField();
+  return `<label class="l" for="cf">${cl('field')}</label><select id="cf" style="margin-bottom:10px">${Object.keys(CAREER).map(k => `<option value="${k}" ${k === f ? 'selected' : ''}>${CAREER[k].icon} ${esc(LC(CAREER[k].n))}</option>`).join('')}</select>`;
+}
+function crBindField(fn) { $('cf').onchange = () => { S.set('cfield', $('cf').value); fn(); }; }
+
+function crReady(box) {
+  const f = crField(), D = CAREER[f];
+  let chk = {}; try { chk = JSON.parse(S.get('cchk_' + f) || '{}'); } catch (e) {}
+  const pct = () => Math.round(100 * D.skills.filter((s, i) => chk[i]).length / D.skills.length);
+  const lang = LANGS[li][0], pk = i => D.skills[i][lang === 'ar' ? 0 : lang === 'fr' ? 1 : 2];
+  box.innerHTML = `<div class="card">${crFieldPick()}<p class="hint"><b>${cl('roles')}:</b> ${esc(LC(D.roles))}</p></div>
+  <div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><b>${cl('score')}</b><b id="cs" dir="ltr" style="color:var(--brand);font-size:20px"></b></div>
+  <div style="height:8px;background:var(--gf);border-radius:99px;margin:8px 0 12px;overflow:hidden"><div id="cbar" style="height:100%;background:var(--brand);width:0;transition:width .3s"></div></div>
+  <p class="hint">${cl('tick')}</p>${D.skills.map((s, i) => `<label style="display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-bottom:1px solid var(--line)"><input type="checkbox" data-i="${i}" ${chk[i] ? 'checked' : ''}><span dir="auto">${esc(pk(i))}</span></label>`).join('')}
+  <button class="pri" id="cg" style="margin-top:12px">${cl('gap')}</button></div>
+  <div class="card"><b>${cl('certs')}</b><div dir="ltr" style="margin-top:6px">${D.certs.map(c => `<span class="jt">${esc(c)}</span>`).join(' ')}</div></div>`;
+  const upd = () => { $('cs').textContent = pct() + '%'; $('cbar').style.width = pct() + '%'; };
+  upd(); crBindField(() => crReady(box));
+  box.onchange = e => { const c = e.target.closest('[data-i]'); if (!c) return; chk[c.dataset.i] = c.checked; S.set('cchk_' + f, JSON.stringify(chk)); upd(); };
+  $('cg').onclick = () => {
+    const miss = D.skills.map((s, i) => chk[i] ? null : s[2]).filter(Boolean), have = D.skills.map((s, i) => chk[i] ? s[2] : null).filter(Boolean);
+    S.set('subj', f === 'it' ? 'cs' : f === 'oil' ? 'oil' : 'eng');
+    S.set('pending', `I am a fresh graduate targeting entry-level jobs in: ${D.n.en}. Skills I already have: ${have.join('; ') || 'none yet'}. Skills I still lack: ${miss.join('; ') || 'none'}. Give me a realistic 8-week plan to close the gaps in priority order, with free or low-cost resources, and one small proof-of-skill project for each of the top 3 gaps. Do not invent facts; say when something should be verified.`);
+    go('tutor'); window.scrollTo(0, 0);
+  };
+}
+
+function crCv(box) {
+  let d = {}; try { d = JSON.parse(S.get('cvdata') || '{}'); } catch (e) {}
+  const keys = ['name', 'title', 'email', 'phone', 'city', 'sum', 'exp', 'edu', 'skills', 'lang', 'cert'], big = ['sum', 'exp', 'edu', 'cert'];
+  box.innerHTML = `<div class="card">${keys.map(k => `<label class="l" for="cv_${k}">${LC(CL.cvf[k])}</label>${big.includes(k) ? `<textarea id="cv_${k}" rows="${k === 'exp' ? 6 : 3}" dir="auto"></textarea>` : `<input id="cv_${k}" dir="auto" ${k === 'email' ? 'type="email" dir="ltr"' : ''} ${k === 'phone' ? 'type="tel" dir="ltr"' : ''}>`}`).join('')}
+  <p class="hint">${cl('ats')}</p>
+  <div class="g"><button class="opt" id="cv_p">🖨️ ${cl('prev')}</button><button class="opt" id="cv_c">📋 ${cl('copy')}</button></div>
+  <button class="pri" id="cv_r" style="margin-top:10px">🤖 ${cl('review')}</button><div id="cv_o" class="msg a" dir="auto" style="margin-top:10px;display:none"></div></div>`;
+  keys.forEach(k => { const e = $('cv_' + k); e.value = d[k] || ''; e.oninput = () => { d[k] = e.value; S.set('cvdata', JSON.stringify(d)); }; });
+  const txt = () => {
+    const L = a => (a || '').trim(), out = [];
+    out.push(L(d.name).toUpperCase(), [L(d.title)].filter(Boolean).join(''), [d.email, d.phone, d.city].map(L).filter(Boolean).join(' | '), '');
+    const sec = (h, v) => { if (L(v)) out.push(h, L(v), ''); };
+    sec('SUMMARY', d.sum); sec('EXPERIENCE', L(d.exp).split('\n').map(x => x.trim() ? (/^[-•*]/.test(x.trim()) ? x.trim() : '• ' + x.trim()) : '').join('\n'));
+    sec('EDUCATION', d.edu); sec('SKILLS', d.skills); sec('LANGUAGES', d.lang); sec('CERTIFICATIONS', d.cert);
+    return out.join('\n').replace(/\n{3,}/g, '\n\n').trim();
+  };
+  $('cv_p').onclick = () => {
+    const old = $('cvprint'); if (old) old.remove();
+    const pr = document.createElement('div'); pr.id = 'cvprint';
+    const t0 = txt().split('\n'), heads = ['SUMMARY', 'EXPERIENCE', 'EDUCATION', 'SKILLS', 'LANGUAGES', 'CERTIFICATIONS'];
+    pr.innerHTML = t0.map((l, i) => i === 0 ? `<h1>${esc(l)}</h1>` : heads.includes(l) ? `<h2>${l}</h2>` : `<div>${esc(l) || '&nbsp;'}</div>`).join('');
+    document.body.appendChild(pr); document.body.classList.add('printing');
+    const done = () => { document.body.classList.remove('printing'); pr.remove(); window.removeEventListener('afterprint', done); };
+    window.addEventListener('afterprint', done); try { window.print(); } catch (e) { done(); }
+  };
+  $('cv_c').onclick = async () => { try { await navigator.clipboard.writeText(txt()); $('cv_o').style.display = 'block'; $('cv_o').textContent = cl('copied'); } catch (e) { $('cv_o').style.display = 'block'; $('cv_o').textContent = txt(); } };
+  $('cv_r').onclick = async () => {
+    const o = $('cv_o'); o.style.display = 'block'; o.textContent = cl('reviewing');
+    const sample = await getSample(); if (!sample) { o.textContent = cl('noai'); return; }
+    const f = CAREER[crField()].n.en;
+    const prompt = `You are a careful career coach reviewing a fresh graduate's CV for entry-level jobs in: ${f}. ${CR_RULES}\nReply in ${LANGS[li][1]}. Output: 1) the 5 most important problems (ATS, structure, vague wording, missing numbers, tense/consistency), 2) a rewritten version of the weakest 3 lines using ONLY the facts given, with [brackets] where a number or detail is missing and the student must add it, 3) what is missing for this field.\n\nCV:\n${txt()}`;
+    try { const r = await sample([{ role: 'user', content: prompt }], { cache: false, modelTier: 'default' }); o.innerHTML = md(r.text || ''); } catch (e) { o.textContent = aiError(e) || cl('noai'); }
+  };
+}
+
+function crInt(box) {
+  const f = crField(), D = CAREER[f];
+  let cur = null, tech = false;
+  const next = () => { tech = Math.random() < 0.6; cur = tech ? { t: D.q[Math.floor(Math.random() * D.q.length)] } : (() => { const g = GENQ[Math.floor(Math.random() * GENQ.length)]; return { t: LC(g), en: g.en }; })(); };
+  next();
+  const draw = () => {
+    box.innerHTML = `<div class="card">${crFieldPick()}<div class="hint">${tech ? 'Technical' : 'Behavioral'}</div><b dir="auto" id="iq" style="display:block;line-height:1.7;margin:4px 0 10px">${esc(cur.t)}</b><button class="opt" id="in">${cl('q')}</button>
+    <textarea id="ia" rows="6" dir="auto" placeholder="${esc(cl('ans'))}" style="margin-top:10px"></textarea><p class="hint">${cl('star')}</p>
+    <button class="pri" id="ie">${cl('eval')}</button><div id="io" class="msg a" dir="auto" style="margin-top:10px;display:none"></div></div>`;
+    crBindField(() => crInt(box));
+    $('in').onclick = () => { next(); draw(); };
+    $('ie').onclick = async () => {
+      const a = $('ia').value.trim(), o = $('io'); if (!a) return; o.style.display = 'block'; o.textContent = cl('reviewing');
+      const sample = await getSample(); if (!sample) { o.textContent = cl('noai'); return; }
+      const prompt = `You are an experienced interviewer for entry-level roles in: ${D.n.en}. ${CR_RULES}\nReply in ${LANGS[li][1]}.\nQuestion: ${cur.en || cur.t}\nCandidate answer: ${a}\n\nGive: a score out of 10 with one-line reason; what was good; what was wrong or missing (be technically accurate and say if you are unsure); a stronger sample answer that stays within standard textbook knowledge and uses placeholders like [your example] instead of inventing experience.`;
+      try { const r = await sample([{ role: 'user', content: prompt }], { cache: false, modelTier: tech ? 'complex' : 'default' }); o.innerHTML = md(r.text || ''); } catch (e) { o.textContent = aiError(e) || cl('noai'); }
+    };
+  };
+  draw();
+}
+
+function crTrk(box) {
+  let L = []; try { L = JSON.parse(S.get('ctrk') || '[]'); } catch (e) {} if (!Array.isArray(L)) L = [];
+  const save = () => S.set('ctrk', JSON.stringify(L)), sts = Object.keys(CL.st);
+  const draw = () => {
+    box.innerHTML = `<div class="card"><div class="g"><div><label class="l" for="tco">${cl('co')}</label><input id="tco" dir="auto"></div><div><label class="l" for="tro">${cl('role')}</label><input id="tro" dir="auto"></div></div>
+    <label class="l" for="tno">${cl('note')}</label><input id="tno" dir="auto"><button class="pri" id="tad" style="margin-top:10px">${cl('add')}</button></div>
+    ${L.length ? L.map((x, i) => `<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b dir="auto">${esc(x.co)}</b><button class="opt" data-d="${i}" style="padding:4px 10px">${cl('del')}</button></div><div dir="auto" class="hint" style="margin:4px 0">${esc(x.ro)} · ${esc(x.dt)}</div>${x.no ? `<div dir="auto" style="margin-bottom:6px">${esc(x.no)}</div>` : ''}
+    <select data-s="${i}">${sts.map(s => `<option value="${s}" ${x.st === s ? 'selected' : ''}>${LC(CL.st[s])}</option>`).join('')}</select></div>`).join('') : `<p class="hint">${cl('empty')}</p>`}`;
+    $('tad').onclick = () => { const co = $('tco').value.trim(); if (!co) return; L.unshift({ co, ro: $('tro').value.trim(), no: $('tno').value.trim(), st: 'saved', dt: new Date().toISOString().slice(0, 10) }); save(); draw(); };
+    box.onclick = e => { const b = e.target.closest('[data-d]'); if (b) { L.splice(+b.dataset.d, 1); save(); draw(); } };
+    box.onchange = e => { const s = e.target.closest('[data-s]'); if (s) { L[+s.dataset.s].st = s.value; save(); } };
+  };
+  draw();
+}
+
+function crRes(box) {
+  box.innerHTML = CR_LINKS.map(l => `<div class="card"><b dir="ltr">${l[0]}</b><p class="hint" style="margin:4px 0 8px">${esc(LC(l[2]))}</p><a class="opt" href="${l[1]}" target="_blank" rel="noopener" style="display:inline-block;text-decoration:none">${cl('open')} ↗</a></div>`).join('');
+}
+
 /* ---------- shell ---------- */
-const SECTIONS = [['home', '🏠', 'nav_home', renderHome], ['tutor', '🎓', 'nav_tutor', renderTutor], ['study', '📝', 'nav_study', renderStudy], ['tools', '🧰', 'nav_tools', renderTools], ['set', '⚙️', 'nav_set', renderSettings], ['sports', '🏅', 'sp_title', renderSports, 1], ['judo', '🥋', 'jd_title', renderJudo, 1]];
+const SECTIONS = [['home', '🏠', 'nav_home', renderHome], ['tutor', '🎓', 'nav_tutor', renderTutor], ['study', '📝', 'nav_study', renderStudy], ['tools', '🧰', 'nav_tools', renderTools], ['career', '💼', 'nav_career', renderCareer], ['set', '⚙️', 'nav_set', renderSettings], ['sports', '🏅', 'sp_title', renderSports, 1], ['judo', '🥋', 'jd_title', renderJudo, 1]];
 let cur = SECTIONS.some(s => s[0] === S.get('section')) ? S.get('section') : 'home';
 const view = $('view'), nav = $('nav');
 

@@ -2,7 +2,9 @@
 // Keeps the Anthropic API key on the server and limits usage per device.
 //
 // Secrets / variables (Cloudflare dashboard > Worker > Settings > Variables):
-//   ANTHROPIC_API_KEY   (Secret, required)
+//   ANTHROPIC_API_KEY   (Secret) -- uses Anthropic when present
+//   AI binding          (Workers AI binding named AI) -- free fallback when no Anthropic key;
+//                       model via CF_MODEL (default below)
 //   ALLOWED_ORIGINS     (optional, comma separated, e.g. https://USER.github.io)
 //   DAILY_LIMIT         (optional, requests per device per day, default 30)
 //   GLOBAL_DAILY_LIMIT  (optional, requests for everyone per day, default 2000)
@@ -16,6 +18,7 @@ const DEFAULTS = {
   GLOBAL_DAILY_LIMIT: 2000,
   MAX_CHARS: 24000,
   MAX_TOKENS: 1800,
+  CF_MODEL: '@cf/google/gemma-4-26b-a4b-it',
 };
 const BASE_ORIGINS = ['http://localhost', 'https://localhost', 'capacitor://localhost'];
 const memory = new Map(); // fallback counters when no KV is bound
@@ -76,7 +79,7 @@ export default {
     if (url.pathname === '/' && request.method === 'GET') return json({ ok: true, service: 'answer-ai' }, 200, cors);
     if (url.pathname !== '/ask' || request.method !== 'POST') return json({ error: 'not_found' }, 404, cors);
     if (origin && !allowed.includes(origin)) return json({ error: 'origin_not_allowed' }, 403, cors);
-    if (!env.ANTHROPIC_API_KEY) return json({ error: 'server_not_configured' }, 500, cors);
+    if (!env.ANTHROPIC_API_KEY && !env.AI) return json({ error: 'server_not_configured' }, 500, cors);
 
     let body;
     try { body = await request.json(); } catch (e) { return json({ error: 'bad_json' }, 400, cors); }
@@ -96,6 +99,18 @@ export default {
     const smart = body.tier === 'smart';
     const model = smart ? (env.SMART_MODEL || DEFAULTS.SMART_MODEL) : (env.FAST_MODEL || DEFAULTS.FAST_MODEL);
     const maxTokens = Math.min(num(body.maxTokens, DEFAULTS.MAX_TOKENS), num(env.MAX_TOKENS, DEFAULTS.MAX_TOKENS));
+
+    if (!env.ANTHROPIC_API_KEY) {
+      // Workers AI (free daily allowance, no API key)
+      let out;
+      try { out = await env.AI.run(env.CF_MODEL || DEFAULTS.CF_MODEL, { messages: turns, max_tokens: maxTokens }); }
+      catch (e) { return json({ error: 'upstream_error', status: 0, detail: String((e && e.message) || e).slice(0, 300) }, 503, cors); }
+      const text = typeof out === 'string' ? out
+        : (out && (out.response || (out.choices && out.choices[0] && out.choices[0].message && out.choices[0].message.content) || out.result && out.result.response)) || '';
+      if (!text) return json({ error: 'upstream_error', status: 0, detail: 'empty: ' + JSON.stringify(out).slice(0, 250) }, 502, cors);
+      const fin = out && out.choices && out.choices[0] && out.choices[0].finish_reason;
+      return json({ text: String(text), truncated: fin === 'length', remaining: Math.max(0, dailyLimit - n) }, 200, cors);
+    }
 
     let up;
     try {
