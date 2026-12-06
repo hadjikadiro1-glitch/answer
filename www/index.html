@@ -117,6 +117,7 @@ const LANGS = [['ar','العربية'],['fr','Français'],['en','English'],['es'
 const T = {
 start:["ابدأ","Commencer","Get started","Empezar","Começar","Başla","Начать","开始使用","Los geht's","はじめる"],
 chooseLang:["اختر لغتك","Choisissez votre langue","Choose your language","Elige tu idioma","Escolha o idioma","Dilinizi seçin","Выберите язык","选择语言","Sprache wählen","言語を選択"],
+nav_school:["المدرسة","École","School","Escuela","Escola","Okul","Школа","学校","Schule","学校"],
 nav_tools:["الأدوات","Outils","Tools","Herramientas","Ferramentas","Araçlar","Инструменты","工具","Werkzeuge","ツール"],
 nav_dict:["القاموس","Dictionnaire","Dictionary","Diccionario","Dicionário","Sözlük","Словарь","词典","Wörterbuch","辞書"],
 nav_mon:["المراقبة","Suivi","Monitor","Monitoreo","Monitor","İzleme","Мониторинг","监控","Überwachung","監視"],
@@ -835,8 +836,9 @@ const curSubj = () => { const v = S.get('subj') || 'gen'; return SUBJ.some(s => 
 
 function renderHome(el) {
   el.innerHTML = `<div style="margin:6px 0 14px"><h1 style="font-size:22px;margin:0 0 6px">${t('home_title')}</h1><p class="hint" style="margin:0">${t('home_sub')}</p></div>${motiCard()}<button class="card" id="hc" style="width:100%;text-align:start;cursor:pointer;color:inherit;display:flex;gap:10px;align-items:center"><span style="font-size:26px">💼</span><span><b>${cl('title')}</b><br><span class="hint" style="margin:0">${cl('sub')}</span></span></button>
+    <button class="card" id="hs" style="width:100%;text-align:start;cursor:pointer;color:inherit;display:flex;gap:10px;align-items:center"><span style="font-size:26px">🏫</span><span><b>${sl('title')}</b><br><span class="hint" style="margin:0">${sl('sub')}</span></span></button>
     <div class="g" id="sj">${SUBJ.map(s => `<button class="sjb" data-s="${s[0]}"><span class="mo" style="--h:${s[2]}">${s[1]}</span><span class="sn">${t('subj_' + s[0])}</span></button>`).join('')}</div>`;
-  $('hc').onclick = () => go('career');
+  $('hc').onclick = () => go('career'); $('hs').onclick = () => go('school');
   $('sj').onclick = e => { const b = e.target.closest('[data-s]'); if (b) { S.set('subj', b.dataset.s); go(b.dataset.s === 'sport' ? 'sports' : 'tutor'); window.scrollTo(0, 0); } };
 }
 
@@ -1174,7 +1176,7 @@ function remBind() {
 }
 
 /* ---------- about ---------- */
-const APP_VER = '0.4.2', APP_URL = 'https://hadjikadiro1-glitch.github.io/answer/', APP_MAIL = 'hadjikadiro1@gmail.com', APP_GH = 'https://github.com/hadjikadiro1-glitch/answer';
+const APP_VER = '0.5.0', APP_URL = 'https://hadjikadiro1-glitch.github.io/answer/', APP_MAIL = 'hadjikadiro1@gmail.com', APP_GH = 'https://github.com/hadjikadiro1-glitch/answer';
 function aboutCard() {
   const rowx = (a, b) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)"><span style="color:var(--mute)">${a}</span><b dir="auto" style="text-align:end">${b}</b></div>`;
   return `<div class="card"><h2 class="h">${t('about_title')}</h2>
@@ -1272,7 +1274,7 @@ const CL = {
  title: { ar: 'مسار الخريج', fr: 'Parcours diplômé', en: 'Graduate path' },
  sub: { ar: 'جهّز نفسك لأول وظيفة: مهارات، سيرة ذاتية، مقابلة، ومتابعة الطلبات.', fr: 'Préparez votre premier emploi : compétences, CV, entretien et suivi des candidatures.', en: 'Get ready for your first job: skills, CV, interview and application tracking.' },
  disc: { ar: 'محتوى مرجعي أولي يحتاج مراجعة متخصص في مجالك. تحقّق من الشروط والرواتب والإعلانات من المصدر الرسمي قبل أي قرار.', fr: 'Contenu de référence initial, à faire relire par un spécialiste de votre domaine. Vérifiez conditions, salaires et offres à la source officielle.', en: 'Initial reference content that should be reviewed by a specialist in your field. Verify requirements, salaries and job ads at the official source before any decision.' },
- tabs: { ready: { ar: 'الجاهزية', fr: 'Préparation', en: 'Readiness' }, cv: { ar: 'السيرة', fr: 'CV', en: 'CV' }, int: { ar: 'المقابلة', fr: 'Entretien', en: 'Interview' }, trk: { ar: 'الطلبات', fr: 'Candidatures', en: 'Applications' }, res: { ar: 'مصادر', fr: 'Sources', en: 'Sources' } },
+ tabs: { ready: { ar: 'الجاهزية', fr: 'Préparation', en: 'Readiness' }, cv: { ar: 'السيرة', fr: 'CV', en: 'CV' }, int: { ar: 'المقابلة', fr: 'Entretien', en: 'Interview' }, trk: { ar: 'الطلبات', fr: 'Candidatures', en: 'Applications' }, res: { ar: 'مصادر', fr: 'Sources', en: 'Sources' }, tools: { ar: '🧰 أدوات التقني', fr: '🧰 Outils', en: '🧰 Tools' } },
  field: { ar: 'مجالك', fr: 'Votre domaine', en: 'Your field' },
  roles: { ar: 'الوظائف الشائعة', fr: 'Postes courants', en: 'Common roles' },
  score: { ar: 'جاهزيتك', fr: 'Votre niveau', en: 'Your readiness' },
@@ -1305,12 +1307,12 @@ const CR_RULES = 'Strict rules: never invent facts, employers, numbers, certific
 const crField = () => { const f = S.get('cfield'); return CAREER[f] ? f : 'instr'; };
 
 function renderCareer(el) {
-  const tabs = ['ready', 'cv', 'int', 'trk', 'res']; let tab = S.get('ctab'); if (!tabs.includes(tab)) tab = 'ready';
+  const tabs = ['ready', 'cv', 'int', 'trk', 'res', 'tools']; let tab = S.get('ctab'); if (!tabs.includes(tab)) tab = 'ready';
   const draw = () => {
     el.innerHTML = `<div style="margin:6px 0 10px"><h1 style="font-size:22px;margin:0 0 4px">💼 ${cl('title')}</h1><p class="hint" style="margin:0">${cl('sub')}</p></div>
     <div class="chips" id="ct">${tabs.map(x => `<button data-c="${x}" class="${x === tab ? 'on' : ''}">${LC(CL.tabs[x])}</button>`).join('')}</div><div id="cb"></div><p class="hint" style="margin-top:10px">${cl('disc')}</p>`;
     $('ct').onclick = e => { const b = e.target.closest('[data-c]'); if (b) { tab = b.dataset.c; S.set('ctab', tab); draw(); } };
-    ({ ready: crReady, cv: crCv, int: crInt, trk: crTrk, res: crRes })[tab]($('cb'));
+    ({ ready: crReady, cv: crCv, int: crInt, trk: crTrk, res: crRes, tools: renderTools })[tab]($('cb'));
   };
   draw();
 }
@@ -1418,7 +1420,103 @@ function crRes(box) {
 }
 
 /* ---------- shell ---------- */
-const SECTIONS = [['home', '🏠', 'nav_home', renderHome], ['tutor', '🎓', 'nav_tutor', renderTutor], ['study', '📝', 'nav_study', renderStudy], ['tools', '🧰', 'nav_tools', renderTools], ['career', '💼', 'nav_career', renderCareer], ['set', '⚙️', 'nav_set', renderSettings], ['sports', '🏅', 'sp_title', renderSports, 1], ['judo', '🥋', 'jd_title', renderJudo, 1]];
+/* ---------- school (Algerian curriculum, 1AP → 3AS) ---------- */
+const SCH_ORD = { ar: ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة'], fr: ['1ère', '2e', '3e', '4e', '5e'] };
+const SCH_CYC = { P: { ar: 'ابتدائي', fr: 'AP', en: 'Primary', n: 5, x: 'primary school' }, M: { ar: 'متوسط', fr: 'AM', en: 'Middle', n: 4, x: 'middle school (CEM)' }, S: { ar: 'ثانوي', fr: 'AS', en: 'Secondary', n: 3, x: 'secondary school (lycée)' } };
+const SCH_LV = []; ['P', 'M', 'S'].forEach(c => { for (let i = 1; i <= SCH_CYC[c].n; i++) SCH_LV.push(i + 'A' + c); });
+const schLvName = code => { const i = +code[0], c = SCH_CYC[code[2]]; return { ar: 'السنة ' + SCH_ORD.ar[i - 1] + ' ' + c.ar, fr: SCH_ORD.fr[i - 1] + ' ' + c.fr, en: c.en + ' ' + i, es: c.en + ' ' + i }; };
+const SCH_SB = {
+ ar: { ar: 'اللغة العربية', fr: 'Arabe', en: 'Arabic', x: 'Arabic language' },
+ math: { ar: 'الرياضيات', fr: 'Mathématiques', en: 'Mathematics', x: 'Mathematics' },
+ fr: { ar: 'اللغة الفرنسية', fr: 'Français', en: 'French', x: 'French language' },
+ en: { ar: 'اللغة الإنجليزية', fr: 'Anglais', en: 'English', x: 'English language' },
+ phys: { ar: 'العلوم الفيزيائية', fr: 'Sciences physiques', en: 'Physics & chemistry', x: 'Physical sciences (physics and chemistry)' },
+ nat: { ar: 'علوم الطبيعة والحياة', fr: 'Sciences naturelles', en: 'Life & earth sciences', x: 'Natural sciences (SVT)' },
+ sci: { ar: 'التربية العلمية', fr: 'Éveil scientifique', en: 'Science', x: 'Science and technology education' },
+ hg: { ar: 'التاريخ والجغرافيا', fr: 'Histoire-géographie', en: 'History & geography', x: 'History and geography' },
+ islam: { ar: 'التربية الإسلامية', fr: 'Éducation islamique', en: 'Islamic education', x: 'Islamic education' },
+ philo: { ar: 'الفلسفة', fr: 'Philosophie', en: 'Philosophy', x: 'Philosophy' }
+};
+const schSubs = code => { const i = +code[0], c = code[2];
+  if (c === 'P') return ['ar', 'math', 'islam'].concat(i >= 3 ? ['fr', 'sci'] : []);
+  if (c === 'M') return ['ar', 'math', 'fr', 'en', 'phys', 'nat', 'hg', 'islam'];
+  return ['ar', 'math', 'phys', 'nat', 'fr', 'en', 'philo', 'hg', 'islam']; };
+const L3 = (a, f, e) => ({ ar: a, fr: f, en: e });
+const SCH_LES = {
+ '3AS:math': [L3('النهايات والاستمرارية', 'Limites et continuité', 'Limits and continuity'), L3('الاشتقاقية ودراسة الدوال', 'Dérivation et étude de fonctions', 'Derivatives and function study'), L3('الدالة الأسية', 'Fonction exponentielle', 'Exponential function'), L3('الدالة اللوغاريتمية النيبيرية', 'Fonction logarithme népérien', 'Natural logarithm'), L3('المتتاليات العددية', 'Suites numériques', 'Sequences'), L3('الحساب التكاملي', 'Calcul intégral', 'Integral calculus'), L3('الأعداد المركبة', 'Nombres complexes', 'Complex numbers'), L3('الاحتمالات', 'Probabilités', 'Probability'), L3('الهندسة في الفضاء', 'Géométrie dans l’espace', '3D geometry'), L3('المعادلات التفاضلية', 'Équations différentielles', 'Differential equations')],
+ '3AS:phys': [L3('تطور جملة ميكانيكية (قوانين نيوتن)', 'Évolution d’un système mécanique (lois de Newton)', 'Mechanical systems (Newton’s laws)'), L3('السقوط الشاقولي وحركة القذيفة', 'Chute verticale et projectile', 'Free fall and projectile'), L3('حركة الكواكب والأقمار الاصطناعية', 'Mouvement des planètes et satellites', 'Planets and satellites'), L3('ثنائي القطب RC', 'Dipôle RC', 'RC circuit'), L3('ثنائي القطب RL', 'Dipôle RL', 'RL circuit'), L3('الدارة RLC والتذبذبات الكهربائية', 'Circuit RLC et oscillations', 'RLC circuit and oscillations'), L3('التحولات النووية', 'Transformations nucléaires', 'Nuclear transformations'), L3('تطور جملة كيميائية وسرعة التفاعل', 'Évolution d’un système chimique, vitesse de réaction', 'Chemical kinetics'), L3('التوازن الكيميائي والأحماض والأسس', 'Équilibre chimique, acides et bases', 'Chemical equilibrium, acids and bases'), L3('الموجات الميكانيكية والضوئية', 'Ondes mécaniques et lumineuses', 'Mechanical and light waves')],
+ '4AM:math': [L3('الأعداد الطبيعية والقاسم المشترك الأكبر', 'Arithmétique et PGCD', 'Arithmetic and GCD'), L3('الحساب على الجذور', 'Calcul sur les radicaux', 'Square roots'), L3('المعادلات والمتراجحات', 'Équations et inéquations', 'Equations and inequalities'), L3('الدوال الخطية والتآلفية', 'Fonctions linéaires et affines', 'Linear and affine functions'), L3('الإحصاء', 'Statistiques', 'Statistics'), L3('نظرية طالس', 'Théorème de Thalès', 'Thales’ theorem'), L3('حساب المثلثات في المثلث القائم', 'Trigonométrie dans le triangle rectangle', 'Right-triangle trigonometry'), L3('الأشعة والانسحاب', 'Vecteurs et translation', 'Vectors and translation'), L3('الهندسة في الفضاء', 'Géométrie dans l’espace', 'Solid geometry')],
+ '4AM:phys': [L3('الكتلة والوزن', 'Masse et poids', 'Mass and weight'), L3('الاستطاعة والطاقة الكهربائية', 'Puissance et énergie électriques', 'Electric power and energy'), L3('التيار الكهربائي المتناوب', 'Courant alternatif', 'Alternating current'), L3('المحاليل الشاردية', 'Solutions ioniques', 'Ionic solutions'), L3('الأحماض والأسس', 'Acides et bases', 'Acids and bases'), L3('الضوء والعدسات', 'Lumière et lentilles', 'Light and lenses')]
+};
+const SCH_L = {
+ title: { ar: 'المدرسة', fr: 'École', en: 'School', es: 'Escuela' },
+ sub: { ar: 'من الأولى ابتدائي إلى الثالثة ثانوي: سؤال ← حل مفصّل ← فيديو يشرح الدرس.', fr: 'De la 1re AP à la 3e AS : question → solution détaillée → vidéo du cours.', en: 'From Primary 1 to Secondary 3: question → detailed solution → lesson video.', es: 'De primaria 1 a secundaria 3.' },
+ lv: { ar: 'المستوى', fr: 'Niveau', en: 'Level' }, sb: { ar: 'المادة', fr: 'Matière', en: 'Subject' },
+ ls: { ar: 'الدرس (اختياري)', fr: 'Leçon (facultatif)', en: 'Lesson (optional)' }, none: { ar: '— اكتب سؤالك بنفسك —', fr: '— écrivez votre question —', en: '— write your own question —' },
+ q: { ar: 'اكتب سؤالك أو تمرينك هنا…', fr: 'Écrivez votre question ou exercice ici…', en: 'Write your question or exercise here…' },
+ solve: { ar: 'حل مفصّل', fr: 'Solution détaillée', en: 'Detailed solution' }, ex: { ar: 'تمرين تدريبي', fr: 'Exercice d’entraînement', en: 'Practice exercise' },
+ vid: { ar: '▶ شاهد الدرس على يوتيوب', fr: '▶ Voir le cours sur YouTube', en: '▶ Watch the lesson on YouTube' },
+ idea: { ar: '🎬 فكرة فيديو أو حلقة', fr: '🎬 Idée de vidéo / épisode', en: '🎬 Video / podcast idea' },
+ need: { ar: 'اختر درساً أو اكتب سؤالاً.', fr: 'Choisissez une leçon ou écrivez une question.', en: 'Pick a lesson or write a question.' },
+ disc: { ar: 'قائمة الدروس أولية وتحتاج مراجعة أستاذ. يتبع الذكاء الاصطناعي المنهاج الجزائري قدر الإمكان لكنه قد يخطئ، فقارن مع كتابك المدرسي وأستاذك. روابط الفيديو هي بحث يوتيوب عن الدرس.', fr: 'Liste de leçons initiale, à faire relire par un enseignant. L’IA suit au mieux le programme algérien mais peut se tromper : comparez avec votre manuel et votre professeur. Le lien vidéo ouvre une recherche YouTube.', en: 'The lesson list is initial and needs teacher review. The AI follows the Algerian curriculum as best it can but can make mistakes: check against your textbook and teacher. The video link opens a YouTube search.' },
+ busy: { ar: 'جارٍ الإعداد…', fr: 'Préparation…', en: 'Working…' }
+};
+const sl = k => LC(SCH_L[k]);
+function schPrompt(kind, lv, sb, lesson, q) {
+  const c = SCH_CYC[lv[2]], i = +lv[0];
+  const age = lv[2] === 'P' ? 'The pupil is a young child (primary school): use very simple words, short sentences, concrete everyday examples, and the exact method taught in Algerian primary textbooks. Address the pupil kindly; add a short tip for the parent.' : lv[2] === 'M' ? 'The pupil is a middle-school student (CEM): clear steps, simple vocabulary, the methods of Algerian textbooks.' : 'The student is a lycée student preparing for the baccalauréat: be rigorous, with the exam-style layout (given, method, justified steps, boxed final answer).';
+  const base = `You are "answer", a careful school tutor for the Algerian national curriculum (Ministry of National Education). Level: year ${i} of ${c.x} (${lv}). Subject: ${SCH_SB[sb].x}. ${age} Follow the Algerian programme and textbook methods; if you are not sure how the Algerian textbook handles something, say so instead of guessing. Never invent facts, numbers, or page references. Do not use LaTeX: write math with Unicode symbols (², √, ∑, ∫, ≤, ≠) and fractions like (a+b)/c. Use light markdown (bold, short numbered lists). Reply in ${LANGS[li][1]}.`;
+  const topic = lesson ? `Lesson: ${lesson}.` : '';
+  if (kind === 'solve') return base + `\n${topic}\n` + (q ? `Solve this step by step, justify every step, state the final answer clearly, then mention one common mistake and the lesson rule used:\n${q}` : 'Explain this lesson simply, then give two fully solved typical examples of increasing difficulty and finish with a 3-line summary to memorize.');
+  if (kind === 'ex') return base + `\n${topic}\nWrite ONE practice exercise at the right exam level on this lesson (Algerian exam style), without the solution first. Then write a line "—— التصحيح / Correction ——" and give the full correction step by step.` + (q ? `\nStudent's context: ${q}` : '');
+  return base + `\n${topic}\nTopic/question: ${q || lesson}\nI will make a short educational YouTube video (about 4 minutes) and a podcast segment about it for Algerian students. Give: 3 catchy title options, a 10-second hook, a clear outline in 4 to 5 points with timing, one worked example to show on screen, a closing call to action, and one angle for a podcast episode. Use simple, friendly language that Algerian students understand.`;
+}
+function renderSchool(el) {
+  let lv = SCH_LV.includes(S.get('sch_lv')) ? S.get('sch_lv') : '3AS';
+  let sb = S.get('sch_sb'); let busy = false, ctl = null;
+  const les = () => SCH_LES[lv + ':' + sb] || [];
+  const draw = () => {
+    const subs = schSubs(lv); if (!subs.includes(sb)) sb = subs.includes('math') ? 'math' : subs[0];
+    const L = les(), li2 = +S.get('sch_ls_' + lv + sb);
+    el.innerHTML = `<div style="margin:6px 0 10px"><h1 style="font-size:22px;margin:0 0 4px">🏫 ${sl('title')}</h1><p class="hint" style="margin:0">${sl('sub')}</p></div>
+    <div class="card" style="padding:10px 12px"><div class="g" style="margin:0 0 8px">
+      <div><label class="l" for="slv">${sl('lv')}</label><select id="slv">${SCH_LV.map(c => `<option value="${c}" ${c === lv ? 'selected' : ''}>${esc(LC(schLvName(c)))}</option>`).join('')}</select></div>
+      <div><label class="l" for="ssb">${sl('sb')}</label><select id="ssb">${subs.map(k => `<option value="${k}" ${k === sb ? 'selected' : ''}>${esc(LC(SCH_SB[k]))}</option>`).join('')}</select></div></div>
+      ${L.length ? `<label class="l" for="sls">${sl('ls')}</label><select id="sls"><option value="-1">${sl('none')}</option>${L.map((x, i) => `<option value="${i}" ${i === li2 ? 'selected' : ''}>${i + 1}. ${esc(LC(x))}</option>`).join('')}</select>` : ''}</div>
+    <div class="card" style="padding:10px"><textarea id="sq" rows="3" dir="auto" placeholder="${sl('q')}"></textarea>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="pri" id="ssv" style="width:auto;padding:10px 18px">${sl('solve')}</button><button class="opt" id="sex">${sl('ex')}</button><button class="opt" id="sid">${sl('idea')}</button></div>
+      <a class="opt" id="svd" target="_blank" rel="noopener" style="display:block;text-align:center;margin-top:8px;text-decoration:none">${sl('vid')}</a></div>
+    <div id="so"></div><p class="hint" style="margin-top:10px">${sl('disc')}</p>`;
+    $('slv').onchange = () => { lv = $('slv').value; S.set('sch_lv', lv); draw(); };
+    $('ssb').onchange = () => { sb = $('ssb').value; S.set('sch_sb', sb); draw(); };
+    if ($('sls')) $('sls').onchange = () => { S.set('sch_ls_' + lv + sb, $('sls').value); upd(); };
+    $('sq').oninput = upd; $('ssv').onclick = () => run('solve'); $('sex').onclick = () => run('ex'); $('sid').onclick = () => run('idea');
+    upd();
+  };
+  const lessonName = () => { const i = $('sls') ? +$('sls').value : -1; const x = les()[i]; return x ? LC(x) : ''; };
+  const upd = () => {
+    const topic = ($('sq').value.trim() || lessonName());
+    const v = [topic, LC(SCH_SB[sb]), LC(schLvName(lv)), 'الجزائر'].filter(Boolean).join(' ');
+    $('svd').href = 'https://www.youtube.com/results?search_query=' + encodeURIComponent(v);
+  };
+  async function run(kind) {
+    if (busy) { if (ctl) ctl.abort(); return; }
+    const q = $('sq').value.trim(), lesson = lessonName();
+    if (!q && !lesson && kind !== 'solve') { $('so').innerHTML = `<p class="hint">${sl('need')}</p>`; return; }
+    if (!q && !lesson) { $('so').innerHTML = `<p class="hint">${sl('need')}</p>`; return; }
+    const sample = await getSample();
+    if (!sample) { $('so').innerHTML = `<div class="card" style="color:var(--bad)">${t('tut_na')}</div>`; return; }
+    busy = true; ctl = new AbortController(); $('so').innerHTML = `<div class="card"><span class="hint">${sl('busy')}</span></div>`;
+    try {
+      const r = await sample([{ role: 'user', content: schPrompt(kind, lv, sb, lesson, q) }], { signal: ctl.signal, cache: false, modelTier: kind === 'idea' ? 'default' : (lv[2] === 'S' ? 'complex' : 'default'), onText: ({ text }) => { $('so').innerHTML = `<div class="card" dir="auto">${md(text)}</div>`; } });
+      $('so').innerHTML = `<div class="card" dir="auto">${md((r && r.text) || '')}</div>`;
+    } catch (e) { const m = aiError(e); if (m) $('so').innerHTML = `<div class="card" style="color:var(--bad)">${esc(m)}</div>`; }
+    busy = false; ctl = null;
+  }
+  draw();
+}
+
+const SECTIONS = [['home', '🏠', 'nav_home', renderHome], ['tutor', '🎓', 'nav_tutor', renderTutor], ['study', '📝', 'nav_study', renderStudy], ['school', '🏫', 'nav_school', renderSchool], ['career', '💼', 'nav_career', renderCareer], ['set', '⚙️', 'nav_set', renderSettings], ['sports', '🏅', 'sp_title', renderSports, 1], ['judo', '🥋', 'jd_title', renderJudo, 1]];
 let cur = SECTIONS.some(s => s[0] === S.get('section')) ? S.get('section') : 'home';
 const view = $('view'), nav = $('nav');
 
