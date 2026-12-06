@@ -887,7 +887,7 @@ function renderTutor(el) {
     if (!sample) { warn(t('tut_na'), true); return; }
     hist.push({ role: 'user', content: q }, { role: 'assistant', content: '' });
     $('ti').value = ''; busy = true; draw(); window.scrollTo(0, document.body.scrollHeight);
-    const turns = [{ role: 'user', content: sysText(subj, mode) }, ...hist.slice(0, -1).filter(m => m.content).slice(-10)];
+    const turns = hist.slice(0, -1).filter(m => m.content).slice(-10); while (turns.length && turns[0].role !== 'user') turns.shift(); turns[0] = { role: 'user', content: sysText(subj, mode) + '\n\n' + turns[0].content };
     chatCtl = new AbortController();
     try {
       const res = await sample(turns, { signal: chatCtl.signal, cache: false, modelTier: mode === 'solve' ? 'complex' : 'default', onText: ({ text }) => { hist[hist.length - 1].content = text; draw(); } });
@@ -1174,7 +1174,7 @@ function remBind() {
 }
 
 /* ---------- about ---------- */
-const APP_VER = '0.4.1', APP_URL = 'https://hadjikadiro1-glitch.github.io/answer/', APP_MAIL = 'hadjikadiro1@gmail.com', APP_GH = 'https://github.com/hadjikadiro1-glitch/answer';
+const APP_VER = '0.4.2', APP_URL = 'https://hadjikadiro1-glitch.github.io/answer/', APP_MAIL = 'hadjikadiro1@gmail.com', APP_GH = 'https://github.com/hadjikadiro1-glitch/answer';
 function aboutCard() {
   const rowx = (a, b) => `<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 0;border-bottom:1px solid var(--line)"><span style="color:var(--mute)">${a}</span><b dir="auto" style="text-align:end">${b}</b></div>`;
   return `<div class="card"><h2 class="h">${t('about_title')}</h2>
